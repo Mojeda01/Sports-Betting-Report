@@ -1,0 +1,12 @@
+\begin{tikzpicture}[corp, baseline=(current bounding box.north)]
+\node[op=2.35cm] (n0) at (0.00,-5.00) {Grosvenor Casinos Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 614}};
+\node[hold=2.35cm] (n1) at (0.00,-2.50) {Rank Leisure Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 01841255}};
+\node[hold=2.35cm] (n2) at (0.00,0.00) {The Rank Group plc\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 03140769}};
+\node[hold=2.35cm] (n3) at (0.00,-1.25) {Rank Nemo (Twenty-Five) Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 04521994}};
+\node[hold=2.35cm] (n4) at (0.00,-3.75) {Rank Casino Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 07545764}};
+\draw[own] (n1) -- node[pct] {75--100\%} (n4);
+\draw[own] (n2) -- node[pct] {75--100\%} (n3);
+\draw[own] (n3) -- node[pct] {75--100\%} (n1);
+\draw[own] (n4) -- node[pct] {75--100\%} (n0);
+\node[anchor=north west, font=\sffamily\tiny, text width=6.60cm, align=left] at (-1.18,-5.75) {\textcolor{mute}{Licence holders the registers name for this group (no ownership link published in the UK register):}\\[1pt] \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,Rank Interactive (Gibraltar) Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,Rank Interactive (Gibraltar) Limited}}};
+\end{tikzpicture}

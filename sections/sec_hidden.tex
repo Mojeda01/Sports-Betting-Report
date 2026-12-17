@@ -1,0 +1,192 @@
+% Chapter 12: hidden connections. Every number comes from investigation/ (run_all.sh -> out/verdicts.json, LEDGER.md);
+% figures and macros from scripts/hidden_tex.py -> gen/fig_hidden_*.tex, gen/tab_hidden_*.tex, gen/hidden_nums.tex.
+\section[Hidden connections]{Hidden connections\\{\normalsize\color{mute}Links between bookmakers that are not visible from the brand}}\label{sec:hidden}
+\input{gen/hidden_nums.tex}
+
+\inshort{We searched the odds data for relationships nobody told us about, and tried hard to kill every one we found. Of
+\HidHyp\ hypotheses, \HidConf\ survived every test; the rest were rejected and are kept on record. The method passes its own sanity
+check: it rediscovers every ownership and platform link we already knew from Chapter~\ref{sec:corporate}. It also finds links that
+appear in no public source we hold. \textbf{Marathonbet and 1xBet} move as one ($r = 0.94$) without ever posting the same price, and
+1xBet in turn tracks \textbf{William Hill and 888}. The French operator \textbf{PMU} prices with the \textbf{Kambi} books.
+\textbf{Codere} (Italy) shares deviations with the offshore book \textbf{MyBookie}. \textbf{Everygame} follows \textbf{Pinnacle}.
+The data even carries the fingerprints of shared feeds: linked books are fetched in the same second, use the same price ladder and
+drop out of the feed together.}
+
+\paragraph{What counts as a connection.} Every bookmaker's price moves when the match picture changes: a goalkeeper is injured, and
+all books lengthen that team's odds together. That shared movement says nothing about who is connected to whom (in our data the typical
+pair of books changes price at the same snapshot far more often than chance). A \term{hidden connection} is something narrower: two
+books that \emph{depart from the market} in the same direction at the same time. For every quote we take the book's probability, subtract
+the market consensus built from all \emph{other} books (the \term{leave-one-out consensus}), remove the book's own habitual lean on
+favourites, and keep what is left: its \term{deviation}. Two independent books have unrelated deviations; two books fed by one pricing
+engine have the same ones.
+
+% ------------------------------------------------------------------
+\subsection*{How we tried to break every finding}\addcontentsline{toc}{subsection}{How we tried to break every finding}
+{\color{mute}\small Permutation nulls, false-discovery control, holdout, confounders, Simpson's paradox, leakage}
+
+The search covered all four sources in the data (the fixture list, 342,519 odds rows, the collector's API-credit log and the
+football-data.co.uk results file) with eight lenses: straight-line and rank association, mutual information, conditional dependence,
+lead--lag, co-occurrence, distribution shifts, graph structure and shared artefacts. A ledger records which lens was applied to which pair of
+sources; every one of its 80 cells is either tested or marked not applicable with a reason. Each candidate then had to pass six gates, in
+this order:
+\begin{enumerate}[leftmargin=1.6em, itemsep=1pt]
+\item \textbf{Leakage.} Is one side derived from the other (for example, full-time results contain the half-time score)? Then it is not a finding.
+\item \textbf{Permutation null and false-discovery control.} The effect is compared with the same statistic after shuffling (results
+  across matches, signs across events, book labels across groups). The p-values of all \HidFamily\ tests in the search (\HidHyp\
+  hypotheses and all \HidPairs\ pairs of books) are adjusted together with the \term{Benjamini--Hochberg} method; $q < 0.05$ is required.
+\item \textbf{Direction} as stated in advance.
+\item \textbf{Holdout.} Matches were split in two by a hash of their id. Links were picked on one half and had to reappear on the other.
+\item \textbf{Confounders.} The effect must survive conditioning on time to kick-off, margin size, competition or calendar, depending on the test.
+\item \textbf{Simpson's check.} The effect must point the same way in every subgroup (Premier League and Champions League, early and late).
+\end{enumerate}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[c]{0.52\linewidth}\centering\adjustbox{max width=\linewidth}{\input{gen/fig_hidden_funnel.tex}}\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}\centering\input{gen/fig_hidden_rounds.tex}\end{minipage}
+\caption{\emph{Left:} what the \HidHyp\ hypotheses died of. Most failed the permutation null after false-discovery control.
+\emph{Right:} the search ran in \HidRounds\ rounds, each building on the last; it stopped after two rounds that produced no new survivor.}
+\label{fig:hiddenfunnel}
+\end{figure}
+
+The search did not stop when it ran out of ideas but when two consecutive rounds (each retesting rejected ideas under new transforms,
+finer granularity or inverted questions) produced nothing new. Five survivors are refinements of earlier ones, so the \HidConf\
+confirmed findings contain \HidNew\ distinct connections. The full record, including every rejection and five mistakes we caught in
+our own tests along the way, is in \texttt{investigation/LEDGER.md}; \texttt{investigation/run\_all.sh} rebuilds all of it from the raw
+data in about five minutes and reproduces every verdict.
+
+% ------------------------------------------------------------------
+\subsection*{The map}\addcontentsline{toc}{subsection}{The map}
+{\color{mute}\small Strong, replicated links between books' deviations}
+
+\begin{figure}[!htbp]\centering
+\adjustbox{max width=0.92\linewidth}{\input{gen/fig_hidden_map.tex}}
+\caption{Every pair of books whose deviations correlate at $r \ge 0.5$, significant after false-discovery control, and confirmed on the
+holdout half (\HidEdges\ links). Grey: \HidEdgesPublic\ links explained by public ownership, platform or brand. Dashed: \HidEdgesKambi\
+links among Kambi customers outside the UK. Red: \HidEdgesHidden\ links with no explanation in our sources.}
+\label{fig:hiddenmap}
+\end{figure}
+
+\paragraph{The method finds what we already knew.} Before trusting the unknown links, we checked the known ones. Pairs that share an
+owner, a platform or a brand deviate together far more than the rest (by 0.32 in mean correlation; shuffled labels give 0.00). Every
+public link we tested is there: Coral and Ladbrokes ($r = 0.90$), LiveScore Bet and Virgin Bet (0.98), Betano and BetVictor (0.96),
+Betsson and NordicBet (0.97), Winamax Germany and France (0.67), the same brand in the UK and EU feeds, the three exchanges, and the
+Kambi platform. Communities found in the link graph coincide with public groups four times as often as chance would give.
+
+\begin{table}[!htbp]\centering\small
+\input{gen/tab_hidden_links.tex}
+\caption{The red links of Figure~\ref{fig:hiddenmap}. $r$: correlation of deviations over all matches; discovery and confirmation:
+the two halves of the holdout; adjusted: after also removing each book's dependence on its own margin and on time to kick-off; $q$:
+false-discovery-adjusted p-value (the smallest attainable here is 0.012).}\label{tab:hiddenlinks}
+\end{table}
+
+\paragraph{What we did not know.}
+\begin{itemize}
+\item \textbf{Marathonbet and 1xBet} deviate together at $r = 0.94$, on the draw price alone too, yet in 1,107 shared snapshots they never
+  post the same prices: one set of underlying probabilities, dressed in two different margins and price ladders. Either they share an
+  odds source or one copies the other.
+\item \textbf{1xBet tracks evoke.} 1xBet's deviations follow William Hill's and 888's in both feeds ($r \approx 0.6$). A
+  partial-correlation test shows the bridge runs through 1xBet: its tie to William Hill survives removing Marathonbet, while Marathonbet's
+  tie to William Hill vanishes once 1xBet is removed.
+\item \textbf{PMU prices with the Kambi books.} The French racing operator's deviations match Unibet Netherlands and Sweden and LeoVegas
+  Sweden at $r = 0.92$, and the UK Kambi books (Grosvenor, LiveScore, Virgin) at 0.77, far above its link to any other book. The
+  link to LeoVegas survives removing Unibet, so PMU is tied to the cluster as a whole.
+\item \textbf{Codere and MyBookie.} Codere's Italian book and the US-facing MyBookie share deviations ($r = 0.69$), and the link survives
+  removing Pinnacle, so this is not two books copying the same sharp price.
+\item \textbf{Everygame follows Pinnacle} ($r = 0.65$), but no lead was detectable at one or two snapshots: any copying happens within one
+  polling interval (about three hours).
+\item \textbf{BetAnySports and BetOnline}, two US-facing books, post identical prices in 71\% of shared snapshots.
+\end{itemize}
+None of these links is documented in the registers and company reports of Chapter~\ref{sec:corporate}. The data says the prices move
+together; it cannot say why. The likely explanations, a common odds supplier or copying, would need checking against contracts and
+trade press before being stated as fact.
+
+\verdict{\textbf{Verdict.} Brand names hide fewer independent price-setters than they suggest. Beyond the groups we knew, at least two
+more clusters price as one (Marathonbet with 1xBet; PMU with the Kambi books), and 1xBet's prices are tied to evoke's. For a bettor
+looking for a second opinion, these books are not one.}
+
+% ------------------------------------------------------------------
+\subsection*{Fingerprints in the feed}\addcontentsline{toc}{subsection}{Fingerprints in the feed}
+{\color{mute}\small Shared artefacts that betray a common origin}
+
+\begin{itemize}
+\item \textbf{Fetched in the same second.} The data provider stamps every quote with the moment it fetched it (never more than 15 minutes
+  before our snapshot, so it is not the bookmaker's own update time). Linked books share that stamp more often (by 4 percentage points),
+  and across all pairs, the more often two books post identical prices, the more often they are fetched together (rank correlation 0.21).
+  Identical prices come from one upstream source.
+\item \textbf{The same price ladder.} Books on one platform use the same table of allowed prices: their sets of distinct prices overlap
+  24 points more (Jaccard index) than other pairs'. Linked books also charge similar margins.
+\item \textbf{Missing together.} Linked books drop out of the same snapshots, even compared with books of similar coverage: shared
+  publishing schedules or shared outages.
+\item \textbf{Timestamps from the future.} 0.3\% of rows carry a fetch time later than our own collection time. They cluster in Kambi books and
+  the exchanges, which points to clock differences between upstream sources at the provider; the data cannot confirm it.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsection*{Who leads, who follows}\addcontentsline{toc}{subsection}{Who leads, who follows}
+{\color{mute}\small Lead--lag between snapshots}
+
+\textbf{Pinnacle leads the EU feed}: when it moves, the other EU books move the same way at the next snapshot more than the other way
+round. In the UK feed the \textbf{exchanges lead the direction} of bookmakers' moves (the size of the moves was too noisy to show it,
+and a two-snapshot lag was rejected). Flutter's sportsbook follows its own exchange only weakly ($r = 0.17$): the exchange is one input
+among several. These are the hidden connections in time; Chapter~\ref{sec:engines} measured the same phenomenon from the price side.
+
+% ------------------------------------------------------------------
+\subsection*{How books shape their prices}\addcontentsline{toc}{subsection}{How books shape their prices}
+{\color{mute}\small Margins, favourites and coverage}
+
+\begin{itemize}
+\item \textbf{Margins fall towards kick-off} within the same book and match (mean rank correlation 0.25 with time to kick-off), and exchange
+  back--lay spreads narrow as liquidity arrives.
+\item \textbf{Longshots carry the margin.} Against the exchange's fair price, books put 16\% more of their margin on the underdog than a
+  proportional split would: the favourite--longshot bias of Chapter~\ref{sec:engines}, seen from the margin. The lean is also
+  non-linear, strongest at the extremes.
+\item \textbf{Kick-off hour matters, but not in a straight line}: margin and kick-off hour are dependent within each book, yet neither an
+  evening-versus-day split nor a trend survived.
+\item \textbf{Coverage depends on the competition}, even within weeks that have both: some books carry only one of the two.
+\item \textbf{Popular teams}: books price big-six teams about 0.4 percentage points shorter than the exchange does, relative to other teams.
+  This survived, but only just ($q = 0.047$), and two retests were rejected; treat it as fragile.
+\item \textbf{UK books price the draw 0.09 points shorter than EU books.} Robust but tiny.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsection*{Prices and the pitch}\addcontentsline{toc}{subsection}{Prices and the pitch}
+{\color{mute}\small Results file, 60 matched matches and 140 Premier League rows}
+
+On the 60 Premier League matches in both files, the late consensus predicts results better than shuffled outcomes and lines up with
+expected goals (rank correlation 0.58). \textbf{Late price moves line up with expected goals beyond the early price} (correlation 0.34):
+whatever the market learns in the last days (line-ups, injuries) also shapes the match. In the results file alone, corners and total
+shots line up with the closing odds. All of these rest on few matches and should be read as consistent with, not proof of, an informed
+market.
+
+% ------------------------------------------------------------------
+\subsection*{What did not survive}\addcontentsline{toc}{subsection}{What did not survive}
+\begin{itemize}
+\item \textbf{The offshore cluster.} The five US-facing books do not form one group (tested three ways); only BetAnySports--BetOnline and
+  Everygame--Pinnacle are linked.
+\item \textbf{Flutter's three sportsbooks} as a cluster (two ways) and \textbf{Betclic with Tipico}, both owned by Banijay since 2026
+  (three ways): not yet priced as one.
+\item \textbf{Referees}: no measurable referee effect on cards, cards per foul, fouls, home wins or goal difference in 140 matches.
+\item \textbf{Regimes}: margins did not shift across the November data gap; weekend and weekday margins do not differ; Champions League margins
+  are not higher.
+\item \textbf{Stale quotes} are not further from the market, and the collector's credit balance does not affect which books appear.
+\item Five relationships were rejected as tautologies, among them the collector's spending following the fixture calendar (that is its rule)
+  and half-time leaders winning (full-time goals include half-time ones).
+\end{itemize}
+
+\subsection*{Limits of this chapter}\addcontentsline{toc}{subsection}{Limits of this chapter}
+\begin{itemize}
+\item A shared deviation shows that two books price alike, not why. Supplier contracts, copying and common data feeds look the same here.
+\item UK and EU snapshots are never taken at the same time (at least 30 minutes apart), so cross-feed links compare a book with the other
+  feed's latest earlier quote (within 6 hours) and are weaker by construction.
+\item The results file covers 60 matched matches (140 in the file): enough to reject strong claims, not to establish subtle ones.
+\item Two directions seen in the data could not be tested fairly (they were spotted after looking at both halves): lopsided matches seem to
+  carry \emph{lower} margins, and Champions League fixtures appear in the feed about 8 days \emph{earlier}. They are listed as open questions in the ledger.
+\end{itemize}
+
+\begin{small}
+\input{gen/tab_hidden_confirmed.tex}
+\end{small}
+\noindent{\small\color{mute}All \HidConf\ confirmed findings. Effect and null mean in the units of each test (see the ledger); $q$:
+Benjamini--Hochberg over all \HidFamily\ tests; holdout: effect on the confirmation half; ``ref.'': refines an earlier finding.}
+
+\clearpage

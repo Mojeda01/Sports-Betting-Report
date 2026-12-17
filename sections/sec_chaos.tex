@@ -1,0 +1,162 @@
+% Moments of chaos: sim/chaos.cpp (results blowouts), chaos_pricing.py (pricing blowouts). Numbers: chaos_sim.json, chaos_pricing.json.
+\subsection*{Moments of chaos: how often does a book blow up?}\addcontentsline{toc}{subsection}{Moments of chaos: how often does a book blow up?}
+Averages and season totals hide the moments bookmakers actually fear: the single day when everything goes wrong at once. We
+looked for two kinds of blowout. \textbf{Results blowouts} happen when the outcomes go against the book on many matches in one day.
+\textbf{Pricing blowouts} happen when a book's own price drifts away from the market and sharp bettors take it before it is
+corrected.
+
+\paragraph{Results blowouts: the set-up.} The unit is the \emph{matchday}: all matches kicking off on the same day, taken from the real
+calendar (29 matchdays, a median of 4 and up to 9 matches each, about 200 matchdays a year at this pace). Each match is a book priced
+at its last consensus with a 6\% margin and \pounds900 of stakes, and the bookmaker has \pounds30,000 of capital. A second C++ program
+(\texttt{sim/chaos.cpp}) simulated \textbf{1.4 billion matchdays}. Two thresholds define a blowout:
+\textbf{(A)} a matchday loss above 10\% of capital (\pounds3,000), and \textbf{(B)} a loss above five times the average weekly profit
+(\pounds4,595). Two stake patterns: \emph{equal} stakes on every outcome, and \emph{favourite-heavy} stakes (half the money follows the
+probabilities, half is on the favourite, as fans typically bet). Three kinds of stress were applied on top of the independent baseline:
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{A shock measured in the data}: in our 60 Premier League results the draw came in 32\% of the time against 24\% priced
+(Section~7). We shift the true draw probability up by 4--12 points, shift the favourite's probability down (bad for equal stakes) or
+up (bad for favourite-heavy books) by the same amounts.
+\item \textbf{Correlation} (an assumption; 60 results cannot measure it): one shared random factor per matchday makes upsets
+arrive together while leaving each match's own probabilities unchanged. Its strength $\rho$ runs from 0 (independent) to 0.3.
+\item \textbf{The far tail}: a generalized Pareto distribution (the standard model for extremes) fitted to the worst 0.1\% of
+matchdays. It agrees with the raw simulation to within 0.2\% at the 1-in-10-year level (\pounds8,638 against \pounds8,626).
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\linewidth, height=6.6cm, ymode=log, xmin=1000, xmax=20000, ymin=0.02, ymax=2000,
+  xlabel={Matchday loss, \pounds}, ylabel={Happens once every \ldots\ years}, label style={font=\small},
+  tick label style={font=\scriptsize}, scaled x ticks=false, xticklabel style={/pgf/number format/1000 sep={,}},
+  ytick={0.1,1,10,100,1000}, yticklabels={0.1,1,10,100,1000},
+  ymajorgrids, xmajorgrids, grid style={mute!15}, axis lines*=left, unbounded coords=jump,
+  legend style={font=\scriptsize, draw=none, fill=white, at={(0.99,0.02)}, anchor=south east, legend cell align=left}]
+\addplot[ink, thick, mark=*, mark size=1pt] table[x=loss, y=equal_base] {gen/fig_chaos_rp.dat};
+\addplot[ink, thick, dashed] table[x=loss, y=equal_rho020] {gen/fig_chaos_rp.dat};
+\addplot[ink, thick, dotted] table[x=loss, y=equal_fav0075] {gen/fig_chaos_rp.dat};
+\addplot[art, thick, mark=*, mark size=1pt] table[x=loss, y=fan_base] {gen/fig_chaos_rp.dat};
+\addplot[art, thick, dashed] table[x=loss, y=fan_rho020] {gen/fig_chaos_rp.dat};
+\addplot[art, thick, dotted] table[x=loss, y=fan_chalk0075] {gen/fig_chaos_rp.dat};
+\draw[mute, thin] (axis cs:3000,0.02) -- (axis cs:3000,2000) node[pos=0.98, anchor=north west, font=\scriptsize, text=mute] {A};
+\draw[mute, thin] (axis cs:4595,0.02) -- (axis cs:4595,2000) node[pos=0.98, anchor=north west, font=\scriptsize, text=mute] {B};
+\draw[art, densely dotted] (axis cs:4040,0.02) -- (axis cs:4040,2000);
+\legend{equal stakes, equal\,+\,correlation 0.2, equal\,+\,favourites $-$7.5pp, favourite-heavy, fav.-heavy\,+\,correlation 0.2,
+  fav.-heavy\,+\,favourites $+$7.5pp}
+\end{axis}
+\end{tikzpicture}
+\caption{How often a matchday loss of a given size happens, in years, at about 200 matchdays a year. Black: equal stakes; red:
+favourite-heavy stakes. Solid: independent matches; dashed: correlated upsets; dotted: a shock of the size seen in our data. The
+red dotted vertical line is the favourite-heavy book's hard ceiling: \pounds4,040 is the most it could lose on any real matchday,
+even if every result went against it.}\label{fig:chaosrp}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & Expected profit & \multicolumn{2}{c}{Blowout happens once every} & \multicolumn{2}{c}{Matchday loss seen once in}\\\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Scenario & per matchday & (A) \pounds3,000 & (B) \pounds4,595 & 10 years & 100 years\\\midrule
+Equal stakes, independent & \pounds235 & 4 months & 10 months & \pounds8,600 & \pounds12,500\\
+\quad draws $+$7.5pp & \pounds21 & 3 months & 7 months & \pounds9,300 & \pounds13,200\\
+\quad favourites $-$7.5pp & $-$\pounds74 & 2 months & 5 months & \pounds10,600 & \pounds15,300\\
+\quad correlation 0.10 & \pounds235 & 3 months & 7 months & \pounds9,600 & \pounds14,200\\
+\quad correlation 0.30 & \pounds235 & 2 months & 5 months & \pounds11,800 & \pounds17,000\\
+Favourite-heavy, independent & \pounds235 & 10 years & never & \pounds3,000 & \pounds3,400\\
+\quad favourites $+$7.5pp & $-$\pounds47 & 3.3 years & never & \pounds3,500 & \pounds3,900\\
+\quad correlation 0.10 & \pounds235 & 3.0 years & never & \pounds3,600 & \pounds4,000\\
+\quad correlation 0.30 & \pounds235 & 11 months & never & \multicolumn{2}{c}{at the \pounds4,040 ceiling}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Equal stakes make blowouts routine.} A book that takes equal money on every outcome loses more than 10\% of its capital
+in a single day about three times a year, and once a decade it loses \pounds8,600, close to a third of its capital. The danger is the
+underdog: \pounds300 at odds of 8 or 10 is a payout of \pounds2,400--3,000 from one match.
+\item \textbf{Fans backing favourites are a bookmaker's friend.} Favourite-heavy stakes carry the same expected profit but a far thinner
+tail. Threshold (A) is crossed once a decade, and (B) can never be crossed: on the worst real matchday, with every favourite
+winning, the book would lose \pounds4,040 at most.
+\item \textbf{The measured draw bias is the expensive shock, not the frightening one.} If draws really come in 7.5 points more often than
+priced, as our 60 results hint, an equal-stakes book's expected profit falls from \pounds235 to \pounds21 a matchday. Its tail barely
+moves. A mispriced outcome erodes the margin slowly; it does not cause a blowout.
+\item \textbf{Correlation is the multiplier.} Making upsets arrive together leaves the expected profit untouched, but at $\rho=0.3$ the
+1-in-10-year loss grows from \pounds8,600 to \pounds11,800, and a favourite-heavy book's (A) blowouts become more than ten times as frequent.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\input{gen/fig_chaos_heat.tex}
+\caption{Expected number of matchdays a year that lose more than 10\% of capital, by how much money sits on the favourite (0 =
+balanced book) and how correlated the day's results are. A balanced book never blows up. The risk lives in the top-right corner:
+lopsided stakes \emph{and} results that move together.}\label{fig:chaosheat}
+\end{figure}
+
+\paragraph{Pricing blowouts, measured directly.} The second kind of chaos needs no simulation: we checked every UK price in the archive
+against the consensus fair price. A book is ``off-market'' when its price gives a bettor more than 2\% expected value.
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{It is rare.} No UK book was off-market in more than 0.14\% of its prices (Grosvenor). Eight of the 18, including the two
+big group pairs, never were. At a 5\% threshold only BoyleSports, Betfair Sportsbook and Betway appear, a handful of times each.
+\item \textbf{It is short.} Most episodes lasted one snapshot (about three hours). The longest was Grosvenor's, seven snapshots in a row,
+consistent with its slow updating in Section~3.
+\item \textbf{It is never market-wide.} In 3,981 snapshots, never more than two independent UK pricing engines were off-market on the same
+outcome at once. There was no moment when the UK market as a whole was mispriced, at least at this snapshot resolution.
+\item \textbf{It is cheap.} A sharp bettor hitting every off-market price with \pounds1,000 would take \pounds5--60 a week from the
+affected books. That is real money for a bettor, but small against a bookmaker's margin.
+\end{itemize}
+
+\paragraph{Defence 1: capping the payout.} Bookmakers' main tool against results blowouts is the maximum bet: they refuse the part of
+a stake that would pay out more than a set amount on one bet. We reran the simulator (another 400 million matchdays) with payout caps,
+assuming that refused stakes are simply lost rather than placed elsewhere.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Equal stakes} & \multicolumn{2}{c}{Favourite-heavy}\\\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Payout cap per bet & Expected profit & (A) once every & (A), correlation 0.2 & Expected profit & (A) once every\\\midrule
+None & \pounds235 & 4 months & 2.5 months & \pounds235 & 10 years\\
+\pounds5,000 & \pounds235 & 4 months & 2.5 months & \pounds235 & 10 years\\
+\pounds2,000 & \pounds229 ($-$2.6\%) & 1.6 years & 6 months & \pounds235 & 11 years\\
+\pounds1,000 & \pounds201 ($-$15\%) & 15,000 years & 70 years & \pounds204 ($-$13\%) & never\\
+\pounds500 & \pounds132 ($-$44\%) & never & never & \pounds129 ($-$45\%) & never\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A cap is a cheap insurance policy, up to a point.} For an equal-stakes book, a \pounds2,000 cap gives up only 2.6\% of expected profit
+and makes a 10\%-of-capital day five times rarer (once every 1.6 years instead of every 4 months). A \pounds1,000 cap all but removes blowouts
+at a cost of 15\% of profit. Below that the cap starts refusing ordinary bets and profit falls steeply. The favourite-heavy book barely
+needs a cap at all: its risk was never in the underdog payouts. This is why caps bite hardest on outsiders and accumulators, where the
+payouts are largest.
+
+\paragraph{Defence 2: not being slow.} The pricing blowouts above were rare because real UK books update quickly. To price that speed,
+we built a book that copies the UK consensus with a delay of $L$ hours, and let a sharp bettor who knows the \emph{current} consensus
+stake \pounds1,000 on every outcome where the stale price gives positive expected value, at every snapshot. The archive's real price moves
+decide everything; nothing is simulated.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\linewidth, height=5.8cm, xmin=0, xmax=50, ymin=0, ymax=13000, xtick={0,3,6,12,24,48},
+  xlabel={Delay before the book copies the market's price, hours}, ylabel={Sharp bettor's expected take, \pounds\ per week},
+  label style={font=\small}, tick label style={font=\scriptsize}, scaled y ticks=false, yticklabel style={/pgf/number format/1000 sep={,}},
+  ymajorgrids, grid style={mute!15}, axis lines*=left,
+  legend style={font=\scriptsize, draw=none, at={(0.02,0.98)}, anchor=north west, legend cell align=left}]
+\addplot[art, thick, mark=*, mark size=1.3pt] table[x=lag, y=m3] {gen/fig_slow.dat};
+\addplot[ink, thick, mark=*, mark size=1.3pt] table[x=lag, y=m6] {gen/fig_slow.dat};
+\addplot[mute, dashed, domain=0:50] {919};
+\legend{3\% margin, 6\% margin, a week's margin from regular \pounds900-a-match stakes}
+\end{axis}
+\end{tikzpicture}
+\caption{What a stale price costs. Delays shorter than one snapshot (typically three hours) cannot be resolved at this snapshot rate. Over the 134 matches, 4.4 weeks.}\label{fig:slow}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Being one snapshot behind already costs about a week's profit.} With a 6\% margin, a book that is three hours late hands a
+sharp bettor \pounds890 a week, as much as the \pounds919 a week its regular customers' margin earns in the chaos set-up above. At 12 hours it
+loses \pounds2,300 a week, and at 24 hours \pounds3,700.
+\item \textbf{The margin is the buffer against slowness.} Halving the margin to 3\% more than doubles what staleness costs (\pounds2,200 a week
+at three hours), because smaller price moves become exploitable. A bookmaker can be cheap \emph{or} slow, but not both. The real
+UK books are neither slow nor careless: they followed 71--90\% of market moves within the same snapshot (Section~3), which is
+why the pricing blowouts above were so rare.
+\item \textbf{Copying is cheaper than thinking.} A book that simply follows the consensus within one snapshot loses almost nothing. That is
+the economics behind the shared engines and clones of Section~8: for most brands, paying for a fast feed beats running a slow
+trading team.
+\end{itemize}
+
+\textbf{What chaos looks like for a bookmaker.} In this market, chaos comes from \emph{results}, not from \emph{prices}: the UK
+books' prices almost never drift far enough from each other to be exploited at scale, but a day of upsets can take a third of a small
+book's capital. Whether that happens once a decade or several times a year depends on two things the bookmaker partly controls:
+how lopsided its stakes are, and how much it relies on results being independent. This is also why bookmakers cap stakes on
+outsiders and watch accumulators closely: both concentrate exactly the tail that blows up.

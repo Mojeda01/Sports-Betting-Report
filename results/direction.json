@@ -1,0 +1,722 @@
+{
+ "betano_uk|betvictor": {
+  "control": false,
+  "shared": {
+   "joint": 145,
+   "same": 142,
+   "a_first": 2,
+   "b_first": 1,
+   "solo_a": 10,
+   "solo_b": 5,
+   "share_shared": 0.90625,
+   "lag_h": 1.0
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 79
+  },
+  "stamps_ident": {
+   "n": 2324,
+   "med_abs": 49.0,
+   "p90_abs": 124.0,
+   "a_later": 0.5086058519793459,
+   "med_signed": 5.5
+  },
+  "stamps_all": {
+   "n": 2424,
+   "med_abs": 49.5,
+   "p90_abs": 124.0,
+   "a_later": 0.5099009900990099,
+   "med_signed": 8.0
+  },
+  "outages": {
+   "n": 2271,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": null,
+   "p_b": 0.0,
+   "p_a": 0.0
+  }
+ },
+ "livescorebet|virginbet": {
+  "control": false,
+  "shared": {
+   "joint": 72,
+   "same": 72,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 1,
+   "solo_b": 9,
+   "share_shared": 0.8780487804878049,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": {
+   "n": 3527,
+   "med_abs": 18.0,
+   "p90_abs": 47.0,
+   "a_later": 0.47037142047065494,
+   "med_signed": 0.0
+  },
+  "stamps_all": {
+   "n": 3914,
+   "med_abs": 18.0,
+   "p90_abs": 47.0,
+   "a_later": 0.46934082779764946,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 3666,
+   "both": 20,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": 1.0,
+   "p_b": 0.005455537370430988,
+   "p_a": 0.005455537370430988
+  }
+ },
+ "unibet_nl|unibet_se": {
+  "control": false,
+  "shared": {
+   "joint": 84,
+   "same": 84,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 3,
+   "solo_b": 0,
+   "share_shared": 0.9655172413793104,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": {
+   "n": 959,
+   "med_abs": 15.0,
+   "p90_abs": 39.0,
+   "a_later": 0.6173096976016684,
+   "med_signed": 1.0
+  },
+  "stamps_all": {
+   "n": 1068,
+   "med_abs": 16.0,
+   "p90_abs": 39.0,
+   "a_later": 0.600187265917603,
+   "med_signed": 1.0
+  },
+  "outages": {
+   "n": 800,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": null,
+   "p_b": 0.0,
+   "p_a": 0.0
+  }
+ },
+ "williamhill|sport888": {
+  "control": false,
+  "shared": {
+   "joint": 72,
+   "same": 66,
+   "a_first": 2,
+   "b_first": 4,
+   "solo_a": 12,
+   "solo_b": 14,
+   "share_shared": 0.7346938775510204,
+   "lag_h": 4.333194444444445
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 4,
+   "same": 126
+  },
+  "stamps_ident": {
+   "n": 2181,
+   "med_abs": 17.0,
+   "p90_abs": 48.0,
+   "a_later": 0.48005502063273725,
+   "med_signed": 0.0
+  },
+  "stamps_all": {
+   "n": 4254,
+   "med_abs": 17.0,
+   "p90_abs": 48.0,
+   "a_later": 0.44663845792195583,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 3351,
+   "both": 0,
+   "only_a": 316,
+   "only_b": 0,
+   "p_b_given_a": 0.0,
+   "p_b": 0.0,
+   "p_a": 0.0943002088928678
+  }
+ },
+ "coral|ladbrokes_uk": {
+  "control": false,
+  "shared": {
+   "joint": 47,
+   "same": 47,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 3,
+   "solo_b": 16,
+   "share_shared": 0.7121212121212122,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 128
+  },
+  "stamps_ident": {
+   "n": 1455,
+   "med_abs": 24.0,
+   "p90_abs": 51.0,
+   "a_later": 0.363573883161512,
+   "med_signed": -1.0
+  },
+  "stamps_all": {
+   "n": 3170,
+   "med_abs": 24.5,
+   "p90_abs": 67.0,
+   "a_later": 0.3523659305993691,
+   "med_signed": -1.0
+  },
+  "outages": {
+   "n": 3311,
+   "both": 387,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": 1.0,
+   "p_b": 0.11688311688311688,
+   "p_a": 0.11688311688311688
+  }
+ },
+ "paddypower|skybet": {
+  "control": false,
+  "shared": {
+   "joint": 24,
+   "same": 20,
+   "a_first": 2,
+   "b_first": 2,
+   "solo_a": 31,
+   "solo_b": 40,
+   "share_shared": 0.25263157894736843,
+   "lag_h": 8.749166666666667
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": {
+   "n": 879,
+   "med_abs": 29.0,
+   "p90_abs": 84.0,
+   "a_later": 0.3003412969283277,
+   "med_signed": -21.0
+  },
+  "stamps_all": {
+   "n": 3978,
+   "med_abs": 30.0,
+   "p90_abs": 85.0,
+   "a_later": 0.31573655103066867,
+   "med_signed": -21.0
+  },
+  "outages": {
+   "n": 3782,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 78,
+   "p_b_given_a": null,
+   "p_b": 0.020624008461131677,
+   "p_a": 0.0
+  }
+ },
+ "paddypower|betfair_sb_uk": {
+  "control": false,
+  "shared": {
+   "joint": 33,
+   "same": 29,
+   "a_first": 0,
+   "b_first": 4,
+   "solo_a": 9,
+   "solo_b": 30,
+   "share_shared": 0.4583333333333333,
+   "lag_h": 2.2529166666666667
+  },
+  "listing": {
+   "a_first": 61,
+   "b_first": 0,
+   "same": 43
+  },
+  "stamps_ident": {
+   "n": 619,
+   "med_abs": 32.0,
+   "p90_abs": 89.0,
+   "a_later": 0.32148626817447495,
+   "med_signed": -21.0
+  },
+  "stamps_all": {
+   "n": 1908,
+   "med_abs": 29.0,
+   "p90_abs": 86.0,
+   "a_later": 0.29559748427672955,
+   "med_signed": -18.0
+  },
+  "outages": {
+   "n": 1733,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 22,
+   "p_b_given_a": null,
+   "p_b": 0.012694748990190421,
+   "p_a": 0.0
+  }
+ },
+ "grosvenor|livescorebet": {
+  "control": false,
+  "shared": {
+   "joint": 62,
+   "same": 47,
+   "a_first": 14,
+   "b_first": 1,
+   "solo_a": 67,
+   "solo_b": 11,
+   "share_shared": 0.44285714285714284,
+   "lag_h": 3.4944444444444445
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": {
+   "n": 104,
+   "med_abs": 19.0,
+   "p90_abs": 28.0,
+   "a_later": 0.27884615384615385,
+   "med_signed": -12.0
+  },
+  "stamps_all": {
+   "n": 3914,
+   "med_abs": 17.0,
+   "p90_abs": 45.0,
+   "a_later": 0.37404190086867656,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 3666,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 20,
+   "p_b_given_a": null,
+   "p_b": 0.005455537370430988,
+   "p_a": 0.0
+  }
+ },
+ "grosvenor|virginbet": {
+  "control": false,
+  "shared": {
+   "joint": 65,
+   "same": 47,
+   "a_first": 16,
+   "b_first": 2,
+   "solo_a": 64,
+   "solo_b": 16,
+   "share_shared": 0.4482758620689655,
+   "lag_h": 3.5723611111111113
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": {
+   "n": 134,
+   "med_abs": 12.0,
+   "p90_abs": 37.0,
+   "a_later": 0.5746268656716418,
+   "med_signed": 1.0
+  },
+  "stamps_all": {
+   "n": 3914,
+   "med_abs": 18.0,
+   "p90_abs": 46.0,
+   "a_later": 0.4575881451200818,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 3666,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 20,
+   "p_b_given_a": null,
+   "p_b": 0.005455537370430988,
+   "p_a": 0.0
+  }
+ },
+ "unibet_se|leovegas_se": {
+  "control": false,
+  "shared": {
+   "joint": 33,
+   "same": 32,
+   "a_first": 1,
+   "b_first": 0,
+   "solo_a": 51,
+   "solo_b": 1,
+   "share_shared": 0.38823529411764707,
+   "lag_h": 3.0
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": {
+   "n": 32,
+   "med_abs": 0.0,
+   "p90_abs": 33.0,
+   "a_later": 0.25,
+   "med_signed": 0.0
+  },
+  "stamps_all": {
+   "n": 1068,
+   "med_abs": 16.0,
+   "p90_abs": 41.0,
+   "a_later": 0.40074906367041196,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 800,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": null,
+   "p_b": 0.0,
+   "p_a": 0.0
+  }
+ },
+ "onexbet|marathonbet": {
+  "control": false,
+  "shared": {
+   "joint": 4,
+   "same": 3,
+   "a_first": 1,
+   "b_first": 0,
+   "solo_a": 13,
+   "solo_b": 0,
+   "share_shared": 0.23529411764705882,
+   "lag_h": 12.193055555555556
+  },
+  "listing": {
+   "a_first": 1,
+   "b_first": 0,
+   "same": 132
+  },
+  "stamps_ident": null,
+  "stamps_all": {
+   "n": 1107,
+   "med_abs": 26.0,
+   "p90_abs": 54.0,
+   "a_later": 0.5817524841915086,
+   "med_signed": 9.0
+  },
+  "outages": {
+   "n": 861,
+   "both": 0,
+   "only_a": 20,
+   "only_b": 0,
+   "p_b_given_a": 0.0,
+   "p_b": 0.0,
+   "p_a": 0.023228803716608595
+  }
+ },
+ "betsson|nordicbet": {
+  "control": false,
+  "shared": {
+   "joint": 27,
+   "same": 27,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 0,
+   "solo_b": 9,
+   "share_shared": 0.75,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 124
+  },
+  "stamps_ident": {
+   "n": 21,
+   "med_abs": 29.0,
+   "p90_abs": 29.0,
+   "a_later": 0.09523809523809523,
+   "med_signed": -29.0
+  },
+  "stamps_all": {
+   "n": 938,
+   "med_abs": 26.0,
+   "p90_abs": 60.0,
+   "a_later": 0.38912579957356075,
+   "med_signed": -1.0
+  },
+  "outages": {
+   "n": 731,
+   "both": 0,
+   "only_a": 41,
+   "only_b": 0,
+   "p_b_given_a": 0.0,
+   "p_b": 0.0,
+   "p_a": 0.0560875512995896
+  }
+ },
+ "betfred_uk|boylesports": {
+  "control": true,
+  "shared": {
+   "joint": 2,
+   "same": 1,
+   "a_first": 0,
+   "b_first": 1,
+   "solo_a": 55,
+   "solo_b": 27,
+   "share_shared": 0.023809523809523808,
+   "lag_h": 5.25
+  },
+  "listing": {
+   "a_first": 20,
+   "b_first": 1,
+   "same": 112
+  },
+  "stamps_ident": {
+   "n": 51,
+   "med_abs": 18.0,
+   "p90_abs": 59.0,
+   "a_later": 0.6078431372549019,
+   "med_signed": 7.0
+  },
+  "stamps_all": {
+   "n": 3883,
+   "med_abs": 17.0,
+   "p90_abs": 52.0,
+   "a_later": 0.47592067988668557,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 3586,
+   "both": 0,
+   "only_a": 2,
+   "only_b": 0,
+   "p_b_given_a": 0.0,
+   "p_b": 0.0,
+   "p_a": 0.0005577244841048522
+  }
+ },
+ "betway|casumo": {
+  "control": true,
+  "shared": {
+   "joint": 0,
+   "same": 0,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 38,
+   "solo_b": 11,
+   "share_shared": 0.0,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 7,
+   "same": 126
+  },
+  "stamps_ident": {
+   "n": 126,
+   "med_abs": 21.0,
+   "p90_abs": 45.0,
+   "a_later": 0.36507936507936506,
+   "med_signed": -1.0
+  },
+  "stamps_all": {
+   "n": 4095,
+   "med_abs": 19.0,
+   "p90_abs": 45.0,
+   "a_later": 0.37606837606837606,
+   "med_signed": -1.0
+  },
+  "outages": {
+   "n": 3815,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": null,
+   "p_b": 0.0,
+   "p_a": 0.0
+  }
+ },
+ "leovegas|unibet_uk": {
+  "control": true,
+  "shared": {
+   "joint": 1,
+   "same": 1,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 13,
+   "solo_b": 13,
+   "share_shared": 0.037037037037037035,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 0,
+   "same": 134
+  },
+  "stamps_ident": null,
+  "stamps_all": {
+   "n": 3735,
+   "med_abs": 22.0,
+   "p90_abs": 100.0,
+   "a_later": 0.5400267737617135,
+   "med_signed": 1.0
+  },
+  "outages": {
+   "n": 3832,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 398,
+   "p_b_given_a": null,
+   "p_b": 0.10386221294363257,
+   "p_a": 0.0
+  }
+ },
+ "betfred_uk|williamhill": {
+  "control": true,
+  "shared": {
+   "joint": 1,
+   "same": 1,
+   "a_first": 0,
+   "b_first": 0,
+   "solo_a": 47,
+   "solo_b": 35,
+   "share_shared": 0.012048192771084338,
+   "lag_h": null
+  },
+  "listing": {
+   "a_first": 16,
+   "b_first": 1,
+   "same": 114
+  },
+  "stamps_ident": {
+   "n": 13,
+   "med_abs": 31.0,
+   "p90_abs": 54.0,
+   "a_later": 0.46153846153846156,
+   "med_signed": 0.0
+  },
+  "stamps_all": {
+   "n": 3381,
+   "med_abs": 20.0,
+   "p90_abs": 47.0,
+   "a_later": 0.42295178941141676,
+   "med_signed": 0.0
+  },
+  "outages": {
+   "n": 3434,
+   "both": 1,
+   "only_a": 1,
+   "only_b": 315,
+   "p_b_given_a": 0.5,
+   "p_b": 0.09202096680256261,
+   "p_a": 0.0005824111822947001
+  }
+ },
+ "pinnacle|tipico_de": {
+  "control": true,
+  "shared": {
+   "joint": 4,
+   "same": 3,
+   "a_first": 0,
+   "b_first": 1,
+   "solo_a": 1,
+   "solo_b": 49,
+   "share_shared": 0.07407407407407407,
+   "lag_h": 3.0055555555555555
+  },
+  "listing": {
+   "a_first": 0,
+   "b_first": 13,
+   "same": 67
+  },
+  "stamps_ident": null,
+  "stamps_all": {
+   "n": 740,
+   "med_abs": 19.0,
+   "p90_abs": 89.0,
+   "a_later": 0.7756756756756756,
+   "med_signed": 16.0
+  },
+  "outages": {
+   "n": 580,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": null,
+   "p_b": 0.0,
+   "p_a": 0.0
+  }
+ },
+ "winamax_fr|betclic_fr": {
+  "control": true,
+  "shared": {
+   "joint": 15,
+   "same": 13,
+   "a_first": 2,
+   "b_first": 0,
+   "solo_a": 102,
+   "solo_b": 25,
+   "share_shared": 0.1056338028169014,
+   "lag_h": 7.621944444444445
+  },
+  "listing": {
+   "a_first": 1,
+   "b_first": 1,
+   "same": 132
+  },
+  "stamps_ident": {
+   "n": 1,
+   "med_abs": 29.0,
+   "p90_abs": 29.0,
+   "a_later": 1.0,
+   "med_signed": 29.0
+  },
+  "stamps_all": {
+   "n": 1127,
+   "med_abs": 41.0,
+   "p90_abs": 200.0,
+   "a_later": 0.7755102040816326,
+   "med_signed": 35.0
+  },
+  "outages": {
+   "n": 859,
+   "both": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "p_b_given_a": null,
+   "p_b": 0.0,
+   "p_a": 0.0
+  }
+ }
+}

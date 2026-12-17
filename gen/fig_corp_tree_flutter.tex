@@ -1,0 +1,22 @@
+\begin{tikzpicture}[corp, baseline=(current bounding box.north)]
+\node[hold=2.35cm] (n0) at (1.38,-2.50) {The Sporting Exchange Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 03770548}};
+\node[op=2.35cm] (n1) at (5.50,-1.25) {Power Leisure Bookmakers Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 1034}};
+\node[tech=2.35cm] (n2) at (0.00,-3.75) {Betfair Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 2062}};
+\node[hold=2.35cm] (n3) at (2.75,-3.75) {TSE Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 05172296}};
+\node[hold=2.35cm] (n4) at (1.38,-1.25) {Betfair Group Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 06489716}};
+\node[hold=2.35cm] (n5) at (9.62,-2.50) {Cyan Bidco Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 09136332}};
+\node[hold=2.35cm] (n6) at (9.62,-1.25) {Stars Group Holdings (UK) Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 11316497}};
+\node[op=2.35cm] (n7) at (8.25,-3.75) {Bonne Terre Gaming Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 65519}};
+\node[op=2.35cm] (n8) at (11.00,-3.75) {SBG Sports Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 67370}};
+\node[abroad=2.35cm] (n9) at (5.50,0.00) {Flutter Entertainment plc\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries registered in Ireland 16956}};
+\draw[own] (n0) -- node[pct] {75--100\%} (n2);
+\draw[own] (n0) -- node[pct] {75--100\%} (n3);
+\draw[own] (n4) -- node[pct] {75--100\%} (n0);
+\draw[own] (n5) -- node[pct] {75--100\%} (n7);
+\draw[own] (n5) -- node[pct] {75--100\%} (n8);
+\draw[own] (n6) -- node[pct] {75--100\%} (n5);
+\draw[own] (n9) -- node[pct] {75--100\%} (n1);
+\draw[own] (n9) -- node[pct] {75--100\%} (n4);
+\draw[own] (n9) -- node[pct] {75--100\%} (n6);
+\node[anchor=north west, font=\sffamily\tiny, text width=13.35cm, align=left] at (-1.18,-4.50) {\textcolor{mute}{Licence holders the registers name for this group (no ownership link published in the UK register):}\\[1pt] \mbox{\colorbox{wash}{\textcolor{art}{\bfseries DK}\,Betfair International Plc}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries ES}\,BETFAIR INTERNATIONAL SPAIN SA}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,Bonne Terre Gaming (Sky}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,Flutter Group)}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries IT}\,Betfair Italia S.r.l.}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries MT}\,PPB Counterparty Services Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,Bonne Terre Gaming Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,PPB Counterparty Services Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,TSE Malta LP}}};
+\end{tikzpicture}

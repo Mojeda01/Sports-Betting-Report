@@ -1,0 +1,166 @@
+% Chapter 10: building your own 1X2 book. Numbers from bookmaking.py -> bookmaking.json.
+\section[Building your own 1X2 book (bookmaking)]{Building your own 1X2 book\\{\normalsize\color{mute}Margin allocation, laying off and running a portfolio of books}}\label{sec:bookmaking}
+
+\inshort{The previous chapter looked at the market from the bettor's side; this one switches to the bookmaker's. We build a book on a
+real match, step by step: fair probabilities, a margin, the stakes, and what the book wins or loses on each result. Then we test three
+questions on real prices. \emph{How do UK bookmakers spread their margin?} Mostly like Shin's model, with more on the outsider; the
+two big group pairs add the same number of points to every outcome. \emph{Can a bookmaker pass on unwanted risk?} Almost always:
+62--99\% of the time another UK book offers a better price. \emph{What does running many books at once look like?} A margin
+makes the expected profit certain only if the stakes follow the probabilities. Equal stakes on every outcome leave real risk, even
+over a whole season.}
+
+% ------------------------------------------------------------------
+\subsection*{Step by step: one real match}\addcontentsline{toc}{subsection}{Step by step: one real match}
+\textbf{The match.} Brentford v Manchester City, Premier League, 5 December 2026, using the consensus from the UK snapshot 24 hours
+before kick-off. A book has one column per outcome (1 = home win, X = draw, 2 = away win) and is built in four rows.
+
+\begin{enumerate}[leftmargin=1.5em,label=\textbf{\arabic*.}]
+\item \textbf{Probabilities.} Start from fair probabilities that sum to 100\%. Here they are the market consensus $p^\star$.
+\item \textbf{Margin.} Add a margin so that the implied probabilities sum to more than 100\%. We use 6\% (a typical UK level) and
+spread it \term{additively}: each outcome gets $6/3 = 2$ percentage points, so $q_i = p^\star_i + 0.02$.
+\item \textbf{Odds.} Offer $o_i = 1/q_i$.
+\item \textbf{Stakes, payouts and the book's result.} Suppose clients stake \pounds300 on each outcome (\pounds900 in total). If outcome
+$i$ happens, the book pays out $s_i o_i$, which includes the winning client's own stake, and keeps everything else. So the book's result is
+\[ R_i = \textstyle\sum_j s_j - s_i\,o_i . \]
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & 1 (Brentford) & X (draw) & 2 (Man City) & Sum\\\midrule
+Fair probability $p^\star$ & 29.0\% & 24.2\% & 46.8\% & 100.0\%\\
+With margin $q=p^\star+2$pp & 31.0\% & 26.2\% & 48.8\% & 106.0\%\\
+Odds offered $1/q$ & 3.224 & 3.816 & 2.050 & \\
+Stakes & \pounds300 & \pounds300 & \pounds300 & \pounds900\\
+Payout if this result & \pounds967.06 & \pounds1,144.77 & \pounds615.11 & \\
+\textbf{Book's result if this result} & \textbf{$-$\pounds67.06} & \textbf{$-$\pounds244.77} & \textbf{$+$\pounds284.89} & \\\bottomrule
+\end{tabular}
+\end{center}
+
+Two things are easy to get wrong here. First, the payout row is money \emph{leaving} the book, and it includes the winner's own stake.
+The book's result is the last row, and only one of its three cells will happen. Second, the right way to judge the book is its
+\term{expected value}, the probability-weighted average of the last row:
+\[ \mathrm{E}[R] = \textstyle\sum_i p^\star_i R_i = 0.290(-67.06) + 0.242(-244.77) + 0.468(284.89) = +\pounds54.54 . \]
+This is exactly the margin at work: $\sum_i s_i(1-p^\star_i o_i)$. \textbf{Without a margin the expected value would be zero, however
+the stakes were spread.} The margin is where the profit comes from. Balancing the book controls the risk, not the profit. Even
+though Man City is the most likely result, this book loses money on two of the three results, and a draw costs \pounds245.
+
+\paragraph{Laying off.} The draw is the book's worst result. A bookmaker can pass the risk on by backing the draw itself at another
+bookmaker (\term{laying off}). At that moment Betfred offered 4.00 on the draw: better than our own 3.816, though still below the fair 4.13.
+\begin{itemize}[leftmargin=1.2em]
+\item \emph{Gross lay-off}: stake enough to cover the whole payout, $h = 1{,}144.77/4.00 = \pounds286.19$. Results become $-$\pounds353,
+$+$\pounds614, $-$\pounds1. This over-hedges: it ignores that the book already holds the other \pounds600 of stakes, so it turns a draw
+loss into a draw win and makes the home win worse.
+\item \emph{Net lay-off}: stake only enough to cancel the net loss, $h(4.00-1)=244.77$, so $h=\pounds81.59$. Results become $-$\pounds149,
+\pounds0, $+$\pounds203.
+\end{itemize}
+Laying off has a price: Betfred's 4.00 is below the fair 4.13, so each pound laid off costs 3.2 pence on average. The expected value
+falls from \pounds54.54 to \pounds51.95 (net) or \pounds45.45 (gross). Insurance is never free. It is worth buying only for risk that is too big to carry.
+
+% ------------------------------------------------------------------
+\subsection*{How do real bookmakers spread their margin?}\addcontentsline{toc}{subsection}{How do real bookmakers spread their margin?}
+Step 2 above chose the additive method, but there are several. Each turns fair probabilities $p$ into implied probabilities $q$ that sum
+to $1+M$:
+\begin{center}\small
+\begin{tabular}{@{}llp{7.2cm}@{}}\toprule
+Method & Rule & Where the margin goes\\\midrule
+Proportional & $q_i = p_i(1+M)$ & same \emph{percentage} mark-up on every outcome\\
+Additive & $q_i = p_i + M/3$ & same \emph{points} on every outcome, so a much bigger relative mark-up on outsiders\\
+Power & $q_i = p_i^{\,k}$, $k<1$ & in between; outsiders marked up more\\
+Shin & $q_i \propto \sqrt{z p_i + (1-z)p_i^2}$ & as if guarding against bettors with inside information; outsiders marked up more\\\bottomrule
+\end{tabular}
+\end{center}
+
+To see which one each UK bookmaker uses, we need fair probabilities that don't depend on any of these methods. The betting exchanges
+provide them: their prices carry almost no margin (we kept only snapshots where the best exchange prices summed to 99--103\%), so
+dividing out their small overround barely depends on the method. For each UK book's real margin $M$ we apply all four rules to the
+exchange probabilities and measure how far each falls from the book's actual prices.
+
+\begin{table}[htbp]\centering\small
+\input{gen/tab_k_fit.tex}
+\caption{How well each margin method reproduces each UK bookmaker's real prices: root-mean-square error in implied probability,
+percentage points (lower is better; best in bold). Fitted against exchange-implied fair probabilities, all pre-kick-off UK
+snapshots.}\label{tab:kfit}
+\end{table}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Nobody uses the proportional method.} It is the worst fit for 13 of the 18 books and the worst overall (1.37pp). Every UK
+bookmaker loads its margin more heavily onto outsiders than a flat percentage would. This is the favourite--longshot mark-up of
+Section~1, now explained by how the price is built.
+\item \textbf{Shin's model fits best for 14 of 18 books} (1.01pp overall).
+\item \textbf{The additive method fits best for exactly two pairs: Coral and Ladbrokes (Entain), and William Hill and 888sport (evoke).}
+These are the margin-overlay pairs of Section~8, so the same pricing recipe shows up in a completely different test. A plausible reading
+is that each group builds prices centrally with a points-based margin and then applies each brand's own overlay.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsection*{Can a bookmaker always lay off?}\addcontentsline{toc}{subsection}{Can a bookmaker always lay off?}
+Laying off needs a better price somewhere else. For every UK book and outcome in the last snapshot before each of 134 matches, we checked
+whether another UK book (excluding its own clone) offered strictly better odds. It did \textbf{between 62\% of the time} (Betfair Sportsbook,
+Unibet UK, Betfred, which are already the most generous) \textbf{and 99\%} (LeoVegas, 888sport, Betano). The better price was on
+average 4--11\% higher. In practice a UK bookmaker can almost always pass a liability on, usually at a better price than it is
+offering itself. Clone brands are no help: Betano can never lay off at BetVictor, because their prices are the same.
+
+% ------------------------------------------------------------------
+\subsection*{Running many books at once}\addcontentsline{toc}{subsection}{Running many books at once}
+A real bookmaker runs hundreds of books at the same time. We price all 134 matches with our own 6\% book, take \pounds900 of stakes on
+each (\pounds120,600 in total), and simulate the season's results 20,000 times, drawing each match result from the consensus
+probabilities. Matches are independent, so \textbf{expected values add up across books, and so do variances}. Probabilities of
+particular combinations of results multiply; they never average. Stakes are not in our data, so we try two clearly labelled
+assumptions: \emph{equal} stakes on each outcome, and stakes \emph{proportional} to the fair probability (a ``balanced'' book).
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Margin & Stakes & Expected & 1-in-100 & 1-in-20 & Chance & Worst\\
+method & & profit & worst & worst & of a loss & match\\\midrule
+Proportional & equal & \pounds6,826 & $-$\pounds8,821 & $-$\pounds3,675 & 13.2\% & $-$\pounds9,047\\
+Proportional & proportional & \pounds6,826 & \pounds6,826 & \pounds6,826 & 0\% & $+$\pounds51\\
+Additive & equal & \pounds8,880 & $-$\pounds4,098 & $+$\pounds124 & 4.7\% & $-$\pounds5,292\\
+Additive & proportional & \pounds6,703 & \pounds6,034 & \pounds6,222 & 0\% & $+$\pounds19\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.80\linewidth, height=6cm, xmin=-20000, xmax=26000, ymin=0, ymax=14,
+  xlabel={Season profit over 134 matches, \pounds}, ylabel={Share of simulated seasons, \%}, label style={font=\small},
+  tick label style={font=\scriptsize}, scaled x ticks=false, xticklabel style={/pgf/number format/1000 sep={,}},
+  ymajorgrids, grid style={mute!15}, axis lines*=left,
+  legend style={font=\scriptsize, draw=none, at={(0.02,0.98)}, anchor=north west, legend cell align=left, fill=white}]
+\addplot[const plot mark mid, mute, thick, fill=mute!25, fill opacity=0.5] table[x=x, y=n] {gen/fig_k_prop_equal.dat};
+\addplot[const plot mark mid, art, thick] table[x=x, y=n] {gen/fig_k_addi_equal.dat};
+\draw[ink, dashed] (axis cs:0,0) -- (axis cs:0,16);
+\draw[ink, very thick] (axis cs:6826,0) -- (axis cs:6826,14);
+\node[font=\scriptsize, anchor=west] at (axis cs:7300,13.2) {balanced book: always \pounds6.8k};
+\legend{proportional margin\,/\,equal stakes, additive margin\,/\,equal stakes}
+\end{axis}
+\end{tikzpicture}
+\caption{A season of 134 real matches, each run as our own 6\% book. With stakes proportional to the probabilities the result is a
+certainty (vertical line). With equal stakes it is a gamble with a positive average: the proportional book ends a season in loss
+13\% of the time, the additive book 5\%.}\label{fig:kport}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{A balanced book is one whose stakes follow the probabilities, not one with equal stakes.} With proportional margin and
+proportional stakes, every match pays out the same whatever happens, and the 5.7\% profit is guaranteed. Equal stakes put far too much money
+on outsiders. Over 134 matches the same expected \pounds6,826 then comes with a 13\% chance of ending the season in loss.
+\item \textbf{The additive margin rewards money on outsiders, at a price.} Because it marks outsiders up the most, equal stakes earn
+more: \pounds8,880 instead of \pounds6,826. The intuition that a bookmaker \emph{wants} money on unlikely results is right only when the
+margin is concentrated there. It comes with risk: a single match can still cost \pounds5,292, and one season in twenty barely breaks even.
+\item \textbf{Scale is the bookmaker's real protection.} The chance of a losing season shrinks as more independent books are run,
+because the expected profit grows with the number of matches $n$, while the typical swing grows only with $\sqrt{n}$. This is the
+mathematical reason the industry consolidates, and why the groups in Section~8 run one engine behind several brands.
+\end{itemize}
+
+\input{sections/sec_booksim.tex}
+
+\input{sections/sec_chaos.tex}
+
+\verdict{\textbf{What building a book teaches.} (i) Judge a book by its expected value, and remember that without a margin it is zero
+however you spread the stakes. (ii) The book's result is total stakes minus the one payout that happens, and payouts include the winner's
+stake. (iii) Real UK bookmakers load their margin onto outsiders, mostly in Shin's pattern; Entain and evoke use the additive (points)
+recipe. (iv) Laying off is almost always possible in the UK market, but it costs a little expected value. Hedge only the net exposure.
+(v) Balance means stakes in proportion to the probabilities. Anything else is a bet, which only many independent books and a margin
+make safe.\\[3pt]
+{\footnotesize\color{mute}Stakes are assumptions (equal, or proportional to probability). The data contains prices, not betting
+volumes. Simulated results are drawn from the consensus probabilities, so they show the spread of luck around the measured margin,
+not a forecast.}}

@@ -1,0 +1,108 @@
+\subsection*{Who copies whom?}\addcontentsline{toc}{subsection}{Who copies whom?}
+
+Knowing \emph{that} brands share prices does not tell us \emph{which one makes the price} and which one displays it. With
+snapshots three hours apart we cannot watch a price travel from one bookmaker to another, but copying leaves traces. We ran four
+tests, each on the related pairs and on six unrelated \emph{comparison} pairs, to see what chance alone produces.
+
+\paragraph{Test A: shared mistakes.} Now and then a bookmaker shows a price well out of line with the market, through a slow
+update, a deliberate call or a plain error. Call it a \emph{mistake} when a bookmaker's fair probability for a result is at least 2\,pp
+away from the median of all sportsbooks outside its own family. Independent bookmakers do not make the same mistake at the same time. A copy repeats it, and
+whoever showed it \emph{first} is the likelier source (upstream).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.78\linewidth, height=10cm, bar width=7pt,
+  ytick=data, yticklabels from table={gen/fig_mistakes.dat}{label}, yticklabel style={font=\scriptsize},
+  xlabel={Number of ``mistakes'' (a price at least 2 points away from the rest of the market)}, xlabel style={font=\small},
+  xmin=0, axis lines*=left, xmajorgrids, grid style={mute!15}, tick label style={font=\scriptsize}, enlarge y limits=0.04,
+  area legend, legend style={font=\scriptsize, draw=none, at={(0.5,1.02)}, anchor=south, legend columns=4,
+  /tikz/every even column/.append style={column sep=5pt}}]
+\addplot[fill=art, draw=none] table[x=same, y=i] {gen/fig_mistakes.dat};
+\addplot[fill=ink, draw=none] table[x=afirst, y=i] {gen/fig_mistakes.dat};
+\addplot[fill=mute!60, draw=none] table[x=bfirst, y=i] {gen/fig_mistakes.dat};
+\addplot[fill=mute!15, draw=none] table[x=solo, y=i] {gen/fig_mistakes.dat};
+\legend{{Both at once},{First-named first},{Second-named first},{Only one of them}}
+\end{axis}
+\end{tikzpicture}
+\caption{Shared mistakes. Clones repeat each other's mistakes almost always, in the same snapshot. Unrelated
+comparison pairs (grey labels) almost never share one. The exception, Grosvenor, shares mistakes with LiveScore Bet and Virgin
+Bet, and when the timing differs, Grosvenor shows them first.}\label{fig:mistakes}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Clones share almost every mistake, at the same moment.} Betano and BetVictor shared 145 mistakes (91\% of all the
+mistakes either made), 142 of them in the same snapshot. LiveScore Bet and Virgin Bet: 72 of 72. Unibet NL and SE: 84 of 84. The
+copying happens within minutes, too fast for this data to tell who goes first.
+\item \textbf{Overlay pairs share most mistakes} (about 70\%), also at the same moment, with no clear leader.
+\item \textbf{Unrelated bookmakers almost never do} (0 to 4 each). The partial exception, Winamax FR and Betclic, are both French and
+bound by the same legal cap on payouts, which pushes their prices the same way.
+\item \textbf{Grosvenor goes first.} Grosvenor shares mistakes with LiveScore Bet and Virgin Bet, and when the timing differs,
+\textbf{Grosvenor showed the mistake first 30 times against 3}, with the others following about one snapshot later. Likewise, when
+they disagreed and then matched up again, it was usually LiveScore Bet that moved to Grosvenor's price (74 times against 35).
+\end{itemize}
+
+\paragraph{Test B: who lists a match first?} A copy should never offer a match before its source. The clones always list new
+matches in the same snapshot. Some other pairs show a consistent order, but so do the unrelated comparison pairs, so this mostly
+reflects when the data service picks each bookmaker up. \emph{Inconclusive.}
+
+\paragraph{Test C: how precise are the timestamps?} When two clone brands show the same price, the real time gap between them is
+essentially zero. Any gap in their \texttt{last\_update} timestamps therefore measures the aggregator's own noise: a median of
+15--50\,s, the same as for unrelated bookmakers. So \textbf{a lead of less than about a minute cannot be seen} in this data.
+
+\paragraph{Test D: shared outages.} Occasionally a brand drops out of a snapshot while its competitors are captured. Brands
+that run on one system should go missing together (Table~\ref{tab:dir}).
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Coral and Ladbrokes went missing together 387 times and never separately}: one system serves both.
+\item \textbf{LiveScore Bet and Virgin Bet went missing together 20 times and never separately, while Grosvenor stayed up every time},
+so Grosvenor does not depend on their system.
+\item William Hill went missing 316 times while 888sport stayed, so the two reach the data service separately even though their prices match.
+\item Betano and BetVictor never went missing, so this test cannot help with them.
+\end{itemize}
+
+\begin{table}[htbp]\centering\footnotesize
+\input{gen/tab_direction.tex}
+\caption{Left: the gap between two bookmakers' timestamps when their prices are identical, which measures the data service's own
+delay. Right: snapshots in which a bookmaker was missing although its competitors were captured.}\label{tab:dir}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[
+  bk/.style={draw=ink, rounded corners=2pt, font=\small, minimum height=7mm, minimum width=2.6cm, fill=white},
+  src/.style={bk, draw=art, very thick},
+  lbl/.style={font=\scriptsize, text=mute, align=center},
+  cp/.style={->, >=stealth, art, very thick},
+  eq/.style={ink, thick, double, double distance=2pt}]
+\node[src] (gro) at (0,0) {Grosvenor};
+\node[bk] (ls) at (7,0.6) {LiveScore Bet};
+\node[bk] (vb) at (7,-0.6) {Virgin Bet};
+\draw[eq] (ls) -- (vb);
+\coordinate (j) at (3.6,0);
+\draw[art, very thick] (gro.east) -- (j);
+\draw[cp] (j) |- (ls.west);
+\draw[cp] (j) |- (vb.west);
+\node[lbl, above=3pt] at (2.2,0) {showed 30 of 33};
+\node[lbl, below=3pt] at (2.2,0) {shared mistakes first};
+\node[lbl, anchor=west] at (8.45,0) {clones, 93.6\% identical;\\ go missing together};
+\node[bk] (bt) at (0,-2.3) {Betano};
+\node[bk] (bv) at (7,-2.3) {BetVictor};
+\draw[eq] (bt) -- node[lbl, above=2pt] {98.2\% identical, same snapshot} node[lbl, below=2pt] {direction unknown} (bv);
+\node[src] (wh) at (0,-4.0) {William Hill};
+\node[bk] (s8) at (7,-4.0) {888sport};
+\draw[cp] (wh) -- node[lbl, above=2pt] {same price, $+$0.5 point margin} node[lbl, below=2pt] {separate delivery} (s8);
+\node[src] (co) at (0,-5.7) {Coral};
+\node[bk] (lb) at (7,-5.7) {Ladbrokes};
+\draw[cp] (co) -- node[lbl, above=2pt] {same price, $+$0.5 point margin} node[lbl, below=2pt] {one system: 387 joint outages} (lb);
+\draw[cp] (9.0,-3.4) -- (9.8,-3.4); \node[lbl, anchor=west] at (9.9,-3.4) {price flows this way};
+\draw[eq] (9.0,-4.0) -- (9.8,-4.0); \node[lbl, anchor=west] at (9.9,-4.0) {same price, order unknown};
+\draw[art, very thick, rounded corners=2pt] (9.1,-4.8) rectangle (9.7,-4.5); \node[lbl, anchor=west] at (9.9,-4.65) {likely source};
+\end{tikzpicture}}
+\caption{What the data can say about who copies whom. For the overlays, the arrow points from the base price to the brand that adds
+margin; it is not a measured time lead.}\label{fig:flow}
+\end{figure}
+
+\verdict{\textbf{What these tests settled.} (i) \textbf{Grosvenor appears to be upstream} (revised in the next subsection: all three take Kambi's odds) of LiveScore Bet and Virgin Bet, or at least
+closer to their common source: it shows shared mistakes first, the others move to its price more often than the reverse, and their outages
+do not affect it. (ii) Within the clone pairs, including Betano and BetVictor, copying happens too fast to tell who goes first. (iii)
+Coral and Ladbrokes run on one system; William Hill and 888sport share prices but are delivered separately.\\[3pt]
+\textbf{Still open:} who leads within the clone pairs needs minute-by-minute prices around team-news time, and ownership and supplier
+links are checked against public records in the next subsection.}

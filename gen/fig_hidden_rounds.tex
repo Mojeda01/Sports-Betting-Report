@@ -1,0 +1,9 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.5\linewidth, height=4.6cm, ybar=0pt, bar width=7pt, xtick={1,2,3,4,5,6,7,8}, ymin=0,
+  xlabel={search round}, ylabel={hypotheses}, axis lines=left, tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  legend style={font=\tiny, draw=none, at={(0.5,-0.42)}, anchor=north, legend columns=2}, enlarge x limits=0.08]
+\addplot[fill=wash, draw=mute] coordinates {(1,42) (2,18) (3,14) (4,10) (5,14) (6,8) (7,7) (8,7)};
+\addplot[fill=art, draw=art] coordinates {(1,21) (2,11) (3,3) (4,3) (5,2) (6,1) (7,0) (8,0)};
+\legend{tested, new survivors}
+\end{axis}
+\end{tikzpicture}

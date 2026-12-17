@@ -1,0 +1,124 @@
+% Step 2: public records against the price data (18 UK sportsbooks). Numbers from records.py -> records.json.
+\subsection*{What public records say}\addcontentsline{toc}{subsection}{What public records say}
+
+\inshort{Everything above came from prices alone. Here we check it against public records: the UK Gambling
+Commission's licence register and the companies' own announcements, for all 18 UK sportsbooks. \textbf{The nine
+pairs of brands whose prices agree most often are exactly nine pairs that the records link}, by owner or by pricing
+supplier. The price data found no link the records contradict, and the records explain both surprises: Betano runs on BetVictor's
+licence and technology, and Grosvenor, LiveScore Bet and Virgin Bet all buy their prices from the same supplier, Kambi.}
+
+\paragraph{How we checked.} For each brand we looked up three things: who owns it, which company holds the UK licence it
+trades under, and which company supplies its sportsbook platform and odds (in the industry, its \term{B2B supplier}).
+The register lists every web domain a licence holder operates and marks a domain run for someone else's brand as a
+\term{white label}. Supplier relationships come from press releases and trade press (2016--2026). We fixed the data
+results in the sections above before looking anything up, so the comparison is a genuine test. We did not use any
+private or paid data.
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\input{gen/fig_records_map.tex}}
+\caption{\textbf{The ownership map of UK sportsbook prices, from public records.} Each of the 18 brands is linked to its
+owner (left) and the platform its prices come from (right). Red boxes are brands in one of the nine closest-agreeing pairs in the
+price data. \textbf{WL} = listed as a white label on another company's licence in the Gambling Commission register. Dashed
+lines mark supplier links that are old, being phased out, or not disclosed. $^\dagger$evoke is being taken over by
+Bally's Intralot, with completion expected on 1 January 2027.}\label{fig:recmap}
+\end{figure}
+
+\paragraph{What the records show.}
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Betano is a white label on BetVictor's licence.} The register lists \texttt{betano.co.uk} under BV Gaming
+Ltd (account 39576), BetVictor's licence holder, with the status \emph{White Label}. When Betano entered the UK in 2024, Kaizen
+Gaming and BVGroup announced that BVGroup would supply the technology and customer support. In this market Betano is
+Kaizen's brand running on BetVictor's systems, which is why the two show the same odds 98.2\% of the time. The same licence also
+carries Parimatch, talkSPORT BET and Heart Bingo as white labels, so the same price sheet probably appears under more names
+than we collected.
+\item \textbf{Virgin Bet is a white label in the LiveScore group.} Virgin Bet Ltd (account 54310) lists one domain,
+\texttt{virginbet.com}, as a \emph{White Label}, at the same Gibraltar address as LiveScore Betting and Gaming (account 56859).
+\item \textbf{Kambi supplies Grosvenor, LiveScore Bet and Virgin Bet.} Kambi has powered Rank Group's Grosvenor Sport since 2016,
+with a renewal in 2023. LiveScore Group signed with Kambi in October 2023 and finished moving Virgin Bet onto its platform in July 2024.
+The ``cousins'' in the price data are therefore three customers of one odds supplier, not one owner.
+\item \textbf{The groups are what everyone thinks they are.} Coral and Ladbrokes run on Entain's own platform with central
+risk management, but each keeps ``its own trading identity'', which matches the steady +0.5pp overlay we measured.
+William Hill and 888sport are both evoke brands. Flutter says it has moved Sky Bet onto the platform Paddy Power and Betfair
+already share, which fits Sky Bet's weaker but clear link to the other two.
+\item \textbf{The independents are independent on paper too.} Betfred moved onto its own platform in 2024 (built by Sharp
+Gaming, now Betfred Technology). In 2024 Super Group bought the sportsbook platform Betway had been renting, and
+Unibet has run its own sportsbook since leaving Kambi in 2022. None shares a platform with another UK brand in our data.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar shift=0pt, unbounded coords=jump, width=0.70\linewidth, height=9.2cm, bar width=7pt, xmin=0, xmax=100,
+  y dir=reverse, ytick={0,...,19}, yticklabels from table={gen/fig_records_rank.dat}{label}, table/col sep=comma,
+  xlabel={Snapshots with the same fair prices (within 0.25pp), \%}, label style={font=\small},
+  tick label style={font=\scriptsize}, xmajorgrids, grid style={mute!15}, axis lines*=left,
+  area legend, legend style={font=\scriptsize, draw=none, at={(0.98,0.02)}, anchor=south east}]
+\addplot[fill=art, draw=none] table[x=linked, y=i, col sep=comma] {gen/fig_records_rank.dat};
+\addplot[fill=mute!45, draw=none] table[x=unlinked, y=i, col sep=comma] {gen/fig_records_rank.dat};
+\legend{linked in public records, no public link}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{The data found the records' links without being told about them.} All 153 pairs of UK brands, ranked by how
+often their prices, with the margin removed, agree. These are the top 20. The nine highest are all linked by owner or supplier.
+After them comes a cliff: the first unlinked pair agrees only 12\% of the time.}\label{fig:recrank}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{gen/fig_records_heat.tex}
+\caption{The same comparison for every pair, with brands grouped by pricing platform according to the records (boxes). Numbers are
+the percentage of snapshots in which two brands' fair prices agree to within 0.25pp. If records and data agreed perfectly, every
+dark cell would sit inside a box. They nearly do. The exceptions are Casumo and LeoVegas, which sit inside the Kambi box
+but look independent.}\label{fig:recheat}
+\end{figure}
+
+\paragraph{The scorecard.}
+\begin{center}\small
+\begin{tabular}{p{4.2cm}p{4.6cm}p{5.4cm}}
+\toprule
+Claim from the price data & Public record & Verdict\\
+\midrule
+Betano / BetVictor are clones & Betano is a white label on BetVictor's licence, using BVGroup technology & \textbf{Confirmed}, and the reason found\\
+LiveScore Bet / Virgin Bet are clones & same group; Virgin Bet is a white label; both on Kambi & \textbf{Confirmed}\\
+Coral / Ladbrokes: one system, margin overlay & Entain platform; ``own trading identity'' per brand & \textbf{Confirmed}\\
+William Hill / 888sport: overlay & both evoke brands & \textbf{Consistent} (shared trading not disclosed)\\
+Paddy Power, Betfair, Sky Bet related & Flutter; Sky Bet moved onto the shared platform & \textbf{Confirmed}\\
+Grosvenor is a ``cousin'' of LiveScore / Virgin & all three are Kambi customers & \textbf{Confirmed}, and the reason found\\
+Betfred, Betway, BoyleSports, Unibet UK independent & own or undisclosed platforms & \textbf{Consistent}\\
+Casumo and LeoVegas independent & both had Kambi deals & \textbf{Partly contradicted}; see below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The two pairs that don't fit, and what they teach.} Two Kambi customers, Casumo and LeoVegas, do \emph{not} look like the
+other Kambi brands: they agree with them in only 4--7\% of snapshots, about the same as unrelated bookmakers. The records suggest
+why. LeoVegas extended its Kambi contract only as a bridge while it moved to its own sportsbook, called \emph{Tiger}, which launched
+in the UK in August 2026, months before our data starts. For Casumo, the Kambi deal dates from 2018, and we found no recent source
+that it still applies. The broader lesson is that \textbf{buying from the same supplier does not mean showing the same prices}.
+Kambi sells several levels of service, from a full turnkey sportsbook to a raw odds feed that the operator adjusts itself, so a
+shared supplier is necessary for a shared price but not enough on its own. The price data measures what actually reaches the
+customer, which a contract cannot tell you.
+
+\paragraph{Correcting ourselves on Grosvenor.} Earlier, in ``Who copies whom?'', Grosvenor looked \emph{upstream} of LiveScore Bet
+and Virgin Bet: it showed their shared mistakes first, and they moved to its price more often than the reverse. The records point
+to a simpler explanation: none of the three copies the others; all three take Kambi's odds. Grosvenor has been on Kambi for ten
+years and probably passes Kambi's updates through with fewer changes of its own, so it shows them first. LiveScore Bet and Virgin
+Bet share their own systems on top of Kambi, which is why they go offline together while Grosvenor stays up. Grosvenor is
+\emph{closer to the source}, not the source itself.
+
+\paragraph{Two leads for later.} The 10th and 11th closest pairs, LeoVegas / Unibet UK (12\%) and Casumo / Unibet UK (11\%), have
+no public link. Both brands were Kambi customers, and Unibet's owner now buys Kambi's odds feed (agreed in November 2025). A
+common feed with different adjustments on top would produce exactly this weak but above-chance agreement. Separately, BV
+Gaming's register entry shows three more white labels (Parimatch, talkSPORT BET, Heart Bingo) that probably carry BetVictor's
+prices. Adding them to the collector would let us test that directly.
+
+\verdict{\textbf{What step 2 settled.} The price data alone sorted 18 brands into the same families that the licence register and
+supplier announcements describe, with no false links among the nine strongest pairs. Two links were unknown to us beforehand and are
+now explained: \textbf{Betano is a white label on BetVictor's licence and technology}, and \textbf{Grosvenor, LiveScore Bet and
+Virgin Bet all take their odds from Kambi}. Counted by pricing system rather than by shopfront, the UK market in our data has about
+11 independent prices, not 18.\\[3pt]
+{\footnotesize\color{mute}\textbf{Sources.} UK Gambling Commission public register, accounts 39576 (BV Gaming Ltd), 54310 (Virgin Bet
+Ltd), 56859 (LiveScore Betting and Gaming (Gibraltar) Ltd), 61549 (Recro Ltd, Casumo), 39372 (Betway Ltd), read December 2026.
+Trade press: iGaming Business and SBC News on Betano/BVGroup (April and May 2024); Kambi and LiveScore (October 2023, July 2024);
+Kambi and Rank (2016, 2023); LeoVegas and Kambi (July 2025) and Tiger (August 2026); FDJ United and Kambi (November 2025); Betfred
+Technology (May 2024); Super Group and Apricot (May 2024); Flutter UKI platform (2026); Entain on Coral (2025); Bally's Intralot and
+evoke (June and December 2026). The register entries for the Entain, Flutter, evoke, Rank, LeoVegas, Betfred and BoyleSports licences
+were not checked; their links rest on company announcements.}}

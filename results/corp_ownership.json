@@ -1,0 +1,301 @@
+{
+ "stats": {
+  "companies": 319,
+  "active": 307,
+  "psc_person": 243,
+  "psc_corporate": 147,
+  "psc_super_secure": 0,
+  "corporate_officers": 45,
+  "dormant": 10
+ },
+ "statements": {
+  "no-individual-or-entity-with-signficant-control": 24
+ },
+ "concealing_statements": 0,
+ "no_owner_active": [
+  "THE RANK GROUP PLC",
+  "XANADU CONSULTANCY LIMITED",
+  "TDL SPORTS LIMITED"
+ ],
+ "shared_addresses": [
+  [
+   "B3 3AX",
+   10
+  ],
+  [
+   "EC1V 2NX",
+   10
+  ],
+  [
+   "WC1N 3AX",
+   8
+  ],
+  [
+   "WC1B 3AU",
+   7
+  ],
+  [
+   "SL6 8BN",
+   7
+  ]
+ ],
+ "lanes": {
+  "0": 6,
+  "1": 5,
+  "2": 4,
+  "3": 5,
+  "4": 5
+ },
+ "groups": [
+  {
+   "g": "Flutter",
+   "brands": "Paddy Power, Betfair, Sky Bet",
+   "lane": 0,
+   "ex": "NYSE, LSE",
+   "hub": "Ireland",
+   "top": "Spread: Capital Group, Vanguard, BlackRock (about 4--13\\% each)",
+   "src": "P",
+   "sig": "L U H"
+  },
+  {
+   "g": "Entain",
+   "brands": "Coral, Ladbrokes",
+   "lane": 0,
+   "ex": "LSE",
+   "hub": "Isle of Man",
+   "top": "Capital Group 10\\%, JPMorgan 6.7\\%, BlackRock 6.3\\%",
+   "src": "A",
+   "sig": "L H X"
+  },
+  {
+   "g": "evoke",
+   "brands": "William Hill, 888sport",
+   "lane": 0,
+   "ex": "LSE",
+   "hub": "Gibraltar",
+   "top": "Dalia Shaked about 19\\%, Artemis 9.9\\%, JPMorgan 5.2\\%",
+   "src": "A",
+   "sig": "L U H X"
+  },
+  {
+   "g": "Betsson",
+   "brands": "Betsson, NordicBet",
+   "lane": 0,
+   "ex": "Nasdaq Sthlm",
+   "hub": "Malta",
+   "top": "Founding families 41\\% of votes, 11\\% of capital",
+   "src": "A",
+   "sig": "L H X"
+  },
+  {
+   "g": "Super Group",
+   "brands": "Betway",
+   "lane": 0,
+   "ex": "NYSE",
+   "hub": "Guernsey",
+   "top": "Founders among the largest holders",
+   "src": "A",
+   "sig": "L H"
+  },
+  {
+   "g": "Codere Online",
+   "brands": "Codere",
+   "lane": 0,
+   "ex": "Nasdaq",
+   "hub": "Luxembourg",
+   "top": "Codere group majority",
+   "src": "P",
+   "sig": "L H"
+  },
+  {
+   "g": "Rank",
+   "brands": "Grosvenor",
+   "lane": 1,
+   "ex": "LSE; parent HKEX",
+   "hub": "Hong Kong",
+   "top": "Guoco Group 56\\% (Hong Leong, Malaysia)",
+   "src": "A",
+   "sig": "L U R"
+  },
+  {
+   "g": "FDJ United",
+   "brands": "Unibet",
+   "lane": 1,
+   "ex": "Euronext Paris",
+   "hub": "Malta",
+   "top": "FDJ about 99\\% of Kindred",
+   "src": "A",
+   "sig": "L H"
+  },
+  {
+   "g": "MGM Resorts",
+   "brands": "LeoVegas, Casumo",
+   "lane": 1,
+   "ex": "NYSE",
+   "hub": "Malta",
+   "top": "MGM 100\\% of LeoVegas",
+   "src": "P",
+   "sig": "L H"
+  },
+  {
+   "g": "Banijay",
+   "brands": "Betclic, Tipico",
+   "lane": 1,
+   "ex": "Euronext Ams.",
+   "hub": "Malta",
+   "top": "Banijay majority of Tipico; CVC and founders keep a stake",
+   "src": "A",
+   "sig": "L H"
+  },
+  {
+   "g": "Sega Sammy",
+   "brands": "Coolbet",
+   "lane": 1,
+   "ex": "Tokyo",
+   "hub": "Malta",
+   "top": "Sega Sammy 100\\% of GAN (2025)",
+   "src": "A",
+   "sig": "L H"
+  },
+  {
+   "g": "bet365",
+   "brands": "bet365",
+   "lane": 2,
+   "ex": "",
+   "hub": null,
+   "top": "Denise Coates 50--75\\%, Coates family",
+   "src": "R",
+   "sig": "R U"
+  },
+  {
+   "g": "Betfred",
+   "brands": "Betfred",
+   "lane": 2,
+   "ex": "",
+   "hub": null,
+   "top": "Done family, partly through a trust",
+   "src": "R",
+   "sig": "R U"
+  },
+  {
+   "g": "Smarkets",
+   "brands": "Smarkets",
+   "lane": 2,
+   "ex": "",
+   "hub": null,
+   "top": "Founder Jason Trost (influence, no 25\\% holder)",
+   "src": "R",
+   "sig": "R U"
+  },
+  {
+   "g": "PMU",
+   "brands": "PMU",
+   "lane": 2,
+   "ex": "",
+   "hub": null,
+   "top": "Mutual of the French racing societies (GIE)",
+   "src": "A",
+   "sig": "R"
+  },
+  {
+   "g": "BVGroup",
+   "brands": "BetVictor",
+   "lane": 3,
+   "ex": "",
+   "hub": "Gibraltar",
+   "top": "Michael Tabor (since 2014)",
+   "src": "P",
+   "sig": "H P"
+  },
+  {
+   "g": "Kaizen Gaming",
+   "brands": "Betano",
+   "lane": 3,
+   "ex": "",
+   "hub": "Malta",
+   "top": "Allwyn 36.75\\%; rest founders",
+   "src": "P",
+   "sig": "H P"
+  },
+  {
+   "g": "BoyleSports",
+   "brands": "BoyleSports",
+   "lane": 3,
+   "ex": "",
+   "hub": "Ireland",
+   "top": "Founder John Boyle (sale reported)",
+   "src": "P",
+   "sig": "H P"
+  },
+  {
+   "g": "Pinnacle",
+   "brands": "Pinnacle",
+   "lane": 3,
+   "ex": "",
+   "hub": "Curaçao",
+   "top": "Magnus Hedman (press; company names conflict)",
+   "src": "P",
+   "sig": "O P"
+  },
+  {
+   "g": "1xBet",
+   "brands": "1xBet",
+   "lane": 3,
+   "ex": "",
+   "hub": "Cyprus / Curaçao",
+   "top": "Disputed; alleged Russian owners",
+   "src": "P",
+   "sig": "O P"
+  },
+  {
+   "g": "LiveScore Group",
+   "brands": "LiveScore Bet, Virgin Bet",
+   "lane": 4,
+   "ex": "",
+   "hub": "Gibraltar",
+   "top": "Not confirmed",
+   "src": "",
+   "sig": "H"
+  },
+  {
+   "g": "Winamax",
+   "brands": "Winamax",
+   "lane": 4,
+   "ex": "",
+   "hub": "France",
+   "top": "Not confirmed (founders, private)",
+   "src": "",
+   "sig": ""
+  },
+  {
+   "g": "Matchbook",
+   "brands": "Matchbook",
+   "lane": 4,
+   "ex": "",
+   "hub": "Alderney",
+   "top": "Triplebet Ltd; owners not found",
+   "src": "",
+   "sig": "O"
+  },
+  {
+   "g": "Marathonbet",
+   "brands": "Marathonbet",
+   "lane": 4,
+   "ex": "",
+   "hub": "Alderney / Curaçao",
+   "top": "Alderney, Guernsey, Curaçao entities",
+   "src": "",
+   "sig": "O"
+  },
+  {
+   "g": "Offshore US books",
+   "brands": "BetOnline, MyBookie, Everygame, GTbets, BetAnySports",
+   "lane": 4,
+   "ex": "",
+   "hub": "Panama / Curaçao / Antigua",
+   "top": "Companies only (e.g. Duranbah Ltd N.V.)",
+   "src": "P",
+   "sig": "O"
+  }
+ ]
+}

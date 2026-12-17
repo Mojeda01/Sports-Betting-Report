@@ -1,0 +1,506 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern}\usepackage{microtype}
+\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{array}\usepackage{longtable}
+\usepackage{xcolor}\usepackage{enumitem}\usepackage{titlesec}\usepackage{caption}
+\usepackage{pgfplots}\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,shapes.geometric}\pgfplotsset{compat=1.18}
+\usepackage{adjustbox}
+\usepackage[hidelinks]{hyperref}\usepackage{xurl}
+\definecolor{art}{HTML}{9C1A2E}\definecolor{ink}{HTML}{1F2328}\definecolor{mute}{HTML}{6B7280}\definecolor{wash}{HTML}{F6F7F8}
+\color{ink}
+\linespread{1.06}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\titleformat{\section}{\Large\bfseries}{\textcolor{art}{\thesection}}{0.8em}{}[\vspace{-0.6ex}\textcolor{art}{\rule{\linewidth}{0.4pt}}]
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\setcounter{section}{-1}
+\captionsetup{font=small,labelfont={bf,color=art}}
+\setlist{itemsep=3pt,topsep=3pt}
+% boxes
+\newcommand{\inshort}[1]{\par\smallskip\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{3pt}%
+  {\color{art}\small\bfseries IN SHORT}\\[2pt]#1\vspace{3pt}}}\par\medskip}
+\newcommand{\verdict}[1]{\par\smallskip\noindent\fcolorbox{art}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}\par\smallskip}
+\newcommand{\q}[1]{\par\smallskip\noindent\textcolor{art}{\rule[0.3ex]{1.2em}{0.6pt}}\ \textit{#1}\par\smallskip}
+\newcommand{\term}[1]{\textbf{#1}}
+
+\begin{document}
+\begin{titlepage}
+\input{gen/fig_cover.tex}\par
+\vspace*{14.2cm}
+\noindent{\color{art}\rule{3cm}{0.8pt}}\par\vspace{10pt}
+\noindent{\fontsize{30}{34}\selectfont\bfseries Who Really Sets the Odds?}\par\vspace{10pt}
+\noindent{\Large\color{ink!80}What 342,519 football prices from 43 bookmakers reveal\\[2pt] about how betting markets work}\par
+\vfill
+\noindent{\small\color{mute}
+\begin{tabular}{@{}ll}
+Coverage & Premier League and Champions League, 27 October to 11 December 2026\\
+Scale & 152 matches \quad·\quad 43 bookmakers \quad·\quad 342,519 prices\\
+Data & Resonance Data API (\texttt{/api/v1/odds}), collected from The Odds API\\
+Results & football-data.co.uk\\
+\end{tabular}}\par\vspace{8pt}
+\noindent{\footnotesize\color{mute}\textit{Cover: 43 lines, one per bookmaker, braided into the handful of pricing engines behind them.}}
+\end{titlepage}
+
+{\small\setlength{\parskip}{0pt}\renewcommand{\contentsname}{\Large Contents}\tableofcontents}
+\clearpage
+
+\section{The report on one page}
+
+For six weeks a collector recorded snapshots of the betting odds that 43 bookmakers offered on 152 football matches, every few
+hours, until kick-off. That produced 342,519 prices. This report asks what those prices reveal about the businesses behind
+them. Here are the answers, in brief. Each section after this one explains one of them, and a short primer on how odds work
+follows this page.
+
+\begin{enumerate}[leftmargin=1.5em,label=\textbf{\arabic*.},itemsep=6pt]
+\item \textbf{Bookmakers agree almost completely.} Once their profit margin is removed, the 43 bookmakers' forecasts are
+nearly identical, and none of them predicts results measurably better than the average of the rest. The best guide to a
+match is the market as a whole, not any single bookmaker.
+
+\item \textbf{The price of a bet varies enormously, and the underdog pays most.} Bookmakers keep between 1\% and 14\% of every
+pound staked, depending on the company. All of them charge more on the outsider than on the favourite: about
+2.3 times as much.
+
+\item \textbf{Twenty brands, about eleven opinions.} Many bookmaker brands do not set their own prices. Some show exactly the same
+price as a sister brand (LiveScore Bet and Virgin Bet; Betano and BetVictor, which have different owners). Others copy a
+sister's price and quietly take a little more (888sport copies William Hill and Ladbrokes copies Coral, each adding about half a
+percentage point). Running a trading team is expensive; adding another logo is cheap.
+
+\item \textbf{Betting early does not pay.} The old idea that early odds are generous is not true here. A bet on an underdog
+placed more than two days before a match was, on average, 1.7\% worse than the price available at the end.
+
+\item \textbf{Free money exists, briefly.} About 3.7 times a day, prices across different bookmakers lined up so that backing every
+outcome guaranteed a profit, an \emph{arbitrage}. The typical profit was under half a percent and three quarters of these chances
+vanished within three hours. They are real, but too small and too short-lived to use with this data.
+
+\item \textbf{Hints of a bias towards the draw.} Draws happened in 32\% of Premier League matches while the odds implied 24\%. That
+is a known pattern in football betting, but sixty matches are too few to be sure.
+\end{enumerate}
+
+\paragraph{Where the data came from.} Every price in this report passed through one machine: a
+\textbf{Dell PowerEdge R610} rack server kept at home, running Proxmox VE 7.4 on Debian 11. It has two
+\textbf{Intel Xeon E5620} processors from 2010 (4 cores each, no AVX) and \textbf{72 GB of ECC memory}, which is old but plenty for
+a job that wakes up every 15 minutes. A small Python collector polls The Odds API on its free plan (500 requests a month), spending
+about 15 requests a day plus extra snapshots in the hours before kick-off. It writes every price to a SQLite database. A
+read-only web API on the same server, the Resonance Data API, then serves the prices, and this report fetched all of them from it.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm,
+  st/.style={draw=ink, fill=wash, rounded corners=2pt, align=center, inner sep=4pt, minimum height=1.05cm},
+  ar/.style={-{Stealth[length=2mm]}, art, thick}]
+\node[st] (a) {The Odds API\\{\scriptsize\color{mute}43 bookmakers}};
+\node[st, right=of a] (b) {Collector\\{\scriptsize\color{mute}every 15 min}};
+\node[st, right=of b] (c) {SQLite\\{\scriptsize\color{mute}datastore volume}};
+\node[st, right=of c] (d) {Resonance\\Data API};
+\node[st, right=of d] (e) {This report\\{\scriptsize\color{mute}Python + \LaTeX}};
+\draw[ar] (a) -- (b); \draw[ar] (b) -- (c); \draw[ar] (c) -- (d); \draw[ar] (d) -- (e);
+\begin{scope}[on background layer]
+\node[draw=art, dashed, rounded corners=4pt, inner sep=5pt, fit=(b)(c)(d),
+  label={[font=\scriptsize\color{art}]below:Dell R610 \,·\, 2$\times$ Xeon E5620 \,·\, 72 GB ECC}] {};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+The hardware left one mark on the data. From about 29 October the server's data volume ran out of \emph{inodes}, the
+file-system slots that track files: it still had 48 GB free, but nowhere to record a new file. The collector kept failing until the
+volume was cleaned up, so the record thins out at the end of October and has \textbf{no snapshots at all from 3 to 13 November}.
+The prices collected before and after are unaffected, but matches played in that window have few or no prices.
+
+\section*{How betting odds work: a two-minute primer}\addcontentsline{toc}{section}{How betting odds work: a two-minute primer}
+
+\term{Odds} in this report are \emph{decimal odds}: the total amount you receive for each pound staked if you win. Odds of 3.00 mean a
+\pounds1 bet returns \pounds3 (your stake plus \pounds2 profit).
+
+\term{Odds hide a probability.} Odds of 3.00 imply a one-in-three chance (1 divided by 3.00 = 33\%). Odds of 2.00 imply 50\%.
+
+\term{The bookmaker's margin (the overround).} A football match has three possible results: home win, draw or away win. Exactly one will happen, so
+their true probabilities add up to 100\%. Bookmakers' odds add up to \emph{more}, and the excess is the bookmaker's built-in profit:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & Home win & Draw & Away win\\\midrule
+Odds offered & 2.00 & 3.40 & 3.60\\
+Implied probability $q=1/o$ & 50.0\% & 29.4\% & 27.8\%\\\midrule
+\multicolumn{4}{@{}l}{Total: 107.2\%, so the overround $\text{OR}=\sum q-1$ is \textbf{7.2\%}}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Fair probabilities} are what remains after the margin is taken out (``de-vigging''): the bookmaker's actual forecast. They are what we compare
+across bookmakers. We use \emph{Shin's method}, which assumes more of the margin sits on outsiders (Appendix~\ref{app:methods}).
+
+\term{The market consensus} $p^\star$ is the median fair probability across all bookmakers at the same moment. This report uses it as
+the reference price.
+
+\term{Exchanges} (Betfair Exchange, Smarkets, Matchbook) are not bookmakers. They let customers bet against each other and take a
+commission of around 2\% on winnings. They are marked $\dagger$ in the tables.
+
+\term{Snapshots.} The collector does not watch prices continuously. It takes a snapshot of all prices every three hours or so
+(more often near kick-off). Anything that happens between two snapshots is invisible, a limitation that recurs throughout.
+
+A \term{percentage point} (pp, or ``point'') is the plain difference between two percentages: from 24\% to 31\% is 7\,pp.
+
+\term{Sportsbooks} are ordinary bookmakers, as opposed to exchanges. \term{The close} or \term{closing line} is the last price before
+kick-off.
+
+\section[How much do bookmakers charge? (overround)]{How much do bookmakers charge?\\{\normalsize\color{mute}Overround and margin allocation}}
+
+\inshort{The cheapest bookmakers keep about 1\% of the money staked; the most expensive keep 13--14\%. Every bookmaker puts more of
+its margin on the outsider than on the favourite. If you back underdogs, you pay the most.}
+
+Figure~\ref{fig:or} ranks all 43 bookmakers by their average overround. The range is striking for what is essentially the same product:
+the same matches, at the same time.
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Most expensive (11--14\%):} the French bookmakers (Unibet FR, Winamax FR, PMU, Betclic), BetVictor and Betano.
+\item \textbf{The UK high street (5--8\%):} William Hill, Paddy Power, Sky Bet, Ladbrokes, Coral and others.
+\item \textbf{Cheapest (under 2\%):} 1xBet, Matchbook and the other exchanges.
+\end{itemize}
+
+\q{Where is the margin hidden?}
+
+A bookmaker does not have to spread its margin evenly. Measured against Shin fair probabilities, \emph{every single bookmaker} loads it onto the
+outsider (the \emph{longshot}): the underdog's odds carry on average about \textbf{2.3 times} the mark-up of the favourite's (see Table~\ref{tab:or} in
+Appendix~\ref{app:tables}). This is a sensible business choice. Underdog backers are often casual punters chasing a big payout, and
+they are less likely to compare prices.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.9\linewidth, height=13.5cm, bar width=5pt,
+  ytick=data, yticklabels from table={gen/fig_or.dat}{book}, yticklabel style={font=\scriptsize},
+  xlabel={Average overround, \% (share of stakes the bookmaker keeps)}, xlabel style={font=\small},
+  xmin=0, xmax=15, axis lines*=left, xmajorgrids, grid style={mute!25},
+  tick label style={font=\scriptsize}, enlarge y limits=0.02]
+\addplot[fill=art, draw=none] table[x=mean, y=i] {gen/fig_or.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Average margin per bookmaker across all prices before kick-off, cheapest at the top. On the same matches, the most
+expensive bookmaker keeps about 12 points more than the cheapest.}\label{fig:or}
+\end{figure}
+
+Exchanges need one caution. Their \emph{median} overround is about 1\%, but their \emph{mean} looks higher (6--8\%) because,
+days before a match, liquidity is thin: few customers are offering bets and the best available price on an outsider can be poor. That reflects
+how busy the exchange is, not what it charges.
+
+\section[Which bookmaker predicts best? (calibration)]{Which bookmaker predicts best?\\{\normalsize\color{mute}Closing-price accuracy: log-loss, Brier score and calibration}}
+
+\inshort{None measurably. We scored every bookmaker's final forecast against the actual results of 60 Premier League matches. The
+differences between them are tiny and well within the range of luck. The fairest benchmark is therefore the whole market's
+consensus, which the rest of the report uses.}
+
+A forecast can be scored once the results are known. A good forecaster gives high probabilities to things that happen. We
+used two standard \emph{proper scoring rules}, \emph{log-loss} (in nats) and the \emph{Brier score} (Appendix~\ref{app:methods}). For both, \textbf{lower is
+better}, and pure guessing (one-third for each result) scores 1.0986 and 0.6667.
+
+\begin{table}[htbp]\centering\small
+\input{gen/tab_t2.tex}
+\caption{Forecast scores of each bookmaker's final prices, 60 Premier League matches. Lower is better. The top eight, the market
+consensus and the bottom five are shown.}\label{tab:ll}
+\end{table}
+
+All bookmakers that priced all 60 matches fit within a band of 0.016 nats, a small fraction of the gap between any of them and pure
+guessing. The nominal winner, Betsson, beats the market consensus by so little that the result could easily reverse with a different
+set of matches (paired bootstrap 95\% confidence interval for the difference: $-0.014$ to $+0.003$ nats, which crosses zero). The bottom five look
+worse only because they priced 50 of the matches, which happened to be harder ones; on the same matches they match the consensus.
+
+\textbf{What this means:} bookmakers essentially share one view of each match. Telling them apart would take thousands of matches,
+not sixty. Pinnacle, often called the sharpest bookmaker in the industry, ranks fourth, but it appears in only one snapshot in five
+here, so it cannot serve as the benchmark.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm, height=6.4cm, xmin=0, xmax=1, ymin=0, ymax=1,
+  xlabel={Probability the market gave}, ylabel={How often it actually happened},
+  label style={font=\small}, tick label style={font=\scriptsize}, grid=major, grid style={mute!20}, axis lines*=left]
+\addplot[mute, dashed, domain=0:1] {x};
+\addplot[art, thick, mark=*, mark size=1.6pt, visualization depends on={\thisrow{n} \as \n},
+  nodes near coords={\tiny\pgfmathprintnumber{\n}}, every node near coord/.append style={anchor=south west, mute}]
+  table[x=pred, y=obs] {gen/fig_rel.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Reliability (calibration) diagram of the closing consensus, 10 bins. If the market were perfectly calibrated, points would sit on the dashed line. Results the market
+gave under 30\% happened slightly more often than predicted; strong favourites won slightly less often. Small numbers by the points
+show how many results each is based on: those under 20 are mostly noise.}\label{fig:rel}
+\end{figure}
+
+\section[Do bookmakers move together? (price discovery)]{Do bookmakers move together?\\{\normalsize\color{mute}Price discovery and lead--lag}}
+
+\inshort{Almost completely, at least as far as snapshots taken three hours apart can show. When the market's view of a match shifts,
+82--100\% of bookmakers have already followed by the next snapshot. Three related UK brands (Grosvenor, LiveScore Bet and Virgin Bet)
+lag most, missing over a quarter of moves.}
+
+We define a \emph{market move} as $p^\star$ for a result changing by at least 1\,pp between two snapshots. There
+were 356 such moves. For each one, we checked whether each bookmaker moved its own price the same way in the same window, and if not,
+whether it caught up by the next snapshot.
+
+Nearly everyone keeps pace. The full table is in Appendix~\ref{app:tables} (Table~\ref{tab:lag}). The bottom of the list is not
+random: Grosvenor, LiveScore Bet and Virgin Bet miss the same moves (47--49 out of 213 each) and charge similar margins. Section~\ref{sec:engines}
+explains why: Virgin Bet and LiveScore Bet show identical prices, and Grosvenor shares their pricing system.
+
+\textbf{Who moves first?} Unfortunately, this data cannot say. When every bookmaker has moved within the same three-hour window,
+ordering them needs snapshots taken every minute or so. Each price carries a \texttt{last\_update} timestamp, but it records when the aggregator collected it, not when the bookmaker changed
+it, so lead--lag tests such as cross-correlation or Granger causality cannot be run at this resolution.
+
+\section[Is it better to bet early or late? (CLV)]{Is it better to bet early or late?\\{\normalsize\color{mute}Closing line value (CLV)}}
+
+\inshort{Late. Prices taken days before a match were, on average, slightly \emph{worse} than the final prices, especially for underdogs
+(1.7\% worse when taken more than 48 hours out). The best time to back an underdog in this data was 1--6 hours before kick-off.}
+
+Professional bettors judge a bet by its \emph{closing line value}: whether it beat the closing price, which reflects all available
+information. For a price $o_t$ taken before kick-off, $\text{CLV}=o_t/o_{\text{close}}-1$, using the same bookmaker and result. Positive
+CLV means the early price was better.
+
+\begin{figure}[htbp]\centering
+{\centering\small
+\input{gen/tab_t4.tex}\par}\bigskip
+{\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth, height=5.2cm, xtick={0,...,4},
+  xticklabels={$>$48h,24--48h,6--24h,1--6h,15m--1h}, tick label style={font=\scriptsize},
+  xlabel={Time before kick-off}, ylabel={Mean CLV, \%}, label style={font=\small}, ymajorgrids, grid style={mute!20}, axis lines*=left,
+  legend style={font=\scriptsize, draw=none, at={(0.98,0.02)}, anchor=south east}]
+\addplot[mute, thick, mark=o] table[x=i, y=fav] {gen/fig_clv.dat};
+\addplot[art, thick, mark=*] table[x=i, y=dog] {gen/fig_clv.dat};
+\addplot[ink, dashed, domain=0:4] {0};
+\legend{Favourite, Other outcomes}
+\end{axis}
+\end{tikzpicture}\par}
+\caption{How early prices compare with the final price, from 209,460 comparisons. Below the dashed line, waiting would have
+paid better.}\label{fig:clv}
+\end{figure}
+
+The reason ties back to Section 1. Early on, bookmakers protect themselves where they always do, on the outsider, and as the match
+approaches and competition sharpens, that extra margin is squeezed out. Favourites show the reverse, with a small gain (0.3\%) for
+early backers.
+
+One gap matters here: the collector never took a snapshot in the final 15 minutes before kick-off, so the true closing price is never
+seen. Its last snapshot is usually one to two hours out.
+
+\section[Can you find bets with an edge? (expected value)]{Can you find bets with an edge?\\{\normalsize\color{mute}Expected value (EV) against the consensus, and a backtest}}
+
+\inshort{Sometimes, at a few bookmakers. About 1 in 6 of 1xBet's prices were better than fair, and about 1 in 10 at the exchanges, even
+after commission. At the big UK bookmakers it almost never happens. A test of betting on every such price was profitable, but on
+far too few bets to prove anything.}
+
+A bet has an \emph{edge}, or positive expected value, when $\text{EV}=p^\star\cdot o-1>0$: the odds pay more than the fair
+probability justifies. For example, if a result has a
+fair probability of 40\% (fair odds 2.50) and a bookmaker offers 2.70, the bet is worth 8\% more than it costs, on average.
+We computed EV for every price against $p^\star$, net of a 2\% commission for exchanges.
+
+\begin{table}[htbp]\centering\small
+\input{gen/tab_t5.tex}
+\caption{Share of each bookmaker's prices that were better than the market's fair price (top 12). ``Best 1 in 100'' shows how far
+above fair the top 1\% of its prices were.}\label{tab:ev}
+\end{table}
+
+Such opportunities last a median of about three hours, the gap between two snapshots, so their real lifetime is shorter than this data can
+measure.
+
+\textbf{Backtest: would it have made money?} We simulated flat-staking \pounds1 on the first sighting of every price at least 2\% better than fair, across
+the 60 finished Premier League matches:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrc@{}}\toprule
+Strategy & Bets & Mean model EV & Realised ROI & Bootstrap 95\% CI\\\midrule
+All bookmakers and exchanges & 63 & $+$2.8\% & $+$2.9\% & $-$37\% to $+$47\%\\
+Bookmakers only & 32 & -- & $+$22.8\% & $-$35\% to $+$82\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+The actual return closely matched what the model expected. That is encouraging, but with only 63 bets, luck dominates: the
+95\% confidence interval runs from losing a third of the money to gaining nearly half. These are long-odds bets (average winning odds
+3.8, 17 wins in 63), so each \pounds1 bet swings a lot: its result has a standard deviation of about \pounds1.92. Proving a 3\% edge with
+confidence would therefore take somewhere between \textbf{15,000 and 35,000 bets}, decades of matches at this rate (Appendix~B). The verdict is \textbf{promising but unproven}.
+
+\section[Guaranteed profits (arbitrage)]{Guaranteed profits\\{\normalsize\color{mute}Arbitrage (surebets)}}
+
+\inshort{Arbitrage (backing every result at different bookmakers so that you win whatever happens) appeared about 3.7 times a day. The
+typical guaranteed profit was under half a percent, and three quarters of these chances were gone by the next snapshot, three hours
+later. They are genuine but not usable with this data.}
+
+A \emph{surebet} exists when the best odds for each result, taken from different bookmakers, together imply less than 100\%:
+$\sum_i \min_b q_i^{(b)}<1$. Spread the
+stake in the right proportions and every outcome pays the same, more than was staked.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Bookmakers only & Including exchanges (after 2\% commission)\\\midrule
+Opportunities per day & \textbf{3.7} & 6.0\\
+Median edge & \textbf{0.46\%} & 0.48\%\\
+Maximum edge & 2.70\% & 3.99\%\\
+Surviving one polling interval ($\approx$3\,h) & \textbf{25\%} & 25\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+These are not stale-data artefacts: every leg had been refreshed within the previous two hours. But a 0.46\% profit
+is easily wiped out by one rejected bet, a stake limit or a small price change while placing the bets. Most opportunities come from
+European and offshore bookmakers (Unibet NL/SE, 1xBet, Marathonbet, Tipico, NordicBet, Coolbet, GTbets), the same places where
+Section 5 found most edges.
+
+\section[Patterns in how matches are priced (structural biases)]{Patterns in how matches are priced\\{\normalsize\color{mute}Favourite--longshot bias, draw underpricing, home bias}}
+
+\inshort{Two patterns stand out, neither yet proven: draws happened more often than the odds suggested (32\% against 24\%), and strong
+favourites won less often than priced. Home wins were priced about right.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+$p^\star$ bucket & Outcomes & Mean $p^\star$ & Realised\\\midrule
+Under 15\% & 8 & 11.0\% & 25.0\%\\
+15--30\% & 98 & 23.9\% & 28.6\%\\
+30--50\% & 45 & 40.5\% & 35.6\%\\
+Over 50\% & 29 & 60.3\% & 48.3\%\\\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}lrr@{}}\toprule
+Premier League, 60 matches & Market said & Actually happened\\\midrule
+Home win & 44.4\% & 46.7\%\\
+Draw & \textbf{24.2\%} & \textbf{31.7\%}\\
+Away win & 31.4\% & 21.7\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The draw.} There were 19 draws in 60 matches where the odds implied about 14.5. This is a long-known feature of football
+betting: few punters back the draw, so bookmakers have little reason to price it generously. With 60 matches the gap is 1.4 standard errors, so it could still be
+chance (roughly a 1-in-6 probability from luck alone).
+
+\textbf{Favourite--longshot bias.} The market was slightly too confident: regressing outcomes on $p^\star$ gives a slope of 0.63
+(standard error 0.23), below the 1.0 of a calibrated market. Strong favourites won less often than priced and outsiders more often,
+a \emph{reverse} favourite--longshot bias. Horse racing is famous for the classic version (outsiders are overbet). This sample is too small to
+say which holds for football.
+
+\textbf{By competition.} Champions League matches were slightly cheaper to bet on (mean overround 6.6\% against 7.5\% for the Premier
+League). No Champions League results were available, so its forecasts could not be scored.
+
+\input{sections/sec_engines.tex}
+
+\input{sections/sec_bettors.tex}
+
+\input{sections/sec_bookmaking.tex}
+
+\input{sections/sec_corporate.tex}
+
+\input{sections/sec_hidden.tex}
+
+\section{Limits of this data}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Cadence: snapshots, not a continuous feed.} Snapshots were taken every 3.0 hours on median (P10 45 minutes, P90 12 hours). Between
+8\% and 16\% of prices change in any such window, so many short-lived moves are missed and the exact timing of moves is unknown.
+The collector works within the free plan of The Odds API (500 credits a month), which sets this pace.
+\item \textbf{No final price.} No snapshot was taken in the last 15 minutes before kick-off.
+\item \textbf{Two regions, never together.} Each snapshot covers either UK or European bookmakers. Pinnacle, 1xBet and the French and
+Nordic bookmakers appear in only about one snapshot in five.
+\item \textbf{Prices were fresh.} No price was more than 15 minutes old when captured (typically under 30 seconds), and no bookmaker was
+missing a result.
+\item \textbf{Results.} Match results came from a separate public source and cover only the Premier League: all forecast scoring rests
+on 60 matches.
+\item \textbf{Ownership.} Ownership and supplier links in Section~\ref{sec:engines} were checked against the Gambling Commission register and company announcements (December 2026). Seven licence entries were not checked, and supplier deals can change without notice.
+\end{itemize}
+
+\section{What to do next}
+
+\begin{enumerate}[leftmargin=1.5em,label=\textbf{\arabic*.}]
+\item \textbf{Take snapshots at the right time.} Spend fewer requests on matches days away (prices change slowly and early betting
+does not pay) and more on the final six hours, with at least one snapshot 15 minutes and 5 minutes before kick-off.
+\item \textbf{Use the consensus $p^\star$ as the reference price, with one vote per pricing engine.} Brands that copy each other should count once, not two or
+three times.
+\item \textbf{Where to look for value:} 1xBet, Unibet NL/SE and the exchanges; the slow-moving Grosvenor / LiveScore Bet / Virgin Bet
+family; and the draw in the Premier League, once more matches confirm it. Ignore apparent arbitrage between two clone brands: it is one price
+read at two moments.
+\item \textbf{Collect more:} European bookmakers in every snapshot; Champions League results; other bet types (total goals, handicaps); how
+much money is actually traded on the exchanges; and, eventually, minute-by-minute prices in the final hour, the only way to see who
+moves first.
+\item \textbf{Collect BetVictor's other white labels} (Parimatch, talkSPORT BET; see Section~\ref{sec:engines}) to test whether they
+carry the same prices, and check the seven licence entries not yet read on the Gambling Commission register.
+\end{enumerate}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{Glossary}\label{app:glossary}
+\begin{description}[leftmargin=0pt,itemsep=3pt,font=\normalfont\bfseries]
+\item[Aggregator] The data service (here The Odds API) that collects prices from many bookmakers.
+\item[Arbitrage (surebet)] Backing every outcome at different bookmakers so that the payout is the same, and larger than the stake,
+whatever happens: $\sum_i \min_b q_i^{(b)}<1$.
+\item[Backtest] Replaying a betting rule on past data to see how it would have performed.
+\item[Bootstrap confidence interval (CI)] A range of plausible values for a result, found by re-running the calculation on thousands of
+random resamples of the matches.
+\item[Brier score] Average squared gap between forecast probabilities and what happened; lower is better.
+\item[Calibration] Whether events given $x\%$ happen $x\%$ of the time. Shown in a \emph{reliability diagram}.
+\item[Closing line, closing line value (CLV)] The last price before kick-off; CLV $=o_t/o_{\text{close}}-1$ says whether an earlier price beat it.
+\item[Consensus ($p^\star$)] The median fair probability across sportsbooks at the same moment; the reference price in this report.
+\item[Decimal odds ($o$)] Total return per unit staked if the bet wins, stake included.
+\item[De-vigging] Removing the bookmaker's margin from its odds to recover fair probabilities.
+\item[Exchange] A platform where customers bet against each other; it charges commission on winnings rather than building a margin into
+the odds.
+\item[Expected value (EV)] Average return of a bet given the fair probability: $\text{EV}=p\cdot o-1$. Positive EV is an \emph{edge}.
+\item[Fair probability] A bookmaker's forecast after its margin is removed.
+\item[Favourite--longshot bias] The tendency of outsiders (longshots) to be priced too short and favourites too long, or, when
+\emph{reverse}, the opposite.
+\item[Implied probability ($q$)] $1/o$: the probability the odds imply, margin included.
+\item[Liquidity] How much money is available to bet against at a given price, mainly relevant on exchanges.
+\item[Log-loss] Average of $-\log$(probability given to what actually happened), measured in nats; lower is better.
+\item[Margin overlay] A brand that shows a sister brand's prices with extra margin added.
+\item[Overround (OR)] The bookmaker's margin: how far the implied probabilities add up to more than 100\%, $\text{OR}=\sum_i q_i-1$.
+\item[P10, P90, P99] The values below which 10\%, 90\% and 99\% of observations fall.
+\item[Percentage point (pp)] The difference between two percentages: 24\% to 31\% is 7\,pp.
+\item[Pricing engine] The system (traders and models) that sets a bookmaker's prices. Several brands can share one.
+\item[Shin's method] A way of de-vigging that assumes the margin protects against better-informed bettors, so more of it sits on outsiders.
+\item[Snapshot] A record of all bookmakers' prices at one moment in time.
+\item[Sportsbook] An ordinary bookmaker, as opposed to an exchange.
+\item[White label, B2B supplier] A company that supplies prices or a whole betting platform to other brands.
+\end{description}
+
+\section{Methods and formulas}\label{app:methods}
+
+\textbf{Implied probability and margin.} For decimal odds $o_i$ on the three outcomes, implied probabilities are $q_i=1/o_i$ and the
+margin is $\text{OR}=\sum_i q_i-1$.
+
+\textbf{Removing the margin.} Fair probabilities use \emph{Shin's method}, which assumes the margin protects the bookmaker against
+better-informed bettors and therefore sits more heavily on outsiders:
+\[
+p_i=\frac{\sqrt{z^2+4(1-z)\,q_i^2/\textstyle\sum_j q_j}-z}{2(1-z)},\qquad z\text{ chosen so that }\textstyle\sum_i p_i=1 .
+\]
+The simpler proportional method ($p_i=q_i/\sum_j q_j$) overstates outsiders by 0.61 points on average (1.16 points in the worst
+10\%), enough to make outsiders look falsely generous. Section~\ref{sec:engines} uses the proportional method because it compares
+bookmakers with each other rather than with results.
+
+\textbf{Market consensus.} The median Shin probability across all bookmakers (not exchanges) in the same snapshot, rescaled to sum to one.
+
+\textbf{Forecast scores.} For $N$ matches with actual outcome $y_n$: log-loss $\mathcal{L}=-\frac1N\sum_n\log p_{n,y_n}$; Brier score
+$=\frac1N\sum_n\sum_i(p_{n,i}-\mathbb 1[y_n=i])^2$. Uncertainty ranges come from 5,000 bootstrap resamples of matches, comparing
+each bookmaker with the consensus on the same matches.
+
+\textbf{Market moves (Section 3).} A move is a change of at least 1 point in the consensus for one outcome between consecutive
+snapshots; a bookmaker ``followed'' if its own fair probability moved at least 0.5 points the same way.
+
+\textbf{Early vs.\ closing price (Section 4).} $o_t/o_{\text{close}}-1$ for the same bookmaker and outcome, where the close is the last
+snapshot before kick-off.
+
+\textbf{Edge (Section 5).} $\text{EV}=p^{\text{consensus}}_i\cdot\tilde o_i-1$, with exchange odds reduced for 2\% commission:
+$\tilde o=1+0.98(o-1)$. The backtest stakes 1 unit on the first sighting per match and outcome with EV above 2\%. \emph{Sample size.} With per-bet standard deviation $\sigma\approx1.92$ (measured on the 63 backtest bets), showing an
+edge $e$ needs about $n=(z\,\sigma/e)^2$ bets: with $z=1.96$ (95\% interval excludes zero) that is $\approx$16,000 for $e=3\%$ and
+$\approx$35,000 for $e=2\%$; with $z=1.96+0.84$ (an 80\% chance of showing a real edge) it is $\approx$32,000 and $\approx$72,000.
+
+\textbf{Arbitrage (Section 6).} Exists when $\sum_i \min_b q_i^{(b)}<1$, using the best price for each outcome across bookmakers.
+
+\textbf{Biases (Section 7).} A straight-line fit of outcome (1 or 0) on the closing consensus probability gives a slope of 0.63
+(standard error 0.23); a perfectly calibrated market would give 1.
+
+{\sloppy\textbf{Reproducing the report.} \texttt{fetch\_all.py} (downloads from the API), \texttt{analyse.py}, \texttt{make\_tables.py},
+\texttt{engines.py}, \texttt{make\_engines\_tex.py}, \texttt{direction.py} and \texttt{make\_direction\_tex.py}, then
+\texttt{pdflatex odds\_report.tex} three times.\par}
+
+\section{Detailed tables}\label{app:tables}
+
+{\small\setlength{\LTcapwidth}{\linewidth}
+\begin{center}\captionof{table}{Margin by bookmaker. ``Mark-up'' is how much more the odds imply than the fair probability for the
+favourite and the outsider. $\dagger$ = exchange (before commission). Bookmakers with at least 30 complete price sets.}\label{tab:or}\end{center}
+\vspace{-2ex}
+\input{gen/tab_t1.tex}}
+
+{\small\begin{center}\captionof{table}{How bookmakers responded to 356 market moves of at least one point (bookmakers with at least 100
+opportunities). ``Moves'' is how many market moves the bookmaker could have followed; ``Followed'' is the share it matched in the same window; ``Caught up later'' is the share of missed moves corrected by the next snapshot, with the number of misses in brackets. The
+timestamp columns show the data service's collection times and are not evidence of who moved first.}\label{tab:lag}\end{center}
+\vspace{-2ex}\input{gen/tab_t3.tex}}
+
+\input{sections/sec_sources.tex}
+
+\end{document}

@@ -1,0 +1,171 @@
+\section[Who really sets the price? (shared pricing engines)]{Who really sets the price?\\{\normalsize\color{mute}Shared pricing engines, white labels and margin overlays}}\label{sec:engines}
+
+\inshort{Many bookmaker brands do not set their own prices. Some show exactly the same odds as another brand (\emph{clones}).
+Some copy a sister brand and add a little extra margin (\emph{overlays}). Some share a forecasting model but set their own
+margin, and some share a pricing system but trade independently. The 18 UK brands studied amount to about 11 independent
+price-makers. The prices alone are enough to rebuild the industry's ownership structure.}
+
+Someone comparing odds sees twenty UK bookmakers and assumes twenty opinions. The real number is smaller. Setting football
+prices properly needs analysts, forecasting models, risk managers and live data, which is expensive. Putting another brand on
+top of existing prices is cheap. This section shows which brands do which, using nothing but the prices themselves.
+
+\subsection*{How we tested it: six questions}\addcontentsline{toc}{subsection}{How we tested it: six questions}
+
+Every test compares two bookmakers at a time, using only moments when both were in the same snapshot of the same match. To know
+what ``unusual'' looks like, each result is compared with pairs of bookmakers that have nothing to do with each other.
+
+\begin{enumerate}[leftmargin=1.5em,label=\textbf{\arabic*.}]
+\item \textbf{Same price?} How often do two bookmakers show \emph{exactly} the same odds for the same result at the same moment?
+Unrelated bookmakers do so quite often by coincidence (median 18\%, P90 33\%), because odds come in standard steps such
+as 3.40 or 3.50.
+\item \textbf{Same opinion?} Two bookmakers can share a forecast yet show different odds if one takes more margin. so we de-vig each one (proportional method) and ask how often their fair probabilities agree to within 0.25\,pp. Unrelated
+bookmakers: about 4\% of the time (P90: 7.5\%). We also fit a price ratio $o_A=k\cdot o_B$: a stable $k\neq1$ means the same
+prices with a fixed mark-up.
+\item \textbf{Moving together?} When one bookmaker changes a price, how often does the other change it in the same window?
+Unrelated bookmakers: about 23\% (P90: 26\%).
+\item \textbf{Where do near-twins differ?} Which result, how close to kick-off, by how much, for how long, and which one is more
+generous?
+\item \textbf{The map.} Turn price identity into a distance ($1-$identity), apply average-linkage hierarchical clustering, and see
+which groups appear.
+\item \textbf{Fingerprints.} Each pricing system has a set of odds it is allowed to show, its \emph{price ladder}. One system might
+use 2.10, 2.20, 2.25; another 2.12, 2.15, 2.18. Bookmakers on the same ladder that also move together probably share a system.
+\end{enumerate}
+
+Could the aggregator simply be copying one bookmaker's feed under two names? No: it collects each brand separately (their
+\texttt{last\_update} timestamps differ 86--99\% of the time), and their differences are real, sometimes lasting days.
+
+\subsection*{What we found: four kinds of relationship}\addcontentsline{toc}{subsection}{What we found: four kinds of relationship}
+
+Figure~\ref{fig:quad} places every pair of bookmakers on the first two measures. Almost all pairs sit in the bottom-left corner:
+different prices and different opinions, as a competitive market should look. A handful stand apart.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.84\linewidth, height=8.6cm, xmin=-2, xmax=104, ymin=-3, ymax=104,
+  xlabel={Same price: \% of the time the odds were exactly equal (question 1)},
+  ylabel={Same opinion: forecasts agree, \% (question 2)},
+  label style={font=\small}, tick label style={font=\scriptsize}, axis lines*=left, grid=major, grid style={mute!15}]
+\fill[art!6] (axis cs:-2,40) rectangle (axis cs:50,104);
+\fill[art!12] (axis cs:85,85) rectangle (axis cs:104,104);
+\node[font=\scriptsize\bfseries,text=art,anchor=north west] at (axis cs:0,102) {Same model, own margin};
+\node[font=\scriptsize\bfseries,text=art,anchor=north east] at (axis cs:103,83) {Clones};
+\node[font=\scriptsize\bfseries,text=mute,anchor=south west] at (axis cs:20,26) {Independent pricing};
+\addplot[only marks, mark=*, mark size=1.1pt, mute!60] table[x=x, y=y, restrict expr to domain={\thisrow{g}}{0:0}] {gen/fig_scatter.dat};
+\addplot[only marks, mark=*, mark size=1.9pt, art] table[x=x, y=y, restrict expr to domain={\thisrow{g}}{1:1}] {gen/fig_scatter.dat};
+\input{gen/fig_scatter_labels.tex}
+\end{axis}
+\end{tikzpicture}
+\caption{Every pair of bookmakers seen together at least 300 times (362 pairs). Red: both brands have the same owner, as far as
+public information goes. Grey: different owners.}\label{fig:quad}
+\end{figure}
+
+\paragraph{1. Clones: one price, two shopfronts.} Three pairs show the same odds nine times out of ten or more:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrp{4.3cm}@{}}\toprule
+Pair & Identical price & Fair prob.\ agree & Co-movement & Where they differ\\\midrule
+Betano / BetVictor & \textbf{98.2\%} & 96.4\% & 81\% & rarely, briefly: 92\% of differences gone by the next snapshot\\
+Unibet NL / Unibet SE & \textbf{96.3\%} & 98.6\% & 96\% & mostly on the favourite\\
+LiveScore Bet / Virgin Bet & \textbf{93.6\%} & 96.0\% & 90\% & close to kick-off: 0.4\% of prices differ days before, 37\% in the last six hours\\\bottomrule
+\end{tabular}
+\end{center}
+
+The Unibet and LiveScore pairs share an owner, so one trading team serving several brands is no surprise. \textbf{Betano and BetVictor are
+the real find.} As far as we know they have different owners, yet they show the same odds 98.2\% of the time, charge the same margin
+(12.80\% and 12.87\%) and use the same price ladder. Their rare differences are small, affect one result at a time and disappear
+by the next snapshot, which is what one price list read at slightly different moments looks like. Such arrangements are usually a
+business-to-business (B2B) deal: a platform supplier, a ``white label'' or a managed trading service. The prices cannot say which;
+official company records can.
+
+\paragraph{2. Margin overlays: the same feed with extra margin.} Two big UK groups run their second brand as a copy with a thin extra
+margin:
+
+\begin{center}\small
+\begin{tabular}{@{}lrll@{}}\toprule
+Pair & Identical price & Better odds when they differ & Overround gap\\\midrule
+William Hill / 888sport & 77\% & William Hill, \textbf{2,882 of 2,923} & $+$0.52\,pp, mostly the draw\\
+Coral / Ladbrokes & 74\% & Coral, \textbf{2,309 of 2,471} & $+$0.51\,pp, mostly the draw\\\bottomrule
+\end{tabular}
+\end{center}
+
+The one-sidedness gives it away. If 888sport and William Hill were rivals, each would sometimes offer the better odds. Instead,
+William Hill is more generous 98.6\% of the time they differ. 888sport is William Hill's price shaved down slightly, mostly on the
+draw, the result casual punters compare least. Coral and Ladbrokes (both owned by Entain) do the same. These differences persist from
+one snapshot to the next, so they are deliberate policy, not timing. The Flutter brands (Paddy Power, Sky Bet, Betfair Sportsbook) are
+looser relatives: they show the same price 52--60\% of the time, but each is adjusted more independently.
+
+\paragraph{3. Same model, own margin.} \textbf{Marathonbet and 1xBet} \emph{never} show the same odds, yet once their margins are removed,
+their forecasts agree in \textbf{93\%} of snapshots and they change prices together 93\% of the time. Marathonbet's odds are simply a steady
+2.6\% shorter ($k=0.974$), exactly matching its 2.6\,pp higher overround. Looking only for identical prices would have called these two strangers.
+\textbf{Betsson and NordicBet} (same owner) show the same pattern more mildly: same price only 24\% of the time, but the same forecast
+86\% of the time.
+
+\paragraph{4. Cousins: shared platform, own trading.} \textbf{Grosvenor} shows the same price as LiveScore Bet and Virgin Bet only 13\% of
+the time, less than two random bookmakers would. But every other test links them:
+\begin{itemize}[leftmargin=1.2em]
+\item it uses \textbf{exactly the same price ladder} (the same 60 possible odds between 2.0 and 4.0; most UK bookmakers use about 30);
+\item it changes prices in the same window as LiveScore Bet \textbf{69\%} of the time (unrelated bookmakers: 23\%);
+\item its odds are a steady 1.4\% more generous, matching its lower margin.
+\end{itemize}
+The likeliest explanation is a shared pricing system, with Grosvenor choosing its own margin and making more of its own adjustments.
+\textbf{LeoVegas SE} relates to the Unibet clones in the same way. Unibet's prices have historically come from Kambi, a company that
+sells pricing to bookmakers, and LeoVegas has also used Kambi (see ``What public records say'').
+
+\paragraph{5. The map.} Grouping the UK bookmakers by how often they share prices (Figures~\ref{fig:heatuk} and~\ref{fig:dendro}) rebuilds
+the industry's ownership structure from prices alone: LiveScore, evoke (William Hill, 888), Entain (Coral, Ladbrokes) and Flutter each
+appear as a block, alongside the Betano/BetVictor pair. European bookmakers, which never appear in the same snapshot as UK ones, are
+mapped separately using forecasts rather than prices, which reveals the ``same model, own margin'' pairs (Figure~\ref{fig:heateu}).
+
+\begin{figure}[htbp]\centering
+\input{gen/fig_heat_uk.tex}
+\caption{Price-identity heatmap: how often each pair of UK bookmakers shows exactly the same odds, ordered by clustering. Dark squares near the diagonal mark brands that share
+prices; numbers appear where the figure is 50\% or more.}\label{fig:heatuk}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{gen/fig_dendro_uk.tex}
+\vspace{4mm}
+\caption{Dendrogram (average linkage on $1-$identity): the lower two bookmakers join, the more alike their prices. Branches joined below the
+dashed line (more than 50\% identical) are treated as one pricing system. The tree matches the corporate groups without being told
+who owns whom.}\label{fig:dendro}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\input{gen/fig_heat_eu.tex}
+\caption{European bookmakers: how often two bookmakers' fair probabilities agree within 0.25\,pp. Unibet NL/SE, Marathonbet/1xBet
+and Betsson/NordicBet stand out; everyone else forms an opinion of their own.}\label{fig:heateu}
+\end{figure}
+
+\paragraph{6. How many opinions are there really?} A typical UK snapshot shows \textbf{17.1 brands} but only \textbf{12.9 distinct pricing
+engines} (clusters cut at 50\% identity). Counting Grosvenor with its cousins and the three Flutter brands as one group leaves about \textbf{11} independent price-makers
+among the 18 UK brands. Between a quarter and a third of the apparent choice is branding.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.86\linewidth, height=5.4cm, bar width=6pt, ymin=0,
+  xtick={0,1,2,3}, xticklabels={more than 3 days,1--3 days,6--24 hours,under 6 hours}, xlabel={Time before kick-off},
+  ylabel={Prices that differ, \%}, label style={font=\small}, tick label style={font=\scriptsize},
+  ymajorgrids, grid style={mute!15}, axis lines*=left, enlarge x limits=0.15,
+  area legend, legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=3, /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[fill=mute!40, draw=none] table[x=i, y=betano_uk-betvictor] {gen/fig_hours.dat};
+\addplot[fill=mute!80, draw=none] table[x=i, y=unibet_nl-unibet_se] {gen/fig_hours.dat};
+\addplot[fill=art, draw=none] table[x=i, y=livescorebet-virginbet] {gen/fig_hours.dat};
+\addplot[fill=art!50, draw=none] table[x=i, y=sport888-williamhill] {gen/fig_hours.dat};
+\addplot[fill=art!25, draw=none] table[x=i, y=coral-ladbrokes_uk] {gen/fig_hours.dat};
+\legend{Betano/BetVictor, Unibet NL/SE, LiveScore/Virgin, William Hill/888, Coral/Ladbrokes}
+\end{axis}
+\end{tikzpicture}
+\caption{When do sister brands disagree? The clones agree almost perfectly days before a match. LiveScore Bet and Virgin Bet drift
+apart on match day, perhaps because each brand manages its own liability. The overlay pairs differ at a constant rate because their
+extra margin is always applied.}\label{fig:hours}
+\end{figure}
+
+\input{sections/sec_direction.tex}
+
+\input{sections/sec_records.tex}
+
+\verdict{\textbf{Why this matters.} (i) A market benchmark that counts every brand equally counts some pricing systems two or three times;
+one vote per system is fairer. (ii) An apparent arbitrage between two clone brands is not two opinions disagreeing, just one price read at
+two moments, and it vanishes at the next update. (iii) The genuinely independent UK prices are Betfred, BoyleSports, Betway, Casumo,
+LeoVegas and Unibet UK, plus one brand from each group. (iv) For bettors: on any William Hill or Coral market, the sister brand never has
+the better odds.}

@@ -1,0 +1,117 @@
+{
+ "weeks": 4.428571428571429,
+ "rows": [
+  {
+   "margin": 0.06,
+   "lag": 0,
+   "snapshots": 3981,
+   "exploitable_pct": 0.0,
+   "sharp_per_week": 0.0,
+   "sharp_per_100": 0.0
+  },
+  {
+   "margin": 0.06,
+   "lag": 1,
+   "snapshots": 3836,
+   "exploitable_pct": 0.686478971150504,
+   "sharp_per_week": 763.5035466142538,
+   "sharp_per_100": 88.14468175570485
+  },
+  {
+   "margin": 0.06,
+   "lag": 3,
+   "snapshots": 3828,
+   "exploitable_pct": 0.8881922675026124,
+   "sharp_per_week": 889.6800489041542,
+   "sharp_per_100": 102.92611403205247
+  },
+  {
+   "margin": 0.06,
+   "lag": 6,
+   "snapshots": 3747,
+   "exploitable_pct": 1.4678409394182013,
+   "sharp_per_week": 1351.5574999985422,
+   "sharp_per_100": 159.7402969993321
+  },
+  {
+   "margin": 0.06,
+   "lag": 12,
+   "snapshots": 3673,
+   "exploitable_pct": 2.1962065523187224,
+   "sharp_per_week": 2309.2140333296825,
+   "sharp_per_100": 278.4241571048196
+  },
+  {
+   "margin": 0.06,
+   "lag": 24,
+   "snapshots": 3375,
+   "exploitable_pct": 3.4271604938271603,
+   "sharp_per_week": 3716.645006145029,
+   "sharp_per_100": 487.68675212908323
+  },
+  {
+   "margin": 0.06,
+   "lag": 48,
+   "snapshots": 2915,
+   "exploitable_pct": 5.6489422527158375,
+   "sharp_per_week": 5525.725752005232,
+   "sharp_per_100": 839.4878623482587
+  },
+  {
+   "margin": 0.03,
+   "lag": 0,
+   "snapshots": 3981,
+   "exploitable_pct": 0.0,
+   "sharp_per_week": 0.0,
+   "sharp_per_100": 0.0
+  },
+  {
+   "margin": 0.03,
+   "lag": 1,
+   "snapshots": 3836,
+   "exploitable_pct": 2.207160236357317,
+   "sharp_per_week": 1744.7045133917738,
+   "sharp_per_100": 201.42201666596526
+  },
+  {
+   "margin": 0.03,
+   "lag": 3,
+   "snapshots": 3828,
+   "exploitable_pct": 3.0128874956461162,
+   "sharp_per_week": 2189.207054789908,
+   "sharp_per_100": 253.2669752891743
+  },
+  {
+   "margin": 0.03,
+   "lag": 6,
+   "snapshots": 3747,
+   "exploitable_pct": 4.332354772707054,
+   "sharp_per_week": 3287.0215448072154,
+   "sharp_per_100": 388.492385866879
+  },
+  {
+   "margin": 0.03,
+   "lag": 12,
+   "snapshots": 3673,
+   "exploitable_pct": 5.771848625102096,
+   "sharp_per_week": 5014.93406242723,
+   "sharp_per_100": 604.6554234967296
+  },
+  {
+   "margin": 0.03,
+   "lag": 24,
+   "snapshots": 3375,
+   "exploitable_pct": 8.138271604938272,
+   "sharp_per_week": 7350.197033906683,
+   "sharp_per_100": 964.4702986290251
+  },
+  {
+   "margin": 0.03,
+   "lag": 48,
+   "snapshots": 2915,
+   "exploitable_pct": 13.184676958261864,
+   "sharp_per_week": 10776.858196010047,
+   "sharp_per_100": 1637.2585350468587
+  }
+ ]
+}

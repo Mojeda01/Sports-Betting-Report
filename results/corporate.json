@@ -1,0 +1,2497 @@
+{
+ "jurisdictions": {
+  "uk": [
+   "UK",
+   "UKGC",
+   "national"
+  ],
+  "ie": [
+   "IE",
+   "Revenue",
+   "national"
+  ],
+  "de": [
+   "DE",
+   "GGL",
+   "national"
+  ],
+  "dk": [
+   "DK",
+   "Spil.myn.",
+   "national"
+  ],
+  "es": [
+   "ES",
+   "DGOJ",
+   "national"
+  ],
+  "fr": [
+   "FR",
+   "ANJ",
+   "national"
+  ],
+  "it": [
+   "IT",
+   "ADM",
+   "national"
+  ],
+  "nl": [
+   "NL",
+   "KSA",
+   "national"
+  ],
+  "se": [
+   "SE",
+   "SGA",
+   "national"
+  ],
+  "mt": [
+   "MT",
+   "MGA",
+   "hub"
+  ],
+  "gi": [
+   "GI",
+   "GGD",
+   "hub"
+  ],
+  "im": [
+   "IM",
+   "GSC",
+   "hub"
+  ]
+ },
+ "brands": {
+  "paddypower": {
+   "label": "Paddy Power",
+   "group": "Flutter",
+   "dom": "paddypower\\.",
+   "nm": "PPB Counterparty",
+   "ie": "PADDY POWER",
+   "uk": [
+    "39439",
+    "1034"
+   ],
+   "data": true
+  },
+  "betfair_sb": {
+   "label": "Betfair Sportsbook",
+   "group": "Flutter",
+   "dom": "betfair\\.(?!view)",
+   "nm": "PPB Counterparty",
+   "ie": "\\bBETFAIR\\b",
+   "uk": [
+    "39439"
+   ],
+   "data": true
+  },
+  "betfair_ex": {
+   "label": "Betfair Exchange",
+   "group": "Flutter",
+   "dom": "betfair\\.(?!view)",
+   "nm": "TSE Malta",
+   "ie": "\\bBETFAIR\\b",
+   "uk": [
+    "39561"
+   ],
+   "data": true
+  },
+  "skybet": {
+   "label": "Sky Bet",
+   "group": "Flutter",
+   "dom": "skybet\\.",
+   "nm": "Bonne Terre",
+   "ie": "SKY BET\\b",
+   "uk": [
+    "65519",
+    "67370"
+   ],
+   "data": true
+  },
+  "coral": {
+   "label": "Coral",
+   "group": "Entain",
+   "dom": "coral\\.co\\.uk",
+   "nm": "LC International|ElectraWorks",
+   "ie": "WWW\\.CORAL",
+   "uk": [
+    "54743",
+    "1611"
+   ],
+   "data": true
+  },
+  "ladbrokes": {
+   "label": "Ladbrokes",
+   "group": "Entain",
+   "dom": "ladbrokes\\.",
+   "nm": "LC International|ElectraWorks",
+   "ie": "WWW\\.LADBROK",
+   "uk": [
+    "54743",
+    "1611"
+   ],
+   "data": true
+  },
+  "williamhill": {
+   "label": "William Hill",
+   "group": "evoke",
+   "dom": "williamhill\\.",
+   "nm": "WHG|William Hill",
+   "ie": "WILLIAM HILL",
+   "uk": [
+    "39225",
+    "2752"
+   ],
+   "data": true
+  },
+  "sport888": {
+   "label": "888sport",
+   "group": "evoke",
+   "dom": "(?<![\\w-])888(sport)?\\.",
+   "nm": "^888|Virtual Global",
+   "ie": "888SPORT",
+   "uk": [
+    "39028"
+   ],
+   "data": true
+  },
+  "unibet": {
+   "label": "Unibet",
+   "group": "FDJ United (Kindred)",
+   "dom": "unibet\\.",
+   "nm": "Kindred|Trannel",
+   "ie": "UNIBET",
+   "uk": [
+    "45322"
+   ],
+   "data": true
+  },
+  "betsson": {
+   "label": "Betsson",
+   "group": "Betsson",
+   "dom": "betsson\\.",
+   "nm": "^BML Group",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "nordicbet": {
+   "label": "NordicBet",
+   "group": "Betsson",
+   "dom": "nordicbet\\.",
+   "nm": "^NGG",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "livescore": {
+   "label": "LiveScore Bet",
+   "group": "LiveScore (Enzo)",
+   "dom": "livescorebet\\.",
+   "nm": "Livescore Betting",
+   "ie": "LIVESCORE BET",
+   "uk": [
+    "56859"
+   ],
+   "data": true
+  },
+  "virginbet": {
+   "label": "Virgin Bet",
+   "group": "LiveScore (Enzo)",
+   "dom": "virginbet\\.",
+   "nm": "Virgin Bet",
+   "ie": null,
+   "uk": [
+    "54310"
+   ],
+   "data": true
+  },
+  "betvictor": {
+   "label": "BetVictor",
+   "group": "BV Group",
+   "dom": "betvictor\\.",
+   "nm": "^BV \\(Gib",
+   "ie": "BETVICTOR",
+   "uk": [
+    "39576"
+   ],
+   "data": true
+  },
+  "betano": {
+   "label": "Betano",
+   "group": "Kaizen Gaming",
+   "dom": "betano\\.",
+   "nm": "Kaizen",
+   "ie": null,
+   "uk": [
+    "39576"
+   ],
+   "data": true
+  },
+  "grosvenor": {
+   "label": "Grosvenor",
+   "group": "Rank Group",
+   "dom": "grosvenorcasinos\\.",
+   "nm": "Rank Interactive",
+   "ie": null,
+   "uk": [
+    "57924",
+    "614"
+   ],
+   "data": true
+  },
+  "leovegas": {
+   "label": "LeoVegas",
+   "group": "MGM (LeoVegas)",
+   "dom": "leovegas\\.",
+   "nm": "LeoVegas",
+   "ie": "LEOVEGAS",
+   "uk": [
+    "39198"
+   ],
+   "data": true
+  },
+  "casumo": {
+   "label": "Casumo",
+   "group": "Casumo",
+   "dom": "casumo\\.",
+   "nm": "Jocularis|Casumo",
+   "ie": "CASUMO",
+   "uk": [
+    "61549"
+   ],
+   "data": true
+  },
+  "betfred": {
+   "label": "Betfred",
+   "group": "Betfred",
+   "dom": "betfred\\.",
+   "nm": "Petfre",
+   "ie": "BETFRED",
+   "uk": [
+    "39544",
+    "1058"
+   ],
+   "data": true
+  },
+  "boylesports": {
+   "label": "BoyleSports",
+   "group": "BoyleSports",
+   "dom": "boylesports\\.",
+   "nm": "Boylesports",
+   "ie": "BOYLESPORTS",
+   "uk": [
+    "39469",
+    "3536"
+   ],
+   "data": true
+  },
+  "betway": {
+   "label": "Betway",
+   "group": "Super Group",
+   "dom": "betway\\.",
+   "nm": "^Betway",
+   "ie": "BETWAY",
+   "uk": [
+    "39372"
+   ],
+   "data": true
+  },
+  "matchbook": {
+   "label": "Matchbook",
+   "group": "Matchbook",
+   "dom": "matchbook\\.",
+   "nm": "Triplebet|Matchbook",
+   "ie": "MATCHBOOK",
+   "uk": [
+    "39504"
+   ],
+   "data": true
+  },
+  "smarkets": {
+   "label": "Smarkets",
+   "group": "Smarkets",
+   "dom": "smarkets\\.",
+   "nm": "Smarkets",
+   "ie": "SMARKETS",
+   "uk": [
+    "39173"
+   ],
+   "data": true
+  },
+  "winamax": {
+   "label": "Winamax",
+   "group": "Winamax",
+   "dom": "winamax\\.",
+   "nm": "Winamax",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "tipico": {
+   "label": "Tipico",
+   "group": "Tipico",
+   "dom": "tipico\\.",
+   "nm": "^Tipico Co",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "betclic": {
+   "label": "Betclic",
+   "group": "Banijay (Betclic)",
+   "dom": "betclic\\.",
+   "nm": "Betclic",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "codere": {
+   "label": "Codere",
+   "group": "Codere",
+   "dom": "codere\\.",
+   "nm": "Codere",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "pmu": {
+   "label": "PMU",
+   "group": "PMU",
+   "dom": "pmu\\.fr",
+   "nm": "Pari Mutuel",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "coolbet": {
+   "label": "Coolbet",
+   "group": "Coolbet",
+   "dom": "coolbet\\.",
+   "nm": "^Polar Limited",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "marathonbet": {
+   "label": "Marathonbet",
+   "group": "Marathonbet",
+   "dom": "marathonbet\\.",
+   "nm": "Marathon",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "pinnacle": {
+   "label": "Pinnacle",
+   "group": "Pinnacle",
+   "dom": "pinnacle\\.",
+   "nm": "Pinnacle",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "onexbet": {
+   "label": "1xBet",
+   "group": "1xBet",
+   "dom": "1xbet\\.",
+   "nm": "1xbet",
+   "ie": "1XBET",
+   "uk": [],
+   "data": true
+  },
+  "betonline": {
+   "label": "BetOnline",
+   "group": "BetOnline",
+   "dom": "betonline\\.",
+   "nm": "BetOnline",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "mybookie": {
+   "label": "MyBookie",
+   "group": "MyBookie",
+   "dom": "mybookie\\.",
+   "nm": "MyBookie",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "gtbets": {
+   "label": "GTbets",
+   "group": "GTbets",
+   "dom": "gtbets\\.",
+   "nm": "GTbets",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "everygame": {
+   "label": "Everygame",
+   "group": "Everygame",
+   "dom": "everygame\\.",
+   "nm": "Everygame",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "betanysports": {
+   "label": "BetAnySports",
+   "group": "BetAnySports",
+   "dom": "betanysports\\.",
+   "nm": "BetAnySports",
+   "ie": null,
+   "uk": [],
+   "data": true
+  },
+  "bet365": {
+   "label": "bet365",
+   "group": "bet365",
+   "dom": "bet365\\.",
+   "nm": "Hillside",
+   "ie": "BET365",
+   "uk": [
+    "55148"
+   ],
+   "data": false
+  }
+ },
+ "matrix": {
+  "paddypower": {
+   "uk": {
+    "cls": "S",
+    "who": "PPB Counterparty Services Limited",
+    "kind": "Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": {
+    "cls": "S",
+    "who": "PPB Counterparty Services Limited",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service, Type 3 Gaming Service, Type 4 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "betfair_sb": {
+   "uk": {
+    "cls": "S",
+    "who": "PPB Counterparty Services Limited",
+    "kind": "Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": {
+    "cls": "S",
+    "who": "Betfair International Plc",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "BETFAIR INTERNATIONAL SPAIN SA",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": {
+    "cls": "L",
+    "who": "Betfair Italia S.r.l.",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": null,
+   "mt": {
+    "cls": "S",
+    "who": "PPB Counterparty Services Limited",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service, Type 3 Gaming Service, Type 4 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "betfair_ex": {
+   "uk": {
+    "cls": "S",
+    "who": "TSE Malta LP",
+    "kind": "Remote Betting Intermediary"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": {
+    "cls": "S",
+    "who": "Betfair International Plc",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "BETFAIR INTERNATIONAL SPAIN SA",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": {
+    "cls": "L",
+    "who": "Betfair Italia S.r.l.",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "skybet": {
+   "uk": {
+    "cls": "S",
+    "who": "Bonne Terre Gaming Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote Gambling Software; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Bonne Terre Gaming (Sky / Flutter Group)",
+    "kind": "Gaming Operator (B2C); Bookmaker (B2C)"
+   },
+   "im": null
+  },
+  "coral": {
+   "uk": {
+    "cls": "S",
+    "who": "LC International Limited",
+    "kind": "Remote Betting Intermediary; Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "LC International Limited & ElectraWorks Limited (Entain Group)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C); Betting Intermediary (B2C)"
+   },
+   "im": null
+  },
+  "ladbrokes": {
+   "uk": {
+    "cls": "S",
+    "who": "LC International Limited",
+    "kind": "Remote Betting Intermediary; Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "LC International Limited & ElectraWorks Limited (Entain Group)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C); Betting Intermediary (B2C)"
+   },
+   "im": null
+  },
+  "williamhill": {
+   "uk": {
+    "cls": "S",
+    "who": "WHG (International) Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote Gambling Software; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "WHG Ceuta, S.A.",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": {
+    "cls": "L",
+    "who": "William Hill Malta Plc",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "WHG (International) Limited",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "sport888": {
+   "uk": {
+    "cls": "S",
+    "who": "888 UK Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": {
+    "cls": "O",
+    "who": "888 Germany Limited",
+    "kind": "Online-Poker"
+   },
+   "dk": {
+    "cls": "S",
+    "who": "888 Denmark Limited",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "888 ONLINE GAMES ESPAÑA, S.A.",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": null,
+   "nl": {
+    "cls": "S",
+    "who": "Godwits Limited",
+    "kind": "Online casinospel tegen vergunninghouder, Online sportweddenschap"
+   },
+   "se": {
+    "cls": "S",
+    "who": "888 Sweden Limited",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Virtual Global Digital Services Limited (Evoke / 888)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "unibet": {
+   "uk": {
+    "cls": "S",
+    "who": "Platinum Gaming Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": {
+    "cls": "S",
+    "who": "Unibet (Denmark) Limited",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": null,
+   "fr": {
+    "cls": "S",
+    "who": "Fdj Online Betting and Gaming France",
+    "kind": "Paris sportifs - Paris hippiques - Jeux de cercle"
+   },
+   "it": null,
+   "nl": {
+    "cls": "S",
+    "who": "Optdeck Service Limited",
+    "kind": "Online casinospel spelers tegen elkaar, Online casinospel tegen vergunninghouder, Online paardenrennen, Online sportweddenschap"
+   },
+   "se": {
+    "cls": "S",
+    "who": "Kaprifol Services Limited",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": {
+    "cls": "S",
+    "who": "Kindred IP Limited",
+    "kind": "Type 2 Gaming Service (Licensed)"
+   },
+   "gi": {
+    "cls": "S",
+    "who": "Platinum Gaming Limited (Kindred Group)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "betsson": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": {
+    "cls": "S",
+    "who": "Nordic Spil Limited (Betsson)",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "PREMIÈRE MEGAPLEX, PLC",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": {
+    "cls": "S",
+    "who": "BETSSON FRANCE SA",
+    "kind": "Paris sportifs - Jeux de cercle"
+   },
+   "it": {
+    "cls": "L",
+    "who": "Azzurri Limited",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": {
+    "cls": "S",
+    "who": "Spin Nordic Ltd",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": {
+    "cls": "S",
+    "who": "BML Group Limited",
+    "kind": "Type 1 Gaming Service, Type 3 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "nordicbet": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": {
+    "cls": "S",
+    "who": "Nordic Spil Limited (Betsson)",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": {
+    "cls": "S",
+    "who": "NGG Nordic Ltd",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "livescore": {
+   "uk": {
+    "cls": "S",
+    "who": "LiveScore Betting and Gaming (Gibraltar) Limited",
+    "kind": "Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Livescore Betting & Gaming (Gibraltar) Limited (Enzo Group)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "virginbet": {
+   "uk": {
+    "cls": "S",
+    "who": "Virgin Bet Limited",
+    "kind": "Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Virgin Bet Limited (Enzo Group)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "betvictor": {
+   "uk": {
+    "cls": "S",
+    "who": "BV Gaming Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote Gambling Software; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "BV (Gibraltar) Limited",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "betano": {
+   "uk": {
+    "cls": "S",
+    "who": "BV Gaming Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote Gambling Software; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": null,
+   "de": {
+    "cls": "S",
+    "who": "Betkick Sportsbetting Limited",
+    "kind": "Sportwetten"
+   },
+   "dk": {
+    "cls": "S",
+    "who": "Insipia Limited",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": {
+    "cls": "S",
+    "who": "Kaizen Gaming International Limited",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service, Type 4 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "grosvenor": {
+   "uk": {
+    "cls": "S",
+    "who": "Rank Interactive (Gibraltar) Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote Gambling Software; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Rank Interactive (Gibraltar) Limited",
+    "kind": "Gaming Operator (B2C); Bookmaker (B2C)"
+   },
+   "im": null
+  },
+  "leovegas": {
+   "uk": {
+    "cls": "S",
+    "who": "LeoVegas Gaming PLC",
+    "kind": "Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": {
+    "cls": "S",
+    "who": "LVSports Limited",
+    "kind": "Sportwetten"
+   },
+   "dk": {
+    "cls": "S",
+    "who": "Roar Vegas Limited",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "LEOESP, S.A.",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": {
+    "cls": "L",
+    "who": "Leo Vegas Gaming P.l.c.",
+    "kind": "online concession (Internet)"
+   },
+   "nl": {
+    "cls": "S",
+    "who": "LeoVegas Gaming p.l.c.",
+    "kind": "Online casinospel tegen vergunninghouder, Online sportweddenschap"
+   },
+   "se": {
+    "cls": "S",
+    "who": "Roar Vegas Ltd",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": {
+    "cls": "S",
+    "who": "LeoVegas Gaming plc",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service, Type 3 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "casumo": {
+   "uk": {
+    "cls": "S",
+    "who": "Recro Limited",
+    "kind": "Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": {
+    "cls": "O",
+    "who": "Rabbit Entertain IT Limited",
+    "kind": "Virtuelle Automatenspiele"
+   },
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "CASUMO SPAIN, PLC",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": {
+    "cls": "S",
+    "who": "Oddit Limited",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Jocularis Limited (t/a Casumo)",
+    "kind": "Gaming Operator (B2C); Bookmaker (B2C)"
+   },
+   "im": null
+  },
+  "betfred": {
+   "uk": {
+    "cls": "S",
+    "who": "Petfre (Gibraltar) Limited",
+    "kind": "Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "BETWIN360 SPAIN, S.A.",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Petfre (Gibraltar) Limited (Betfred)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "boylesports": {
+   "uk": {
+    "cls": "S",
+    "who": "Boylesports Enterprise",
+    "kind": "Remote Bingo; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": {
+    "cls": "S",
+    "who": "Boylesports (Gibraltar) Limited",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  },
+  "betway": {
+   "uk": {
+    "cls": "S",
+    "who": "Betway Limited",
+    "kind": "Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": {
+    "cls": "S",
+    "who": "Betway Limited",
+    "kind": "Sportwetten"
+   },
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "BETWAY SPAIN, S.A.",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": {
+    "cls": "S",
+    "who": "Betway Limited",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "matchbook": {
+   "uk": {
+    "cls": "S",
+    "who": "Triplebet Limited",
+    "kind": "Remote Betting Intermediary; Remote Casino; Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "smarkets": {
+   "uk": {
+    "cls": "S",
+    "who": "Smarkets (Malta) Limited",
+    "kind": "Remote Betting Intermediary"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": {
+    "cls": "S",
+    "who": "Smarkets (Malta) Limited",
+    "kind": "Kommersiellt vadhållning"
+   },
+   "mt": {
+    "cls": "S",
+    "who": "Smarkets (Malta) Limited",
+    "kind": "Type 3 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "winamax": {
+   "uk": null,
+   "ie": null,
+   "de": {
+    "cls": "S",
+    "who": "WINAMAX (Société anonyme)",
+    "kind": "Sportwetten"
+   },
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "WINAMAX, SA",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": {
+    "cls": "S",
+    "who": "Winamax",
+    "kind": "Paris sportifs - Jeux de cercle"
+   },
+   "it": {
+    "cls": "L",
+    "who": "Winamax Sa",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "tipico": {
+   "uk": null,
+   "ie": null,
+   "de": {
+    "cls": "S",
+    "who": "Tipico Co. Limited / Tipico Games Limited / Tipico Karlsruhe Limited",
+    "kind": "Online-Casinospiele; Sportwetten; Virtuelle Automatenspiele"
+   },
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": {
+    "cls": "S",
+    "who": "Tipico Co. Ltd",
+    "kind": "Type 2 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "betclic": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": {
+    "cls": "S",
+    "who": "Betclic Enterprises Limited",
+    "kind": "Paris sportifs - Paris hippiques - Jeux de cercle"
+   },
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "codere": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "CODERE ONLINE, SAU",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": {
+    "cls": "L",
+    "who": "Codere.it S.r.l.",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "pmu": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": {
+    "cls": "S",
+    "who": "Pari Mutuel Urbain",
+    "kind": "Paris sportifs - Paris hippiques - Jeux de cercle"
+   },
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "coolbet": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": {
+    "cls": "S",
+    "who": "Polar Limited",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": {
+    "cls": "S",
+    "who": "Polar Limited",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service, Type 3 Gaming Service (Licensed)"
+   },
+   "gi": null,
+   "im": null
+  },
+  "marathonbet": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": {
+    "cls": "S",
+    "who": "Marathonbet Denmark ApS",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "MARATHONBET SPAIN, SA",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": {
+    "cls": "L",
+    "who": "Marathonbet Italy S.r.l.",
+    "kind": "online concession (Internet)"
+   },
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "pinnacle": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "onexbet": {
+   "uk": null,
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": null,
+   "dk": null,
+   "es": {
+    "cls": "L",
+    "who": "WAGERFAIR, S.A.",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "betonline": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "mybookie": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "gtbets": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "everygame": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "betanysports": {
+   "uk": null,
+   "ie": null,
+   "de": null,
+   "dk": null,
+   "es": null,
+   "fr": null,
+   "it": null,
+   "nl": null,
+   "se": null,
+   "mt": null,
+   "gi": null,
+   "im": null
+  },
+  "bet365": {
+   "uk": {
+    "cls": "S",
+    "who": "Hillside (UK Sports) ENC",
+    "kind": "Remote General Betting Standard - Real Event; Remote General Betting Standard - Virtual Event; Remote Pool Betting"
+   },
+   "ie": {
+    "cls": "S",
+    "who": "named in the register",
+    "kind": "remote bookmaker / intermediary licence"
+   },
+   "de": {
+    "cls": "S",
+    "who": "Hillside (Europe) ENC",
+    "kind": "Sportwetten"
+   },
+   "dk": {
+    "cls": "S",
+    "who": "Hillside (New Media Malta) Plc (Bet365)",
+    "kind": "Onlinekasino, Væddemål"
+   },
+   "es": {
+    "cls": "L",
+    "who": "HILLSIDE ESPAÑA LEISURE, SA / HILLSIDE NEW MEDIA MALTA, PLC",
+    "kind": "licensed online operator (DGOJ)"
+   },
+   "fr": {
+    "cls": "S",
+    "who": "HILLSIDE (New Media Malta) PLC",
+    "kind": "Paris sportifs - Paris hippiques - Jeux de cercle"
+   },
+   "it": {
+    "cls": "L",
+    "who": "Hillside (New Media Malta) Plc",
+    "kind": "online concession (Internet)"
+   },
+   "nl": {
+    "cls": "S",
+    "who": "Hillside (New Media Malta) PLC",
+    "kind": "Online casinospel spelers tegen elkaar, Online casinospel tegen vergunninghouder, Online paardenrennen, Online sportweddenschap"
+   },
+   "se": {
+    "cls": "S",
+    "who": "Hillside (Europe) ENC",
+    "kind": "Kommersiellt online, Kommersiellt vadhållning"
+   },
+   "mt": {
+    "cls": "S",
+    "who": "Hillside (Sports) ENC",
+    "kind": "Type 1 Gaming Service, Type 2 Gaming Service, Type 3 Gaming Service (Licensed)"
+   },
+   "gi": {
+    "cls": "S",
+    "who": "Hillside (Gibraltar) Limited (Bet365 Group)",
+    "kind": "Bookmaker (B2C); Gaming Operator (B2C)"
+   },
+   "im": null
+  }
+ },
+ "enforcement": [
+  {
+   "group": "bet365",
+   "licensee": "Hillside (UK Sports) ENC",
+   "account": "55148",
+   "date": "2024-04-04",
+   "kind": "Settlement",
+   "outcome": "Payment in lieu of financial penalty, Commission costs and Public statement",
+   "penalty": true
+  },
+  {
+   "group": "evoke",
+   "licensee": "888 UK Limited",
+   "account": "39028",
+   "date": "2024-08-19",
+   "kind": "Sanction",
+   "outcome": "Financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "Betfred",
+   "licensee": "Petfre (Gibraltar) Limited",
+   "account": "39544",
+   "date": "2025-05-20",
+   "kind": "Sanction",
+   "outcome": "Financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "evoke",
+   "licensee": "WHG (International) Limited",
+   "account": "39225",
+   "date": "2025-08-07",
+   "kind": "Sanction",
+   "outcome": "Financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "evoke",
+   "licensee": "888 UK Limited",
+   "account": "39028",
+   "date": "2025-08-07",
+   "kind": "Sanction",
+   "outcome": "Financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "FDJ United (Kindred)",
+   "licensee": "Platinum Gaming Limited",
+   "account": "45322",
+   "date": "2025-09-22",
+   "kind": "Sanction",
+   "outcome": "Conditions attached to the licence, Financial penalty and Warning",
+   "penalty": true
+  },
+  {
+   "group": "Betfred",
+   "licensee": "Done Brothers (Cash Betting) Limited",
+   "account": "1058",
+   "date": "2025-11-07",
+   "kind": "Sanction",
+   "outcome": "Conditions attached to the licence, Financial penalty and Warning",
+   "penalty": true
+  },
+  {
+   "group": "evoke",
+   "licensee": "888 UK Limited",
+   "account": "39028",
+   "date": "2025-11-18",
+   "kind": "Sanction",
+   "outcome": "Financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "Flutter",
+   "licensee": "PPB Entertainment Limited",
+   "account": "39426",
+   "date": "2025-12-17",
+   "kind": "Settlement",
+   "outcome": "Payment in lieu of financial penalty, Public statement and Commission costs",
+   "penalty": true
+  },
+  {
+   "group": "Flutter",
+   "licensee": "PPB Counterparty Services Limited",
+   "account": "39439",
+   "date": "2025-12-17",
+   "kind": "Settlement",
+   "outcome": "Commission costs, Public statement and Payment in lieu of financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "Flutter",
+   "licensee": "Betfair Casino Limited",
+   "account": "39435",
+   "date": "2025-12-17",
+   "kind": "Settlement",
+   "outcome": "Commission costs, Public statement and Payment in lieu of financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "Flutter",
+   "licensee": "TSE Malta LP",
+   "account": "39561",
+   "date": "2025-12-17",
+   "kind": "Settlement",
+   "outcome": "Commission costs, Public statement and Payment in lieu of financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "Betfred",
+   "licensee": "Petfre (Gibraltar) Limited",
+   "account": "39544",
+   "date": "2026-06-30",
+   "kind": "Settlement",
+   "outcome": "Public statement, Commission costs and Payment in lieu of financial penalty",
+   "penalty": true
+  },
+  {
+   "group": "Rank Group",
+   "licensee": "Grosvenor Casinos Limited",
+   "account": "614",
+   "date": "2026-10-07",
+   "kind": "Settlement",
+   "outcome": "Public statement, Commission costs and Payment in lieu of financial penalty",
+   "penalty": true
+  }
+ ],
+ "trees": {
+  "Flutter": {
+   "nodes": {
+    "03822566": {
+     "label": "Power Leisure Bookmakers Limited",
+     "type": "operator",
+     "sub": "CH 03822566",
+     "status": "active",
+     "uk_account": "1034"
+    },
+    "f:Flutter Entertainment Plc": {
+     "label": "Flutter Entertainment plc",
+     "type": "foreign",
+     "sub": "Ireland 16956"
+    },
+    "15883599": {
+     "label": "Bonne Terre Gaming Limited",
+     "type": "operator",
+     "sub": "CH 15883599",
+     "status": "active",
+     "uk_account": "65519"
+    },
+    "09136332": {
+     "label": "Cyan Bidco Limited",
+     "type": "company",
+     "sub": "CH 09136332",
+     "status": "active"
+    },
+    "11316497": {
+     "label": "Stars Group Holdings (UK) Limited",
+     "type": "company",
+     "sub": "CH 11316497",
+     "status": "active"
+    },
+    "16474280": {
+     "label": "SBG Sports Limited",
+     "type": "operator",
+     "sub": "CH 16474280",
+     "status": "active",
+     "uk_account": "67370"
+    },
+    "05140986": {
+     "label": "Betfair Limited",
+     "type": "tech",
+     "sub": "CH 05140986",
+     "status": "active",
+     "uk_account": "2062"
+    },
+    "03770548": {
+     "label": "The Sporting Exchange Limited",
+     "type": "company",
+     "sub": "CH 03770548",
+     "status": "active"
+    },
+    "06489716": {
+     "label": "Betfair Group Limited",
+     "type": "company",
+     "sub": "CH 06489716",
+     "status": "active"
+    },
+    "05172296": {
+     "label": "TSE Holdings Limited",
+     "type": "company",
+     "sub": "CH 05172296",
+     "status": "active"
+    }
+   },
+   "edges": [
+    [
+     "03770548",
+     "05140986",
+     "75--100\\%"
+    ],
+    [
+     "03770548",
+     "05172296",
+     "75--100\\%"
+    ],
+    [
+     "06489716",
+     "03770548",
+     "75--100\\%"
+    ],
+    [
+     "09136332",
+     "15883599",
+     "75--100\\%"
+    ],
+    [
+     "09136332",
+     "16474280",
+     "75--100\\%"
+    ],
+    [
+     "11316497",
+     "09136332",
+     "75--100\\%"
+    ],
+    [
+     "f:Flutter Entertainment Plc",
+     "03822566",
+     "75--100\\%"
+    ],
+    [
+     "f:Flutter Entertainment Plc",
+     "06489716",
+     "75--100\\%"
+    ],
+    [
+     "f:Flutter Entertainment Plc",
+     "11316497",
+     "75--100\\%"
+    ]
+   ],
+   "registered": [
+    [
+     "dk",
+     "Betfair International Plc"
+    ],
+    [
+     "es",
+     "BETFAIR INTERNATIONAL SPAIN SA"
+    ],
+    [
+     "gi",
+     "Bonne Terre Gaming (Sky"
+    ],
+    [
+     "gi",
+     "Flutter Group)"
+    ],
+    [
+     "it",
+     "Betfair Italia S.r.l."
+    ],
+    [
+     "mt",
+     "PPB Counterparty Services Limited"
+    ],
+    [
+     "uk",
+     "Bonne Terre Gaming Limited"
+    ],
+    [
+     "uk",
+     "PPB Counterparty Services Limited"
+    ],
+    [
+     "uk",
+     "TSE Malta LP"
+    ]
+   ]
+  },
+  "evoke": {
+   "nodes": {
+    "00278208": {
+     "label": "William Hill Organization Limited",
+     "type": "operator",
+     "sub": "CH 00278208",
+     "status": "active",
+     "uk_account": "2752"
+    },
+    "03447836": {
+     "label": "Will Hill Limited",
+     "type": "company",
+     "sub": "CH 03447836",
+     "status": "active"
+    },
+    "03721293": {
+     "label": "William Hill Investments Limited",
+     "type": "company",
+     "sub": "CH 03721293",
+     "status": "active"
+    },
+    "03688930": {
+     "label": "William Hill Holdings Limited",
+     "type": "company",
+     "sub": "CH 03688930",
+     "status": "active"
+    },
+    "04212563": {
+     "label": "William Hill Limited",
+     "type": "company",
+     "sub": "CH 04212563",
+     "status": "active"
+    },
+    "12907596": {
+     "label": "888 VHL UK Holdings Limited",
+     "type": "company",
+     "sub": "CH 12907596",
+     "status": "active"
+    },
+    "13045316": {
+     "label": "888 UK Interactive Holdings Limited",
+     "type": "company",
+     "sub": "CH 13045316",
+     "status": "active"
+    },
+    "f:888 Holdings Plc": {
+     "label": "888 Holdings plc",
+     "type": "foreign",
+     "sub": "Gibraltar 90099"
+    }
+   },
+   "edges": [
+    [
+     "03447836",
+     "00278208",
+     "control"
+    ],
+    [
+     "03688930",
+     "03721293",
+     "75--100\\%"
+    ],
+    [
+     "03721293",
+     "03447836",
+     "75--100\\%"
+    ],
+    [
+     "04212563",
+     "03688930",
+     "75--100\\%"
+    ],
+    [
+     "12907596",
+     "04212563",
+     "75--100\\%"
+    ],
+    [
+     "13045316",
+     "12907596",
+     "75--100\\%"
+    ],
+    [
+     "f:888 Holdings Plc",
+     "13045316",
+     "75--100\\%"
+    ]
+   ],
+   "registered": [
+    [
+     "de",
+     "888 Germany Limited"
+    ],
+    [
+     "dk",
+     "888 Denmark Limited"
+    ],
+    [
+     "es",
+     "888 ONLINE GAMES ESPAÑA, S.A."
+    ],
+    [
+     "es",
+     "WHG Ceuta, S.A."
+    ],
+    [
+     "gi",
+     "888)"
+    ],
+    [
+     "gi",
+     "Virtual Global Digital Services Limited (Evoke"
+    ],
+    [
+     "gi",
+     "WHG (International) Limited"
+    ],
+    [
+     "it",
+     "William Hill Malta Plc"
+    ],
+    [
+     "nl",
+     "Godwits Limited"
+    ],
+    [
+     "se",
+     "888 Sweden Limited"
+    ],
+    [
+     "uk",
+     "888 UK Limited"
+    ],
+    [
+     "uk",
+     "WHG (International) Limited"
+    ]
+   ]
+  },
+  "Entain": {
+   "nodes": {
+    "00775667": {
+     "label": "Ladbrokes Betting & Gaming Limited",
+     "type": "operator",
+     "sub": "CH 00775667",
+     "status": "active",
+     "uk_account": "1611"
+    },
+    "f:Birchgree Limited": {
+     "label": "Birchgree Limited",
+     "type": "nochain",
+     "sub": "no registration number given"
+    }
+   },
+   "edges": [
+    [
+     "f:Birchgree Limited",
+     "00775667",
+     "75--100\\%"
+    ]
+   ],
+   "registered": [
+    [
+     "gi",
+     "LC International Limited & ElectraWorks Limited (Entain Group)"
+    ],
+    [
+     "uk",
+     "LC International Limited"
+    ]
+   ]
+  },
+  "Rank Group": {
+   "nodes": {
+    "00877080": {
+     "label": "Grosvenor Casinos Limited",
+     "type": "operator",
+     "sub": "CH 00877080",
+     "status": "active",
+     "uk_account": "614"
+    },
+    "07545764": {
+     "label": "Rank Casino Holdings Limited",
+     "type": "company",
+     "sub": "CH 07545764",
+     "status": "active"
+    },
+    "01841255": {
+     "label": "Rank Leisure Holdings Limited",
+     "type": "company",
+     "sub": "CH 01841255",
+     "status": "active"
+    },
+    "04521994": {
+     "label": "Rank Nemo (Twenty-Five) Limited",
+     "type": "company",
+     "sub": "CH 04521994",
+     "status": "active"
+    },
+    "03140769": {
+     "label": "The Rank Group plc",
+     "type": "company",
+     "sub": "CH 03140769",
+     "status": "active"
+    }
+   },
+   "edges": [
+    [
+     "01841255",
+     "07545764",
+     "75--100\\%"
+    ],
+    [
+     "03140769",
+     "04521994",
+     "75--100\\%"
+    ],
+    [
+     "04521994",
+     "01841255",
+     "75--100\\%"
+    ],
+    [
+     "07545764",
+     "00877080",
+     "75--100\\%"
+    ]
+   ],
+   "registered": [
+    [
+     "gi",
+     "Rank Interactive (Gibraltar) Limited"
+    ],
+    [
+     "uk",
+     "Rank Interactive (Gibraltar) Limited"
+    ]
+   ]
+  },
+  "Betfred": {
+   "nodes": {
+    "10588330": {
+     "label": "Betfred Technology Limited",
+     "type": "tech",
+     "sub": "CH 10588330",
+     "status": "active",
+     "uk_account": "49528"
+    },
+    "02578161": {
+     "label": "Betfred Group Limited",
+     "type": "company",
+     "sub": "CH 02578161",
+     "status": "active"
+    },
+    "07717019": {
+     "label": "Betfred Group Holdings Limited",
+     "type": "company",
+     "sub": "CH 07717019",
+     "status": "active"
+    },
+    "p:Ms Joanne Louise Whittaker": {
+     "label": "Joanne Louise Whittaker",
+     "type": "person",
+     "sub": "50--75\\% (trust)"
+    },
+    "p:Mrs Nicola Anne Done-Orrell": {
+     "label": "Nicola Anne Done-Orrell",
+     "type": "person",
+     "sub": "50--75\\% (trust)"
+    },
+    "p:Mr Fred Done": {
+     "label": "Fred Done",
+     "type": "person",
+     "sub": "75--100\\% (trust)"
+    },
+    "p:Mr Peter Eric Done": {
+     "label": "Peter Eric Done",
+     "type": "person",
+     "sub": "25--50\\% (trust)"
+    }
+   },
+   "edges": [
+    [
+     "02578161",
+     "10588330",
+     "75--100\\%"
+    ],
+    [
+     "07717019",
+     "02578161",
+     "75--100\\%"
+    ],
+    [
+     "p:Mr Fred Done",
+     "07717019",
+     "75--100\\% (trust)"
+    ],
+    [
+     "p:Mr Peter Eric Done",
+     "07717019",
+     "25--50\\% (trust)"
+    ],
+    [
+     "p:Mrs Nicola Anne Done-Orrell",
+     "07717019",
+     "50--75\\% (trust)"
+    ],
+    [
+     "p:Ms Joanne Louise Whittaker",
+     "07717019",
+     "50--75\\% (trust)"
+    ]
+   ],
+   "registered": [
+    [
+     "es",
+     "BETWIN360 SPAIN, S.A."
+    ],
+    [
+     "gi",
+     "Petfre (Gibraltar) Limited (Betfred)"
+    ],
+    [
+     "uk",
+     "Petfre (Gibraltar) Limited"
+    ]
+   ]
+  },
+  "bet365": {
+   "nodes": {
+    "08273456": {
+     "label": "Hillside (Technology) Limited",
+     "type": "tech",
+     "sub": "CH 08273456",
+     "status": "active",
+     "uk_account": "38721"
+    },
+    "p:Mr Kamal Malik Kaaba": {
+     "label": "Kamal Malik Kaaba",
+     "type": "person",
+     "sub": "control"
+    },
+    "04241161": {
+     "label": "Bet365 Group Limited",
+     "type": "company",
+     "sub": "CH 04241161",
+     "status": "active"
+    },
+    "p:Denise Coates": {
+     "label": "Denise Coates",
+     "type": "person",
+     "sub": "50--75\\%"
+    },
+    "p:Mr John Fitzgerald Coates": {
+     "label": "John Fitzgerald Coates",
+     "type": "person",
+     "sub": "control"
+    }
+   },
+   "edges": [
+    [
+     "04241161",
+     "08273456",
+     "75--100\\%"
+    ],
+    [
+     "p:Denise Coates",
+     "04241161",
+     "50--75\\%"
+    ],
+    [
+     "p:Mr John Fitzgerald Coates",
+     "04241161",
+     "control"
+    ],
+    [
+     "p:Mr Kamal Malik Kaaba",
+     "08273456",
+     "control"
+    ]
+   ],
+   "registered": [
+    [
+     "de",
+     "Hillside (Europe) ENC"
+    ],
+    [
+     "dk",
+     "Hillside (New Media Malta) Plc (Bet365)"
+    ],
+    [
+     "es",
+     "HILLSIDE ESPAÑA LEISURE, SA"
+    ],
+    [
+     "es",
+     "HILLSIDE NEW MEDIA MALTA, PLC"
+    ],
+    [
+     "fr",
+     "HILLSIDE (New Media Malta) PLC"
+    ],
+    [
+     "gi",
+     "Hillside (Gibraltar) Limited (Bet365 Group)"
+    ],
+    [
+     "it",
+     "Hillside (New Media Malta) Plc"
+    ],
+    [
+     "mt",
+     "Hillside (Sports) ENC"
+    ],
+    [
+     "nl",
+     "Hillside (New Media Malta) PLC"
+    ],
+    [
+     "se",
+     "Hillside (Europe) ENC"
+    ],
+    [
+     "uk",
+     "Hillside (UK Sports) ENC"
+    ]
+   ]
+  }
+ },
+ "ubo": {
+  "Flutter": {
+   "tops": [
+    "Flutter Entertainment plc"
+   ],
+   "top_types": [
+    "foreign"
+   ],
+   "path": [
+    [
+     "Bonne Terre Gaming Limited",
+     "operator",
+     "75--100\\%"
+    ],
+    [
+     "Cyan Bidco Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "Stars Group Holdings (UK) Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "Flutter Entertainment plc",
+     "foreign",
+     null
+    ]
+   ]
+  },
+  "evoke": {
+   "tops": [
+    "888 Holdings plc"
+   ],
+   "top_types": [
+    "foreign"
+   ],
+   "path": [
+    [
+     "William Hill Organization Limited",
+     "operator",
+     "control"
+    ],
+    [
+     "Will Hill Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "William Hill Investments Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "William Hill Holdings Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "William Hill Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "888 VHL UK Holdings Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "888 UK Interactive Holdings Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "888 Holdings plc",
+     "foreign",
+     null
+    ]
+   ]
+  },
+  "Entain": {
+   "tops": [
+    "Birchgree Limited"
+   ],
+   "top_types": [
+    "nochain"
+   ],
+   "path": [
+    [
+     "Ladbrokes Betting & Gaming Limited",
+     "operator",
+     "75--100\\%"
+    ],
+    [
+     "Birchgree Limited",
+     "nochain",
+     null
+    ]
+   ]
+  },
+  "Rank Group": {
+   "tops": [
+    "The Rank Group plc"
+   ],
+   "top_types": [
+    "company"
+   ],
+   "path": [
+    [
+     "Grosvenor Casinos Limited",
+     "operator",
+     "75--100\\%"
+    ],
+    [
+     "Rank Casino Holdings Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "Rank Leisure Holdings Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "Rank Nemo (Twenty-Five) Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "The Rank Group plc",
+     "company",
+     null
+    ]
+   ]
+  },
+  "Betfred": {
+   "tops": [
+    "Fred Done",
+    "Peter Eric Done",
+    "Nicola Anne Done-Orrell",
+    "Joanne Louise Whittaker"
+   ],
+   "top_types": [
+    "person",
+    "person",
+    "person",
+    "person"
+   ],
+   "path": [
+    [
+     "Betfred Technology Limited",
+     "tech",
+     "75--100\\%"
+    ],
+    [
+     "Betfred Group Limited",
+     "company",
+     "75--100\\%"
+    ],
+    [
+     "Betfred Group Holdings Limited",
+     "company",
+     "75--100\\% (trust)"
+    ],
+    [
+     "Fred Done",
+     "person",
+     null
+    ]
+   ]
+  },
+  "bet365": {
+   "tops": [
+    "Denise Coates",
+    "John Fitzgerald Coates"
+   ],
+   "top_types": [
+    "person",
+    "person"
+   ],
+   "path": [
+    [
+     "Hillside (Technology) Limited",
+     "tech",
+     "75--100\\%"
+    ],
+    [
+     "Bet365 Group Limited",
+     "company",
+     "50--75\\%"
+    ],
+    [
+     "Denise Coates",
+     "person",
+     null
+    ]
+   ]
+  }
+ },
+ "false_matches": {
+  "11507998": "LC International Ltd (owned by two individuals; Entain's LC International is in Gibraltar)",
+  "11790118": "UK 888 Limited (owned by an individual; 888 UK Limited is in Gibraltar)",
+  "10900582": "Platinum Gaming Ltd (dissolved; Kindred's Platinum Gaming is in Gibraltar)",
+  "06687605": "Recro Ltd (dissolved; Casumo's Recro Limited is not UK-registered)",
+  "07642661": "Evoke Ltd (owned by an individual; unrelated to evoke plc)"
+ },
+ "summary": {
+  "brands": 37,
+  "registers": 12,
+  "uk_sport": [
+   "Paddy Power",
+   "Betfair Sportsbook",
+   "Betfair Exchange",
+   "Sky Bet",
+   "Coral",
+   "Ladbrokes",
+   "William Hill",
+   "888sport",
+   "Unibet",
+   "LiveScore Bet",
+   "Virgin Bet",
+   "BetVictor",
+   "Betano",
+   "Grosvenor",
+   "LeoVegas",
+   "Casumo",
+   "Betfred",
+   "BoyleSports",
+   "Betway",
+   "Matchbook",
+   "Smarkets"
+  ],
+  "none": [
+   "Pinnacle",
+   "BetOnline",
+   "MyBookie",
+   "GTbets",
+   "Everygame",
+   "BetAnySports"
+  ],
+  "hub_only": [],
+  "widest": [
+   [
+    11,
+    "bet365"
+   ],
+   [
+    9,
+    "LeoVegas"
+   ],
+   [
+    8,
+    "Unibet"
+   ],
+   [
+    7,
+    "888sport"
+   ],
+   [
+    6,
+    "Betsson"
+   ],
+   [
+    6,
+    "Betfair Sportsbook"
+   ]
+  ],
+  "uk_actions_total": 142,
+  "uk_range": [
+   "2023-12-15",
+   "2026-12-04"
+  ],
+  "uk_actions_ours": 14,
+  "uk_groups_actioned": [
+   "Betfred",
+   "FDJ United (Kindred)",
+   "Flutter",
+   "Rank Group",
+   "bet365",
+   "evoke"
+  ],
+  "mga_entries": 164,
+  "mga_hits": []
+ }
+}

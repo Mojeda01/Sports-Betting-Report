@@ -1,0 +1,16 @@
+\begin{tikzpicture}[corp, baseline=(current bounding box.north)]
+\node[hold=2.35cm] (n0) at (0.00,-2.50) {Betfred Group Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 02578161}};
+\node[hold=2.35cm] (n1) at (0.00,-1.25) {Betfred Group Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 07717019}};
+\node[tech=2.35cm] (n2) at (0.00,-3.75) {Betfred Technology Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 49528}};
+\node[person=2.35cm] (n3) at (-4.12,0.00) {Fred Done\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries 75--100\% (trust)}};
+\node[person=2.35cm] (n4) at (4.12,0.00) {Peter Eric Done\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries 25--50\% (trust)}};
+\node[person=2.35cm] (n5) at (1.38,0.00) {Nicola Anne Done-Orrell\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries 50--75\% (trust)}};
+\node[person=2.35cm] (n6) at (-1.38,0.00) {Joanne Louise Whittaker\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries 50--75\% (trust)}};
+\draw[own] (n0) -- node[pct] {75--100\%} (n2);
+\draw[own] (n1) -- node[pct] {75--100\%} (n0);
+\draw[own] (n3) --  (n1);
+\draw[own] (n4) --  (n1);
+\draw[own] (n5) --  (n1);
+\draw[own] (n6) --  (n1);
+\node[anchor=north west, font=\sffamily\tiny, text width=10.60cm, align=left] at (-5.30,-4.50) {\textcolor{mute}{Licence holders the registers name for this group (no ownership link published in the UK register):}\\[1pt] \mbox{\colorbox{wash}{\textcolor{art}{\bfseries ES}\,BETWIN360 SPAIN, S.A.}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,Petfre (Gibraltar) Limited (Betfred)}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,Petfre (Gibraltar) Limited}}};
+\end{tikzpicture}

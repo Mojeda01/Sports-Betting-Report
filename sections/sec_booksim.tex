@@ -1,0 +1,88 @@
+% Battle test of the portfolio result: C++ simulator sim/booksim.cpp, summary sim/summarise.py -> sim.json, tab_sim_thresh.tex
+\subsection*{Battle test: 7.4 billion books}\addcontentsline{toc}{subsection}{Battle test: 7.4 billion books}
+The balanced book looked unbeatable above, but real bookmakers rarely get stakes that neatly follow the probabilities. So we
+stress-tested the idea. How many \emph{unbalanced} books can a bookmaker carry before the business stops working? A small C++
+program (\texttt{sim/booksim.cpp}) simulated \textbf{7.4 billion books}: 264 combinations of settings, each with at least a million books,
+in 48 seconds on eight cores.
+
+\paragraph{The set-up.} Every book is one of the 134 real matches, priced at the \emph{early} consensus (the first UK snapshot at least a
+day before kick-off, typically eight days out) with a 6\% proportional margin and \pounds900 of stakes. A share of books are balanced
+(stakes follow the probabilities); the rest are unbalanced, with a share $\lambda$ of their stakes piled onto one outcome. A
+\emph{skew} of $\lambda=0.25$ is a mild lean; $\lambda=1$ means all the money is on one result. We ran two kinds of unbalanced money:
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Random money}: the lean is on a random outcome, and results are drawn from the early consensus. Think of fans backing
+their own team: the price is right, and the money is simply lopsided.
+\item \textbf{Informed money}: the lean is on the outcome whose probability \emph{rose} by the last snapshot before kick-off, and results
+are drawn from that later consensus. This bettor knows where the market is heading, measured from our data. In 40\% of matches one
+outcome's probability rose by more than the 6\% margin.
+\end{itemize}
+A season is a run of 380 books (one Premier League season's worth) or 38,000. We tested three standards: \textbf{positive expected
+profit}, a \textbf{losing season less than 5\% of the time}, and \textbf{ruin} (running losses reaching the starting capital) \textbf{less
+than 1\% of the time}.
+
+\begin{figure}[htbp]\centering
+\input{gen/fig_sim_heat_random.tex}\hspace{0.9cm}\input{gen/fig_sim_heat_informed.tex}
+\caption{Chance of a losing 380-book season, \%, by the share of unbalanced books and how lopsided they are. Each cell is at least a
+million simulated books. Random money only adds risk. Informed money also eats the margin, so the same mix loses more often.}\label{fig:simheat}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\input{gen/tab_sim_thresh.tex}
+\caption{The largest share of unbalanced books that still meets each standard (on a 10\% grid; the expected-profit column is exact).
+The rest of the books are balanced.}\label{tab:simthresh}
+\end{table}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Random money can never make the business unprofitable.} With a margin on every outcome, every book earns \pounds50.94 in
+expectation (6\% of \pounds900, divided by 1.06), however lopsided it is. Imbalance only adds swings. Over 38,000 books the swings
+average out and any mix passes the losing-season test; over a single 380-book season with fully one-sided books, no more than
+10\% of the books can be unbalanced.
+\item \textbf{Informed money is what breaks a book, and only in its purest form.} The bettors in our data know only where the price
+was heading 21 hours before kick-off. Against them the 6\% margin is enough: a book with half its money informed still earns
+\pounds21.80. Only when \emph{all} of an unbalanced book's stakes follow the information ($\lambda=1$) does it lose money, $-$\pounds7.40
+per book. Even then the bookmaker stays profitable as long as at least \textbf{13\% of its books are balanced}, so up to 87\% can be one-sided
+and informed.
+\item \textbf{Ruin is about capital, not profit.} With \pounds30,000 of capital, an early run of one-sided books ends the business
+before the margin can pay: only 20--30\% of books can be fully one-sided, even though every one of them is profitable on average.
+Longer seasons don't help here, because ruin happens early, before the profit has built up.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\linewidth, height=6cm, xmin=0, xmax=4, ymin=-190, ymax=70,
+  xlabel={How sharp the informed money is ($\kappa$; 1 = what our data shows)}, ylabel={Expected profit per unbalanced book, \pounds},
+  label style={font=\small}, tick label style={font=\scriptsize}, ymajorgrids, grid style={mute!15}, axis lines*=left,
+  legend style={font=\scriptsize, draw=none, at={(0.02,0.02)}, anchor=south west, legend cell align=left}]
+\addplot[mute, thick] table[x=kappa, y=ev05] {gen/fig_sim_be.dat};
+\addplot[ink!70, thick] table[x=kappa, y=ev075] {gen/fig_sim_be.dat};
+\addplot[art, thick] table[x=kappa, y=ev1] {gen/fig_sim_be.dat};
+\addplot[ink, dashed, domain=0:4] {0};
+\addplot[ink, dotted, thick, domain=0:4] {50.94};
+\legend{skew 0.50, skew 0.75, skew 1.00 (all on one side), break-even, balanced book (\pounds50.94)}
+\draw[mute] (axis cs:1,-190) -- (axis cs:1,70) node[pos=0.04, anchor=south west, font=\scriptsize] {measured};
+\end{axis}
+\end{tikzpicture}
+\caption{What happens if the informed money is sharper than our data shows. With $\kappa=2$ the bettor sees twice the price
+movement we measured. The margin holds against our measured bettors but gives way fast against sharper ones.}\label{fig:simbe}
+\end{figure}
+
+\paragraph{When the money gets sharper.} Our ``informed'' bettors are modest: they only know where the consensus will be a day before
+kick-off. Professional bettors, who have team news or better models, know more. Scaling their information by a factor $\kappa$
+(results drawn from $p_e+\kappa(p_l-p_e)$) gives exact expected values without simulation:
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Sharpness $\kappa$ & \multicolumn{3}{c}{Largest share of unbalanced, informed books before the business makes a loss}\\\cmidrule(l){2-4}
+ & skew 0.50 & skew 0.75 & skew 1.00\\\midrule
+1 (as measured) & any & any & 87\%\\
+2 & 87\% & 58\% & 44\%\\
+3 & 58\% & 39\% & 29\%\\
+4 & 44\% & 29\% & 22\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The answer to the battle test.} A bookmaker taking random, lopsided money needs only capital: the margin guarantees the profit,
+and the share of unbalanced books it can carry grows with its capital and the number of books it runs. A bookmaker facing
+\emph{informed} money has a real limit. Against bettors twice as sharp as those in our data, it must keep more than half its books
+balanced, or move its prices or limit those bettors' stakes. This is exactly why real bookmakers move prices quickly, restrict
+winning accounts, and copy the sharpest prices (Section~8): the margin protects against luck, not against information.

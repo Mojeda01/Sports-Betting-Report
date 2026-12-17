@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow: how money moves through a sportsbook</title>
+<style>
+  html,body{margin:0;height:100%;background:#020309;overflow:hidden;cursor:none}
+  canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  .cap{position:fixed;left:6vw;top:7vh;max-width:640px;color:#cfe8ff;font-family:"Avenir Next","Futura","Gill Sans",sans-serif;
+       opacity:0;transition:opacity 1.6s ease;pointer-events:none;text-shadow:0 0 18px rgba(80,170,255,.35)}
+  .cap.on{opacity:1}
+  .cap .n{font:300 11px/1 Menlo,monospace;letter-spacing:.5em;color:#6f8fb4}
+  .cap h1{font-weight:200;font-size:34px;letter-spacing:.06em;margin:14px 0 12px;color:#eef6ff}
+  .cap p{font-weight:300;font-size:14px;line-height:1.6;margin:0;color:#9fb6d3}
+  .stat{position:fixed;right:6vw;top:7vh;text-align:right;font-family:"Avenir Next",sans-serif;color:#9fb6d3;
+        opacity:0;transition:opacity 1.6s;pointer-events:none}
+  .stat.on{opacity:1}
+  .stat div{margin-bottom:18px}
+  .stat b{display:block;font-weight:200;font-size:24px;color:#f2f7ff;font-variant-numeric:tabular-nums}
+  .stat i{font-style:normal;font:300 10px/1.4 Menlo,monospace;letter-spacing:.25em;text-transform:uppercase;color:#5d7695}
+  .bar{position:fixed;left:6vw;right:6vw;bottom:5vh;display:flex;gap:10px;pointer-events:none}
+  .bar span{flex:1;height:1px;background:rgba(120,160,210,.18);position:relative;overflow:hidden}
+  .bar span em{position:absolute;inset:0;background:linear-gradient(90deg,#3cc8ff,#ffb24a);transform-origin:left;transform:scaleX(0)}
+  .legend{position:fixed;left:6vw;bottom:8vh;font:300 11px/1.9 Menlo,monospace;color:#6f8aa9;letter-spacing:.08em;pointer-events:none}
+  .legend s{text-decoration:none;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;vertical-align:middle}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="cap" id="cap"><div class="n" id="capn"></div><h1 id="capt"></h1><p id="capp"></p></div>
+<div class="stat" id="stat"></div>
+<div class="legend">
+  <div><s style="background:#3cc8ff;box-shadow:0 0 10px #3cc8ff"></s>stakes flowing in</div>
+  <div><s style="background:#ffb24a;box-shadow:0 0 10px #ffb24a"></s>payouts to winners</div>
+  <div><s style="background:#e9f1ff;box-shadow:0 0 10px #fff"></s>kept by the book</div>
+  <div><s style="background:#a35cff;box-shadow:0 0 10px #a35cff"></s>loss / shared shock</div>
+</div>
+<div class="bar"><span><em id="p0"></em></span><span><em id="p1"></em></span><span><em id="p2"></em></span></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{6.9cm}rrrrl}\toprule
+id & finding & effect & null & $q$ & holdout & \\\midrule\endhead\bottomrule\endfoot
+H01 & Public ownership/platform links explain shared price deviations & 0.320 & -0.001 & 0.012 & 0.334 & new\\
+H02 & Coral and Ladbrokes deviate together (Entain) & 0.901 & 0.000 & 0.012 & 0.826 & new\\
+H03 & LiveScore Bet and Virgin Bet deviate together & 0.983 & 0.000 & 0.012 & 0.973 & new\\
+H04 & Betano and BetVictor deviate together (white label) & 0.959 & 0.000 & 0.012 & 0.965 & new\\
+H05 & Kambi-platform books form a cluster & 0.147 & -0.001 & 0.035 & 0.157 & new\\
+H08 & The same brand in the UK and EU feeds deviates together & 0.768 & -0.003 & 0.012 & 0.780 & new\\
+H10 & Betsson and NordicBet deviate together & 0.970 & 0.000 & 0.012 & 0.962 & new\\
+H11 & Exchanges form a cluster & 0.496 & 0.003 & 0.012 & 0.468 & new\\
+H12 & Linked pairs share last\_update timestamps more often & 0.039 & 0.000 & 0.018 & 0.040 & new\\
+H13 & Linked pairs use the same price ladder (rounding grid) & 0.242 & 0.000 & 0.012 & 0.252 & new\\
+H14 & Linked pairs charge the same margin & 0.017 & 0.000 & 0.043 & 0.017 & new\\
+H16 & Pinnacle leads the EU books & 0.891 & -0.012 & 0.012 & 0.980 & new\\
+H18 & Timestamps from the future (last\_update > taken\_at) cluster in some books & 628 & 42.655 & 0.019 & 383 & new\\
+H19 & Margins fall as kick-off approaches & 0.253 & -0.001 & 0.012 & 0.227 & new\\
+H22 & Longshots carry more than their proportional share of the margin (vs exchange prices) & 0.157 & 0.000 & 0.012 & 0.135 & new\\
+H23 & UK books price the draw shorter than EU books on the same match & 0.001 & 0.000 & 0.012 & 0.001 & new\\
+H26 & Exchange back-lay spreads narrow towards kick-off & 0.633 & -0.001 & 0.012 & 0.606 & new\\
+H31 & More bookmakers quote as kick-off approaches & 0.735 & -0.002 & 0.012 & 0.701 & new\\
+H33 & The late consensus predicts results better than chance & -0.562 & -0.770 & 0.012 & -0.598 & new\\
+H34 & Expected goals (xG) line up with the pre-match consensus & 0.578 & 0.001 & 0.012 & 0.552 & new\\
+H42 & Bookmakers shade popular (big-six) teams relative to the exchange & 0.004 & 0.000 & 0.047 & 0.004 & new\\
+H43 & PMU (France) prices with the Kambi cluster & 1.000 & -0.196 & 0.018 & 1.003 & new\\
+H44 & Marathonbet and 1xBet share a price source & 0.945 & 0.000 & 0.012 & 0.950 & new\\
+H45 & Marathonbet and 1xBet track evoke's (William Hill, 888) deviations & 0.623 & -0.099 & 0.018 & 0.661 & new\\
+H46 & Codere (Italy) and MyBookie share a price source & 0.686 & 0.000 & 0.012 & 0.639 & new\\
+H47 & Everygame copies Pinnacle & 0.654 & 0.000 & 0.012 & 0.638 & new\\
+H48 & BetAnySports and BetOnline share a feed & 0.616 & 0.000 & 0.012 & 0.609 & new\\
+H49 & Unibet (NL, SE) and LeoVegas Sweden belong to the UK Kambi cluster & 0.871 & -0.122 & 0.018 & 0.863 & new\\
+H51 & Exchanges lead bookmakers (direction of moves only; H15 transformed) & 0.389 & -0.002 & 0.012 & 0.337 & new\\
+H53 & evoke's books cluster across both regions (H07 at finer granularity) & 0.816 & 0.004 & 0.012 & 0.843 & new\\
+H57 & Flutter's exchange and Flutter's sportsbook share deviations (same owner) & 0.167 & 0.000 & 0.012 & 0.249 & new\\
+H59 & Winamax's German and French books share deviations & 0.667 & 0.000 & 0.012 & 0.720 & new\\
+H61 & A book's margin and the size of its deviation from the market are dependent (mutual information) & 0.053 & 0.000 & 0.012 & 0.045 & new\\
+H64 & PMU shares deviations with LeoVegas Sweden beyond what Unibet Sweden explains & 0.500 & 0.000 & 0.012 & 0.543 & ref.\ H43\\
+H65 & Codere and MyBookie are linked beyond Pinnacle (common copying of the sharp book) & 0.682 & 0.000 & 0.012 & 0.634 & ref.\ H46\\
+H66 & Publicly linked books go missing from the same snapshots & 0.226 & 0.000 & 0.012 & 0.156 & new\\
+H73 & Pairs with identical prices also share last\_update stamps & 0.208 & -0.002 & 0.012 & 0.224 & new\\
+H74 & The Marathonbet-1xBet link holds on the draw price alone (granularity) & 0.947 & 0.000 & 0.012 & 0.952 & ref.\ H44\\
+H78 & Late price moves line up with expected goals beyond the early price & 0.337 & 0.002 & 0.043 & 0.338 & new\\
+H80 & Corner counts line up with the closing odds & 0.411 & 0.174 & 0.012 & 0.407 & new\\
+H81 & Communities in the strong-link graph coincide with public groups & 0.431 & 0.094 & 0.012 & 0.426 & ref.\ H01\\
+H84 & Books lean on favourites non-linearly (mutual information beyond the linear lean) & 0.105 & 0.000 & 0.012 & 0.094 & new\\
+H91 & Kick-off hour and margin are dependent (mutual information) & 0.037 & 0.000 & 0.012 & 0.035 & new\\
+H92 & Which bookmakers quote a match depends on the competition & 0.275 & 0.048 & 0.019 & 0.272 & new\\
+H105 & Total shots line up with the closing odds (H36 with a different field family) & 0.525 & 0.291 & 0.012 & 0.505 & new\\
+H119 & 1xBet is linked to William Hill beyond what Marathonbet explains (bridge test, H63 restated) & 0.267 & 0.000 & 0.012 & 0.285 & ref.\ H45\\
+\end{longtable}

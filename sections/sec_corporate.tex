@@ -1,0 +1,322 @@
+% Chapter 11: corporate research, part 1 (corporate and licensing overview), following the owner's framework.
+% Numbers from scripts/corporate.py -> results/corporate.json; figures in gen/fig_corp_*.tex (generated, do not edit).
+\section[Who owns the bookmakers? (corporate research)]{Who owns the bookmakers?\\{\normalsize\color{mute}Corporate research: licences, ownership, group and shareholder structure}}\label{sec:corporate}
+\input{gen/fig_corp_styles.tex}
+
+\inshort{We looked up every bookmaker in this report in twelve official registers: the UK Gambling Commission, Ireland, eight EU
+national regulators and the three licensing hubs of Malta, Gibraltar and the Isle of Man. \textbf{21 of the 37 brands} hold a UK licence
+that covers sports betting, so a UK bettor can use them legally. \textbf{Six brands} (Pinnacle and five US-facing books) appear in
+\emph{none} of the twelve registers. Behind the brand names, a handful of groups own most of the UK market, and their ownership chains
+are long: William Hill's UK licence sits \textbf{seven company layers} below 888 Holdings in Gibraltar. Two family-owned groups
+(bet365 and Betfred) are the exception, with only two or three layers between the licence and the people who own it. Six of the
+groups behind our brands were sanctioned or settled with the Gambling Commission at least once in the last three years; the Malta
+Gaming Authority's enforcement register names none of them.}
+
+\paragraph{How we check a bookmaker.} The research framework asks four questions of every operator, in this order, starting from
+where the bettors are. Our bettors (Section~\ref{sec:bettors}) live in the UK, so the UK column of every check matters most.
+
+\begin{center}
+\begin{tikzpicture}[corp, x=1cm, y=1cm]
+\foreach \i/\t/\d in {0/{Tier of the regulator}/{Who issued the licence, and how strict are they?},
+                      1/{Licence and scope}/{Is it on the official register, active, and does it cover B2C sports betting?},
+                      2/{Geography}/{Does it allow bets from the country where the bettor lives?},
+                      3/{Sanctions}/{Fines, suspensions or warnings in the enforcement records?}} {
+  \begin{scope}[shift={(\i*4.15,0)}]
+    \draw[art!25, line width=2.2pt] (0,0) circle (0.52);
+    \draw[art, line width=1.4pt] (0,0) circle (0.36);
+    \node[font=\sffamily\bfseries, text=art] at (0,0) {\pgfmathparse{int(\i+1)}\pgfmathresult};
+    \node[font=\sffamily\scriptsize\bfseries, anchor=north, align=center, text width=3.7cm] at (0,-0.65) {\t};
+    \node[font=\sffamily\tiny, text=mute, anchor=north, align=center, text width=3.6cm] at (0,-1.02) {\d};
+  \end{scope}}
+\foreach \i in {0,1,2} {\draw[mute!50, line width=0.4pt, -{Stealth[length=3pt]}] (\i*4.15+0.68,0) -- (\i*4.15+3.47,0);}
+\end{tikzpicture}
+\end{center}
+
+% ------------------------------------------------------------------
+\subsection*{1. How strict is the regulator?}\addcontentsline{toc}{subsection}{1. How strict is the regulator?}
+A gambling licence is only as good as the authority that issued it. \term{Tier-1 regulators} are the strict ones: they make the
+operator keep players' money apart from its own (\emph{fund segregation}), check that games and odds are fair, and give the
+customer somewhere to take a dispute. All twelve registers we collected belong to this tier, but they come in two kinds. Nine are
+\term{national regulators}: their licence lets an operator serve customers in that one country (the UK, Ireland, Germany, Denmark,
+Spain, France, Italy, the Netherlands and Sweden). Three are \term{international hubs} (Malta, Gibraltar, the Isle of Man): small
+jurisdictions with strict rules whose licences are used to run a business that serves many countries. At the other end are
+\term{offshore licences} such as Curaçao or Anjouan: quicker and cheaper to get, with weaker consumer protection and little legal
+recourse. We did not collect offshore registers, so a brand that appears in none of our twelve is not necessarily unlicensed;
+it is simply not licensed by any strict regulator for these markets. The split into tiers is our reading of the framework, not an
+official ranking.
+
+% ------------------------------------------------------------------
+\subsection*{2--3. Is the licence real, does it cover sports betting, and where?}\addcontentsline{toc}{subsection}{2--3. Is the licence real, does it cover sports betting, and where?}
+A logo in a website's footer proves nothing. We looked every brand up in the registers themselves, by its web domain where the
+register lists domains (the UK, Germany, Denmark, Spain, France, Italy, the Netherlands, Sweden) and by the licensee's company name
+where it does not (Malta, Gibraltar, the Isle of Man, Ireland). We then checked the \term{scope}: some companies hold only a
+\emph{business-to-business} (B2B) supplier licence, or a licence for casino games only, which does not allow them to take sports bets
+from the public. Figure~\ref{fig:corpmatrix} shows the result for all 37 brands in our price data, plus bet365 for comparison.
+
+\begin{figure}[p]\centering
+\input{gen/fig_corp_matrix.tex}
+\caption{Where each bookmaker may legally take bets. One row per brand, one column per register, grouped by owner. A full dot means
+the register lists the brand under a licence that covers fixed-odds sports betting for consumers; the framed UK column is where the
+bettors of Section~\ref{sec:bettors} live. Spain and Italy publish their licensees but not the licence type (open circles). The last
+column counts the markets a brand may serve. $^\ast$bet365 is not in our price data and is shown for comparison.}\label{fig:corpmatrix}
+\end{figure}
+
+\paragraph{What the matrix shows.}
+\begin{itemize}
+\item \textbf{The UK books are licensed for the UK, and mostly for nothing else.} All 21 brands that our UK price data covers hold a
+  UK licence that includes sports betting, and nearly all of them are also named in Ireland's register of remote bookmakers. Beyond
+  that, most are local: Sky Bet, Coral, Ladbrokes, Betfred, BoyleSports, Matchbook and Grosvenor hold no licence in any of the eight
+  continental markets we checked.
+\item \textbf{A few brands are licensed almost everywhere.} bet365 appears in 11 of the 12 registers, LeoVegas in 9, Unibet in 8 and
+  888sport in 7. These are the international groups, and they hold separate local companies for each market (888 Germany,
+  888 Denmark, 888 Sweden; Unibet (Denmark), Kaprifol for Sweden, Optdeck for the Netherlands).
+\item \textbf{Betano trades in the UK on BetVictor's licence.} The Gambling Commission's register lists Betano's UK domains under
+  BV Gaming Limited, BetVictor's licensee: a \term{white label}, where one company runs the brand and another holds the licence.
+  This is the clone pair that the price data found in Section~\ref{sec:engines}.
+\item \textbf{The continental books stay at home.} Winamax, Betclic, PMU, Codere and Tipico are licensed in their home markets
+  (France, Spain, Italy, Germany) and in Malta, but none of them holds a UK licence.
+\item \textbf{Six brands are in none of the twelve registers.} Pinnacle, BetOnline, MyBookie, GTbets, Everygame and BetAnySports
+  appear in our EU price data, but no strict regulator in these markets licenses them, so a UK or EU bettor using them has none of
+  the protections above. 1xBet and Marathonbet hold local licences in Spain, Ireland or Denmark, but none in the UK.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsection*{Who owns whom}\addcontentsline{toc}{subsection}{Who owns whom}
+A brand is only a name; the licence belongs to a company, and that company is usually owned by another company. In the UK,
+Companies House keeps a public list of every company's \term{persons with significant control} (PSC): the people or companies that
+own more than a quarter of the shares or votes, or otherwise control it. Following these links upwards, one company at a time,
+gives each group's \term{ownership tree} (Figures~\ref{fig:corptrees1} and~\ref{fig:corptrees2}). The trees are drawn from the filings
+only. Where the chain leaves the UK, the register ends; the licence holders in Gibraltar and Malta that the regulators name for each
+group are listed under its tree, but no public register we hold links them to their parents.
+
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth}{\input{gen/fig_corp_tree_flutter.tex}}\par\bigskip\bigskip
+\begin{minipage}[t]{0.49\linewidth}\centering\adjustbox{max width=\linewidth}{\input{gen/fig_corp_tree_evoke.tex}}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\adjustbox{max width=\linewidth}{\input{gen/fig_corp_tree_rankgroup.tex}}\end{minipage}
+\par\medskip
+{\sffamily\scriptsize
+\mbox{\tikz\node[op=1.3cm]{operator}; UK betting or casino licence \quad
+\tikz\node[tech=1.3cm]{technology}; software licence only \quad
+\tikz\node[hold=1.3cm]{holding}; holds shares only \quad
+\tikz\node[abroad=1.3cm]{abroad}; outside the UK}}
+\caption{Ownership trees from Companies House, part 1. Arrows point from owner to owned company, labelled with the share band
+filed. \emph{Top:} Flutter's UK companies, Paddy Power's shops (Power Leisure), Sky Bet (Bonne Terre, via the former Stars Group)
+and Betfair. \emph{Left:} William Hill, now part of evoke, through a ladder of seven companies up to 888 Holdings in Gibraltar.
+\emph{Right:} Grosvenor, owned by The Rank Group through four layers.}\label{fig:corptrees1}
+\end{figure}
+
+\begin{figure}[p]\centering
+\begin{minipage}[t]{0.66\linewidth}\centering\adjustbox{max width=\linewidth}{\input{gen/fig_corp_tree_betfred.tex}}\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\centering\adjustbox{max width=\linewidth}{\input{gen/fig_corp_tree_entain.tex}}\end{minipage}
+\par\bigskip\bigskip
+\adjustbox{max width=0.8\linewidth}{\input{gen/fig_corp_tree_bet365.tex}}
+\caption{Ownership trees from Companies House, part 2. \emph{Left:} Betfred, held by members of the Done family through trusts.
+\emph{Right:} Ladbrokes Betting \& Gaming, Entain's UK shop company. Its owner, Birchgree Limited, is filed without a registration
+number, so the chain stops there. \emph{Bottom:} bet365, owned by the Coates family; a third person, Kamal Malik Kaaba, is filed
+as having significant influence over its technology company.}\label{fig:corptrees2}
+\end{figure}
+
+\paragraph{Who is at the top?} The \term{ultimate beneficial owner} (UBO) is the person, or the listed company, at the end of the
+chain. Figure~\ref{fig:corpubo} shows each group as a set of rings. The licensee is the red centre, every ring is one more
+company layer, and the outer ring is the last owner on record.
+
+\begin{figure}[!htbp]\centering
+\input{gen/fig_corp_ubo.tex}
+\par\medskip
+{\scriptsize\input{gen/tab_corp_ubo.tex}}
+\caption{How many companies stand between the licence and its owner. Each ring is one layer of ownership filed at Companies House,
+from the licensee (centre) to the last owner on record (outer ring). The table lists the layers in order.}\label{fig:corpubo}
+\end{figure}
+
+Two patterns stand out. The two \textbf{family-owned} groups are shallow and fully visible: bet365's technology company is owned by
+Bet365 Group, which is owned by Denise Coates (50--75\%) and her brother John; Betfred's companies end with Fred Done and three other
+members of the Done family, all holding through trusts. The \textbf{listed} groups are deep and leave the UK register: William Hill's
+chain climbs seven companies before it reaches 888 Holdings in Gibraltar, Sky Bet's climbs three before it reaches Flutter in Ireland,
+and Grosvenor's ends at The Rank Group, which files no person with significant control. For listed companies the beneficial owners
+are their shareholders, who are found in annual reports, not in Companies House; that is part~2 of the research.
+
+% ------------------------------------------------------------------
+\subsection*{Shared licences, groups and platforms}\addcontentsline{toc}{subsection}{Shared licences, groups and platforms}
+Ownership is only one way bookmakers are tied together. Two brands can share a licence (a white label), belong to the same group,
+or buy their odds and trading from the same supplier. Figure~\ref{fig:corpalliance} puts all three on one map.
+
+\begin{figure}[!htbp]\centering
+\input{gen/fig_corp_alliance.tex}
+\caption{The ties between our bookmakers. Outer ring: brands. Inner ring: what links them: a group that owns them (hexagon), a
+licence they share (red hexagon) or a platform that supplies their odds (dashed circle). Group and licence links come from the
+registers and Companies House; platform links from trade press, as in Section~\ref{sec:engines}.}\label{fig:corpalliance}
+\end{figure}
+
+The UK register alone gives three \term{shared licences}: Coral and Ladbrokes trade under one licence (LC International, Entain),
+Paddy Power and Betfair's sportsbook under another (PPB Counterparty Services, Flutter), and Betano and BetVictor under BV Gaming's
+(the red arcs on the outer ring).
+Gibraltar's register labels LiveScore Bet and Virgin Bet as one group (\emph{Enzo Group}). Kambi, a B2B supplier that Gibraltar
+licenses as a ``Bookmaker (B2B)'', supplies six of our brands (five run on its sportsbook platform, Unibet takes its odds feed), which is the shared engine that Section~\ref{sec:engines}
+found in the prices. No \term{joint ventures} between our groups appear in the registers we hold.
+
+% ------------------------------------------------------------------
+\subsection*{4. Sanctions and fines}\addcontentsline{toc}{subsection}{4. Sanctions and fines}
+The last check is the enforcement record. The Gambling Commission publishes every \term{regulatory action}: a \emph{sanction}
+(a fine, a warning, conditions added to the licence, suspension or revocation) or a \emph{settlement}, where the operator agrees to
+pay a sum in lieu of a fine and the Commission publishes a statement. Its register lists 142 actions between December 2023 and
+December 2026. Fourteen of them concern licensees of the groups in this report (Figure~\ref{fig:corpenforce}).
+
+\begin{figure}[!htbp]\centering
+\input{gen/fig_corp_enforce.tex}
+\caption{Gambling Commission actions against the licensees of our groups, December 2023 to December 2026. Labels name the
+licensee; ``+3'' means three more of the group's licensees were part of the same decision.}\label{fig:corpenforce}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Repeat cases.} 888 UK Limited (evoke) was fined three times in 16 months (August 2024, August 2025, November 2025),
+  and William Hill's online licensee once in August 2025. Betfred was fined in May 2025, its shop company was sanctioned in November
+  2025 with conditions added to its licence, and it settled again in June 2026.
+\item \textbf{One decision, four licences.} Flutter settled for four licensees on the same day in December 2025 (PPB Counterparty
+  Services, PPB Entertainment, Betfair Casino and the exchange's TSE Malta).
+\item \textbf{The rest.} Kindred's Platinum Gaming (Unibet) had conditions added and a fine in September 2025, bet365's UK sports
+  licensee settled in April 2024, and Rank's Grosvenor Casinos in October 2026.
+\item \textbf{No record in Malta.} None of the 164 entries in the Malta Gaming Authority's enforcement register (2013--2026) names a
+  licensee of our brands.
+\end{itemize}
+The register's list does not give the amount or the reason (for example anti-money-laundering or safer-gambling failures); both are
+in each case's own public statement, which we have not yet read.
+
+% ------------------------------------------------------------------
+\subsection*{Limits of this part}\addcontentsline{toc}{subsection}{Limits of this part}
+\begin{itemize}
+\item Brands are found by domain or company name. A licence held under an unrelated name, with no domain listed, is missed.
+  Spain and Italy do not publish the licence type, and Ireland's register is a scanned table that we search as text.
+\item Companies House only covers UK companies. Five of its ``exact'' name matches to Gambling Commission licensees turned out to be
+  unrelated companies with the same name (for example a \emph{UK 888 Limited} owned by a private individual), so we left them out:
+  the real licensees are registered outside the UK, mostly in Gibraltar.
+\item We hold no offshore registers (Curaçao, Anjouan, Kahnawake), and some sources were out of reach: the annual reports of
+  Sportradar and Genius Sports (their investor sites refuse automated downloads), any public report for Kaizen Gaming (Betano),
+  the Gibraltar regulator's per-licensee documents and Malta's paid company records. US securities filings were left out by choice.
+\end{itemize}
+
+% ==================================================================
+% Part 2: shareholders and corporate structure. Numbers from scripts/corp_ownership.py -> results/corp_ownership.json;
+% figures gen/fig_corp_{signals,listing,layers,visibility}.tex (generated, do not edit).
+\subsection*{Part 2. Who holds the shares, and can we see them?}\addcontentsline{toc}{subsection}{Part 2. Who holds the shares, and can we see them?}
+{\color{mute}\small Shareholder structure, listing status and ownership transparency}
+
+\inshort{We asked three questions about the 25 groups behind our brands. \textbf{Are they built from layers of shell companies?}
+Not on the UK side: the chains we can see are short, and only 10 of 319 UK companies are dormant. The layering that exists sits
+\emph{abroad}, in Ireland, Gibraltar, the Isle of Man and Malta, where we can no longer follow it. \textbf{How many have shares on a
+regulated stock exchange?} 11 of 25: six are listed themselves and five belong to a listed parent. Together they own most of the UK
+market. \textbf{Is anyone hiding ownership?} The UK register shows no sign of it: no company of ours withholds its owner. Where
+ownership is genuinely hard to see, it is the private offshore books (Pinnacle, 1xBet and the US-facing sites), whose owners are
+named only in the press, or not at all.}
+
+\paragraph{How to read this part.} Facts come with a source class: \textbf{[R]} a public register (Companies House), \textbf{[A]} the
+company's own report, its parent's report, or a formal holding notice, \textbf{[P]} press or a data aggregator. A [P] fact is
+weaker: aggregators disagree, and press reports on private companies are rarely checked against filings.
+
+% ------------------------------------------------------------------
+\subsubsection*{Listed or private?}
+A company whose shares trade on a \term{regulated exchange} (London, New York, Stockholm, Paris\ldots) must publish audited accounts
+and announce every shareholder that crosses a threshold (3\% in the UK, 5\% in most of the EU). A private company only tells its
+register what the law of its home country asks for, and in Gibraltar, Malta or Curaçao that is much less, or behind a fee.
+
+\begin{figure}[!htbp]\centering
+\adjustbox{max width=\linewidth}{\input{gen/fig_corp_listing.tex}}
+\caption{The 25 groups behind our brands, from most to least visible owner. Each card: group, exchange (if any), our brands, the
+largest holders and the source class. Holdings as last notified in 2025--2026.}\label{fig:corplisting}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Most of the UK market is listed.} Flutter (Paddy Power, Betfair, Sky Bet), Entain (Coral, Ladbrokes), evoke (William
+  Hill, 888) and Rank (Grosvenor) are all on the London Stock Exchange; Flutter's main listing is now New York. Their shares are spread
+  across fund managers: no single holder of Flutter or Entain has more than about 10--13\%.
+\item \textbf{Listed, but with a controlling owner.} Rank is 56\% owned by Guoco Group, listed in Hong Kong and part of Malaysia's
+  Hong Leong group. evoke's largest holder is a private individual with about 19\% [P]. Betsson has two classes of shares: the
+  founding families hold about 41\% of the votes with about 11\% of the capital.
+\item \textbf{Owned by a listed parent abroad.} Unibet (FDJ United, Paris), LeoVegas and Casumo (MGM Resorts, New York), Betclic and
+  Tipico (Banijay, Amsterdam) and Coolbet (Sega Sammy, Tokyo). Their own registers say little, but the parent's report does.
+\item \textbf{Private, owner on a register.} bet365 (Denise Coates holds 50--75\% of Bet365 Group), Betfred (the Done family, partly
+  through a trust) and Smarkets (its founder has ``significant influence'', no one holds 25\%). The UK register names them directly.
+\item \textbf{Private, owner from the press only.} BetVictor (Michael Tabor), Betano (Kaizen Gaming: Allwyn 36.75\%, the rest
+  undisclosed), BoyleSports, Pinnacle (Magnus Hedman, with conflicting company names) and 1xBet (owners disputed).
+\item \textbf{No owner found.} LiveScore Group, Winamax, Matchbook and Marathonbet are private and their owners do not appear in any
+  source we hold. For five US-facing books, regulators' cease-and-desist letters name only companies (for example MyBookie's parent
+  Duranbah Ltd N.V.), never people.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsubsection*{Layers of companies: how deep, and where?}
+A \term{shell company} here means a company that only holds shares in the next one and has no business of its own. Layers are not
+suspicious by themselves: takeovers leave them behind (William Hill's chain is the remains of 888 buying it in 2022). What matters
+is where a chain \emph{leaves} a register we can read.
+
+\begin{figure}[!htbp]\centering
+\adjustbox{max width=\linewidth}{\input{gen/fig_corp_layers.tex}}
+\caption{From the UK licensee (L) up to the last owner. Squares left of the red line are UK holding companies on the Companies House
+register; right of it the chain continues in another country's register. The hops beyond the border are from company reports [A].}
+\label{fig:corplayers}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{The UK part is short and tidy.} Only 10 of the 319 UK companies we read file dormant accounts. Most holding companies sit
+  at their group's head office: ten Flutter companies share one Birmingham address, seven of evoke's share one in London and seven of
+  Rank's one in Maidenhead.
+\item \textbf{Every listed chain leaves the UK.} Flutter's goes to Ireland, evoke's to Gibraltar, Entain's to the Isle of Man (via a
+  company that filed no registration number) and Rank's to Hong Kong and Malaysia. Each ends at a listed company, so the owners are
+  visible again, but only through that company's own reports.
+\item \textbf{The family firms are the shortest.} bet365 and Betfred reach named people in two or three steps, all inside the UK.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsubsection*{Signs of hidden ownership}
+The UK register has a built-in alarm. Every company must name its \term{persons with significant control} (anyone with more than 25\%
+of the shares or votes), or file a statement saying why it cannot: that no such person exists, that one exists but has not been
+identified, or that the owner refuses to comply. We fetched all of these statements for our 319 companies.
+
+\begin{figure}[!htbp]\centering
+\adjustbox{max width=\linewidth}{\input{gen/fig_corp_signals.tex}}
+\caption{Ownership signals on the Companies House register, for all UK companies in our groups' chains (December 2026). Red would be a
+warning; both warning tiles are zero.}\label{fig:corpsignals}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{No company withholds its owner.} None files ``owner not identified'' or ``not complying'', and none has its owner's
+  details suppressed for safety reasons.
+\item \textbf{``No one controls'' (24 companies)} is the normal answer for companies whose shares are widely spread, such as Genting
+  UK, Bridgepoint and the Jockey Club's racecourse holding company. One looks odd: FanDuel Ltd, part of Flutter's US business, files it, probably because its parent is a foreign company that
+  the UK rules do not count. Three active companies file nothing at all, including The Rank Group plc itself (it is listed, so its holders are
+  in its stock-exchange notices instead).
+\item \textbf{Two formation-agent addresses.} Ten companies use 128 City Road, London EC1V and eight use 27 Old Gloucester Street, WC1N.
+  Both are mail addresses rented out to thousands of firms. Ours there are mostly small betting start-ups from 2021--2026, plus
+  Fitzdares and Aristocrat. A rented address is legal and common; it only means the address tells us nothing.
+\item \textbf{45 company directors are companies}, not people. That is legal in the UK, but it puts one more name between the public and the person who decides.
+\item \textbf{Stakes partly held through derivatives.} Some holding notices for listed groups are partly in swaps or contracts for
+  difference rather than shares: Barclays' 5\% notice in Entain and JPMorgan's 5.2\% in evoke. The bank holds the economic exposure,
+  but whoever stands behind the swap is not disclosed.
+\item \textbf{Offshore books.} No register we hold names a person behind Pinnacle, 1xBet, BetOnline, MyBookie, Everygame, GTbets or
+  BetAnySports. Curaçao's licensing reform and a reported leak of its regulator's data may change that; we have not used leaked data.
+\end{itemize}
+
+\begin{figure}[!htbp]\centering
+\adjustbox{max width=\linewidth}{\input{gen/fig_corp_visibility.tex}}
+\caption{Visibility scorecard: one row per group, ordered as in Figure~\ref{fig:corplisting}.}\label{fig:corpvisibility}
+\end{figure}
+
+\verdict{\textbf{Verdict.} The bookmakers that dominate the UK market are not hidden: they are listed, or owned by named families on
+the UK register. Their structures are long but explained by takeovers, and the trail leaves the UK only at a listed parent. Opacity
+is concentrated in the private offshore books, where there is no register to read, and to a lesser degree in private groups based in
+Gibraltar and Malta (BetVictor, Betano, LiveScore), whose owners we know only from the press.}
+
+\paragraph{Precedent.} The Gambling Commission has revoked licences over hidden ownership before: MaxEnt in 2021 (an undisclosed
+change of control) and Silverbond, the Park Lane Club's operator, in 2020 (unexplained source of funds, owner never named). Neither
+involves our brands.
+
+\subsubsection*{Limits of part 2}
+\begin{itemize}
+\item Shareholder percentages of listed groups change daily; ours are the latest holding notices we found (2025--2026). For Flutter
+  and Codere Online the data aggregators disagree, so we give ranges.
+\item Gibraltar, Malta, Curaçao and Alderney registers were not read company by company (fees, scanned documents or no public data),
+  so private chains end where Companies House ends. The press facts [P] are unchecked against those registers.
+\item ``No owner found'' means no source we hold names one, not that the owner is hidden on purpose.
+\end{itemize}
+
+
+\clearpage

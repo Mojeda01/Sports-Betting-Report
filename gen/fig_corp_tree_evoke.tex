@@ -1,0 +1,18 @@
+\begin{tikzpicture}[corp, baseline=(current bounding box.north)]
+\node[op=2.35cm] (n0) at (0.00,-8.75) {William Hill Organization Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries UK licence 2752}};
+\node[hold=2.35cm] (n1) at (0.00,-7.50) {Will Hill Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 03447836}};
+\node[hold=2.35cm] (n2) at (0.00,-5.00) {William Hill Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 03688930}};
+\node[hold=2.35cm] (n3) at (0.00,-6.25) {William Hill Investments Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 03721293}};
+\node[hold=2.35cm] (n4) at (0.00,-3.75) {William Hill Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 04212563}};
+\node[hold=2.35cm] (n5) at (0.00,-2.50) {888 VHL UK Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 12907596}};
+\node[hold=2.35cm] (n6) at (0.00,-1.25) {888 UK Interactive Holdings Limited\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries CH 13045316}};
+\node[abroad=2.35cm] (n7) at (0.00,0.00) {888 Holdings plc\\[-1pt]{\fontsize{5.5}{6}\selectfont\mdseries registered in Gibraltar 90099}};
+\draw[own] (n1) -- node[pct] {control} (n0);
+\draw[own] (n2) -- node[pct] {75--100\%} (n3);
+\draw[own] (n3) -- node[pct] {75--100\%} (n1);
+\draw[own] (n4) -- node[pct] {75--100\%} (n2);
+\draw[own] (n5) -- node[pct] {75--100\%} (n4);
+\draw[own] (n6) -- node[pct] {75--100\%} (n5);
+\draw[own] (n7) -- node[pct] {75--100\%} (n6);
+\node[anchor=north west, font=\sffamily\tiny, text width=6.60cm, align=left] at (-1.18,-9.50) {\textcolor{mute}{Licence holders the registers name for this group (no ownership link published in the UK register):}\\[1pt] \mbox{\colorbox{wash}{\textcolor{art}{\bfseries DE}\,888 Germany Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries DK}\,888 Denmark Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries ES}\,888 ONLINE GAMES ESPAÑA, S.A.}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries ES}\,WHG Ceuta, S.A.}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,888)}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,Virtual Global Digital Services Limited (Evoke}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries GI}\,WHG (International) Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries IT}\,William Hill Malta Plc}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries NL}\,Godwits Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries SE}\,888 Sweden Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,888 UK Limited}} \mbox{\colorbox{wash}{\textcolor{art}{\bfseries UK}\,WHG (International) Limited}}};
+\end{tikzpicture}

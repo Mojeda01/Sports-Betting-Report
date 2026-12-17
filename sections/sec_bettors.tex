@@ -1,0 +1,203 @@
+% Chapter 9: three hypothetical bettors. Numbers from bettors.py -> bettors.json. Costs only, no match results.
+\section[Three bettors, one market (what it costs to play)]{Three bettors, one market\\{\normalsize\color{mute}Expected cost by betting style, line shopping, arbitrage and robust rules}}\label{sec:bettors}
+
+\inshort{We follow three imaginary UK bettors through the same 4.4 weeks of prices: one who bets for fun, one who hunts value and
+one who hunts arbitrage. All results are \emph{costs}: how much each style is expected to lose (or gain) per \pounds100 staked, measured
+against the market consensus. Match results are not used. The fun bettor's yearly bill varies \textbf{more than threefold} depending
+only on which bookmaker they use. The value bettor cannot get the cost below \textbf{4.2\%} using UK sportsbooks alone, and needs the
+betting exchanges to come close to zero. The arbitrageur, using UK sportsbooks only, found \textbf{not a single} risk-free bet. The rules
+that hold in every week of the data are all about paying less, not about winning more.}
+
+\paragraph{How we measure it.} The cost of a \pounds1 bet at decimal odds $o$ on an outcome whose consensus fair probability is
+$p^\star$ is
+\[ c = 1 - p^\star o , \]
+the expected loss per pound. A cost of 5\% means that, on average, every \pounds100 staked comes back as \pounds95. This uses the
+consensus as the yardstick for a fair price, not as a forecast of who will win, so we need no match results and can use all 134 matches
+with UK prices: 3,981 snapshots between 27 October and 11 December 2026, about 4.4 weeks of active collection. Only the 18 UK
+sportsbooks and the three UK betting exchanges (2\% commission deducted) count as reachable for our bettors. The offshore and continental books are not
+licensed to take UK customers, so they are left out.
+
+% ------------------------------------------------------------------
+\subsection*{Bettor 1: betting for fun}\addcontentsline{toc}{subsection}{Bettor 1: betting for fun}
+Our first bettor puts \pounds10 on one match a week, usually on the favourite, at the one bookmaker whose app is on their phone, on
+match day. Their only real decision is which app that is, and it matters a great deal.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.72\linewidth, height=10.5cm, bar width=2.6pt, xmin=0,
+  y dir=reverse, ytick={0,...,17}, yticklabels from table={gen/fig_b_fun.dat}{label}, table/col sep=comma,
+  xlabel={Expected cost per \pounds100 staked (match day), \pounds}, label style={font=\small},
+  tick label style={font=\scriptsize}, xmajorgrids, grid style={mute!15}, axis lines*=left, enlarge y limits=0.03,
+  area legend, legend style={font=\scriptsize, draw=none, at={(0.5,1.01)}, anchor=south, legend columns=3, /tikz/every even column/.append style={column sep=8pt}}]
+\addplot[fill=ink!70, draw=none] table[x=fav, y=i, col sep=comma] {gen/fig_b_fun.dat};
+\addplot[fill=mute!50, draw=none] table[x=draw, y=i, col sep=comma] {gen/fig_b_fun.dat};
+\addplot[fill=art, draw=none] table[x=long, y=i, col sep=comma] {gen/fig_b_fun.dat};
+\legend{Favourite, Draw, Outsider}
+\end{axis}
+\end{tikzpicture}
+\caption{The price of loyalty. Expected cost per \pounds100 at each UK bookmaker, by what you back, in the last 24 hours before
+kick-off. Sorted by the cost of backing the favourite.}\label{fig:bfun}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{The choice of app sets the bill.} Backing the favourite costs \pounds3.10 per \pounds100 at Unibet UK and \pounds3.50 at
+Betfred, but \pounds9.80 at BetVictor and its white label Betano. Over a season of 38 such bets (\pounds380 staked) that is an expected
+\pounds11.80 at Unibet UK against \pounds37.40 at BetVictor, for exactly the same bets.
+\item \textbf{What you back matters as much as where.} Across all UK books the favourite costs \pounds5.00 per \pounds100, the draw
+\pounds9.40 and the outsider \pounds13.40. A fan who always backs the underdog pays almost three times the price of one who backs the
+favourite. This is the favourite--longshot pattern from Section~1, seen from the bettor's side.
+\item \textbf{Accumulators multiply the cost.} An accumulator (``acca'') joins several bets into one, and the bookmaker's margin
+applies to every leg. Building random 1- to 4-leg favourite accas from real same-day prices gives the costs in
+Figure~\ref{fig:bacca}: a 4-fold costs about \textbf{12\%} at the cheapest book and \textbf{35\%} at the dearest. The industry promotes
+accas heavily, and this is why.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\begin{minipage}{0.48\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.4cm, xmin=0.8, xmax=4.2, ymin=0, xtick={1,2,3,4},
+  xlabel={Legs in the accumulator}, ylabel={Expected cost, \%}, label style={font=\small}, tick label style={font=\scriptsize},
+  ymajorgrids, grid style={mute!15}, axis lines*=left,
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.02)}, anchor=south, legend cell align=left}]
+\addplot[art, thick, mark=*, mark size=1.5pt] table[x=n, y=dear] {gen/fig_b_acca.dat};
+\addplot[ink!70, thick, mark=*, mark size=1.5pt] table[x=n, y=mid] {gen/fig_b_acca.dat};
+\addplot[mute, thick, mark=*, mark size=1.5pt] table[x=n, y=cheap] {gen/fig_b_acca.dat};
+\legend{BetVictor (dearest), LiveScore Bet (median), Unibet UK (cheapest)}
+\end{axis}
+\end{tikzpicture}
+\caption{Accumulators: the cost compounds with every leg.}\label{fig:bacca}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=4.2pt, width=\linewidth, height=5.4cm, xmin=-200, xmax=250, ymin=0,
+  xlabel={Season result, \pounds}, ylabel={Share of seasons, \%}, label style={font=\small}, tick label style={font=\scriptsize},
+  ymajorgrids, grid style={mute!15}, axis lines*=left]
+\addplot[fill=mute!60, draw=none] table[x=x, y=n] {gen/fig_b_season.dat};
+\draw[art, thick] (axis cs:-18,0) -- (axis cs:-18,14);
+\node[font=\scriptsize, text=art, anchor=west] at (axis cs:-195,13) {average $-$\pounds18};
+\end{axis}
+\end{tikzpicture}
+\caption{38 \pounds10 favourite bets at the median book: 20,000 simulated seasons.}\label{fig:bseason}
+\end{minipage}
+\end{figure}
+
+\textbf{Why fun betting feels cheaper than it is.} Figure~\ref{fig:bseason} replays a season of 38 favourite bets at the median
+bookmaker 20,000 times. Each win is drawn with the consensus probability and paid at the real price on offer, so this shows
+the spread of luck around the measured cost, not a forecast. The average season loses \pounds18 of the \pounds380 staked, but
+\textbf{37\% of seasons end in profit} and one in ten ends more than \pounds52 up. A margin of 5\% is invisible inside a single season
+of luck. It only shows up over many seasons, or across many bettors, which is how the bookmaker sees it.
+
+% ------------------------------------------------------------------
+\subsection*{Bettor 2: hunting value}\addcontentsline{toc}{subsection}{Bettor 2: hunting value}
+Our second bettor opens accounts at several bookmakers and always takes the best price on offer (\term{line shopping}). They bet only
+when that price beats the consensus fair price, that is, when $c<0$ (\term{positive expected value}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.80\linewidth, height=6.2cm, xmin=0.5, xmax=18.5, ymin=0, ymax=10, xtick={1,2,...,18},
+  xlabel={Number of UK sportsbook accounts}, ylabel={Expected cost at the best price, \%}, label style={font=\small},
+  tick label style={font=\scriptsize}, ymajorgrids, grid style={mute!15}, axis lines*=left,
+  legend style={font=\scriptsize, draw=none, at={(0.98,0.98)}, anchor=north east}]
+\addplot[mute, thick, mark=*, mark size=1.2pt] table[x=k, y=random] {gen/fig_b_accts.dat};
+\addplot[art, thick, mark=*, mark size=1.2pt] table[x=k, y=greedy] {gen/fig_b_accts.dat};
+\addplot[ink, dashed, domain=0.5:18.5] {2.46};
+\legend{accounts picked at random, accounts picked best-first, all 18 + the three exchanges}
+\end{axis}
+\end{tikzpicture}
+\caption{What line shopping buys. Average cost of backing any outcome at the best price among $k$ accounts. Chosen well, five
+accounts capture almost all the benefit; the remaining 13 save less than 0.4 points between them, partly because several are clones.
+Even all 18 UK sportsbooks together cost 4.2\%. Only adding the exchanges brings it down to 2.5\%.}\label{fig:baccts}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Five well-chosen accounts are enough.} Betfred alone costs 6.2\%. Adding Grosvenor, Unibet UK, Betfair Sportsbook and Coral
+brings it to 4.6\%. The other 13 accounts together save only another 0.4 points. Clone brands add literally nothing: the best-first
+curve does not move when Betano joins BetVictor or Virgin Bet joins LiveScore Bet.
+\item \textbf{A random set of accounts is much worse.} One random app costs 9.2\% on average; five random apps still cost 5.6\%. Which
+accounts you hold matters more than how many.
+\item \textbf{UK sportsbooks alone never get to zero.} Even taking the best of all 18 on every bet, the bettor still pays 4.2\%. The
+three betting exchanges, after their 2\% commission, bring it down to 2.5\%. That is still a cost, but it is where most value
+opportunities are found.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{UK sportsbooks only} & \multicolumn{2}{c}{+ UK exchanges}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Bet only when expected value is above & bets / week & average EV & bets / week & average EV\\\midrule
+0\% & 13.5 & $+$1.1\% & 43.1 & $+$1.0\%\\
+1\% & 6.3 & $+$2.4\% & 27.1 & $+$2.2\%\\
+2\% & 3.6 & $+$3.7\% & 18.5 & $+$3.2\%\\
+3\% & 1.8 & $+$4.7\% & 12.2 & $+$4.5\%\\
+5\% & 0.9 & $+$7.6\% & 5.6 & $+$6.6\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Value exists, but thinly.} The table counts first sightings of value per match and outcome. A bettor restricted to UK
+sportsbooks who insists on a 2\% edge finds about \textbf{3.6 bets a week}. With exchange accounts that rises to 18.5. As
+Section~5 showed, proving even a 3\% edge takes 15,000--35,000 bets, which at these rates is 15--200 years. In practice the value
+bettor can measure their cost precisely, but will never be able to prove their profit.
+
+% ------------------------------------------------------------------
+\subsection*{Bettor 3: hunting arbitrage}\addcontentsline{toc}{subsection}{Bettor 3: hunting arbitrage}
+Our third bettor wants no risk at all: they back every outcome at different bookmakers whenever the best prices together imply
+less than 100\%, so that they profit whatever happens (Section~6).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=5mm,
+  st/.style={draw=ink, fill=wash, rounded corners=2pt, align=center, inner sep=4pt, minimum height=1.25cm, text width=2.55cm},
+  hl/.style={st, draw=art, fill=art!8, thick},
+  ar/.style={-{Stealth[length=2mm]}, art, thick}]
+\node[st] (a) {\textbf{0}\\UK sportsbooks only, in 4.4 weeks};
+\node[st, right=of a] (b) {\textbf{15}\\after adding the UK exchanges (3.4 a week)};
+\node[st, right=of b] (c) {\textbf{5}\\still there at the next snapshot};
+\node[hl, right=of c] (d) {\textbf{\pounds32}\\total profit, \pounds1,000 per arbitrage};
+\draw[ar] (a) -- (b); \draw[ar] (b) -- (c); \draw[ar] (c) -- (d);
+\end{tikzpicture}
+\caption{The arbitrage funnel for a UK bettor. Every one of the 15 opportunities needed an exchange leg (mostly Matchbook or
+Smarkets), and two thirds were gone three hours later. The 3.7 surebets a day in Section~6 were all between continental and
+offshore books that do not take UK customers.}\label{fig:bfunnel}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{UK sportsbooks never disagree enough.} In 3,981 snapshots the 18 UK sportsbooks never once offered prices that together
+guaranteed a profit. Their margins (5.5--12.9\% on average) are wider than their disagreements.
+\item \textbf{The exchanges open a small door.} With Betfair Exchange, Smarkets and Matchbook added, 15 opportunities appeared
+(median edge 0.41\%). Every one included an exchange leg, usually paired with Casumo, Ladbrokes, Unibet UK or Grosvenor.
+\item \textbf{Most were gone before anyone could act.} Only 5 of the 15 were still there at the next snapshot. Staking \pounds1,000 on
+every opportunity, the best case (acting instantly on all 15) earns \pounds66 over 4.4 weeks; the realistic case (only the 5 that
+lasted, at their later prices) earns \pounds32. That is before any risk of one price changing while the other legs are being placed,
+and the exchange prices may only have been available for small amounts. We cannot see either in this data.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\subsection*{Rules that held in every week}\addcontentsline{toc}{subsection}{Rules that held in every week}
+Finally, we looked for rules a lone bettor could follow whatever the conditions. A rule only counts if the data supports it in
+\emph{every} calendar week, not just on average.
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.6cm}p{6.4cm}c@{}}\toprule
+Rule & What the data shows & Held in\\\midrule
+\textbf{Take the best available price} & best of all UK accounts costs 4.2\% against 9.2\% for a random single app & every bet\\
+\textbf{Prefer short odds to long odds} & the favourite was cheaper to back than the outsider & 7 of 7 weeks\\
+\textbf{Use the cheap books} & the five cheapest overall (Betfair SB, Betfred, Unibet UK, Grosvenor, Paddy Power) were in the cheaper half every week & 7 of 7 weeks\\
+\textbf{Bet late rather than early} & prices more than 48 hours out were on average 1.2\% worse than the last price before kick-off & 5 of 5 weeks\\
+\textbf{Count engines, not brands} & clone brands never improved the best price or created an arbitrage & every snapshot\\
+\textbf{Avoid accumulators} & cost grows by roughly the single-bet cost with every leg & every book\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{What about stake size?} The standard answer is the \term{Kelly criterion}: stake the fraction
+$f^\star=(p^\star o-1)/(o-1)$ of your bankroll, which grows wealth fastest \emph{if the edge is known}. For the value bets in Section~5
+(average edge 2.8\%, average odds 3.8) Kelly says \textbf{1\% of the bankroll per bet}. But the edge is not known: its 95\% range ran from
+$-$37\% to $+$47\%, and at a negative edge Kelly's answer is zero. With this much uncertainty, any positive stake is a bet on the
+estimate itself. The only stake the data can defend is a small, fixed one that you are content to lose.
+
+\verdict{\textbf{What the three bettors teach.} The data can say precisely what each style \emph{costs}, and it shows that
+cost is mostly chosen, not suffered: by the bookmaker you use (up to 3$\times$), what you back (up to 3$\times$), whether you combine bets,
+and how many genuinely different pricing engines you can reach. It cannot show that any style \emph{wins}. Arbitrage for a UK
+bettor is almost non-existent, and value betting is real but too thin to prove within a lifetime of bets. So the one rule that holds
+under every condition in this data is: \textbf{minimise what you pay}. Use a few cheap, genuinely independent books plus an exchange,
+back shorter prices, bet late, and avoid accumulators. Everything else is luck.\\[3pt]
+{\footnotesize\color{mute}This is a measurement of market costs, not betting advice. Costs are measured against the consensus over
+4.4 weeks and 134 matches; account limits, exchange liquidity and promotions (free bets, boosted odds) are not in the data and are
+not modelled.}}
